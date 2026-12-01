@@ -37,8 +37,8 @@ export default function SocialShare() {
   }
 
   return (
-    <section className="rounded-2xl bg-white shadow-[0_1px_20px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] px-6 py-5">
-      <p className="mb-4 text-center text-[11px] font-bold uppercase tracking-widest text-gray-400">
+    <section className="rounded-3xl bg-white p-6 ring-1 ring-ink/[0.06]">
+      <p className="mb-4 text-center font-display text-[19px] font-medium text-ink">
         Chia sẻ trải nghiệm của bạn
       </p>
 
@@ -46,7 +46,7 @@ export default function SocialShare() {
         {/* Facebook */}
         <button
           onClick={shareOnFacebook}
-          className="flex items-center justify-center gap-2.5 rounded-xl bg-[#1877f2] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#0f65d4] hover:-translate-y-px active:translate-y-0"
+          className="flex items-center justify-center gap-2.5 rounded-full bg-[#1877f2] px-5 py-3 text-[14px] font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#0f65d4] hover:-translate-y-px active:translate-y-0"
         >
           <FacebookIcon />
           Chia sẻ Facebook
@@ -55,7 +55,7 @@ export default function SocialShare() {
         {/* Zalo */}
         <button
           onClick={shareOnZalo}
-          className="flex items-center justify-center gap-2.5 rounded-xl bg-[#0068ff] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#0057d4] hover:-translate-y-px active:translate-y-0"
+          className="flex items-center justify-center gap-2.5 rounded-full bg-[#0068ff] px-5 py-3 text-[14px] font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#0057d4] hover:-translate-y-px active:translate-y-0"
         >
           <ZaloIcon />
           Chia sẻ Zalo
@@ -64,7 +64,7 @@ export default function SocialShare() {
         {/* Copy link */}
         <button
           onClick={copyLink}
-          className={`flex items-center justify-center gap-2.5 rounded-xl border px-5 py-2.5 text-[13px] font-semibold shadow-sm transition-all duration-150 hover:-translate-y-px active:translate-y-0
+          className={`flex items-center justify-center gap-2.5 rounded-full border px-5 py-3 text-[14px] font-semibold shadow-sm transition-all duration-150 hover:-translate-y-px active:translate-y-0
             ${copied
               ? "border-emerald-300 bg-emerald-50 text-emerald-700"
               : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
@@ -75,7 +75,7 @@ export default function SocialShare() {
         </button>
       </div>
 
-      <p className="mt-4 text-center text-[11px] text-gray-400">
+      <p className="mt-4 text-center text-[13px] text-[#6B7671]">
         Hãy để bạn bè cùng khám phá Sơn Kiều với bạn 🌿
       </p>
     </section>

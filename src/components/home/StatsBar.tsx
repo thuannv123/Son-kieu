@@ -7,7 +7,7 @@ const STATS = [
 
 export default function StatsBar() {
   return (
-    <section className="no-rhythm bg-white pb-4 pt-10 md:pt-12">
+    <section className="no-rhythm bg-white pb-6 pt-16 md:pt-20">
       <div className="ds-container-wide">
         <dl className="grid grid-cols-2 gap-y-8 md:grid-cols-4">
           {STATS.map(({ value, label }, i) => (

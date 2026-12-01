@@ -3,6 +3,10 @@ import Link from "next/link";
 
 interface Crumb { label: string; href?: string }
 
+/* Fallback photo for pages that do not pass their own hero image */
+const DEFAULT_HERO =
+  "https://ortoyhoexbattwdogatq.supabase.co/storage/v1/object/public/media/hero/1784017531610-wvnstaloy5n.jpg";
+
 interface PageHeroProps {
   title: string;
   subtitle?: string;
@@ -30,7 +34,7 @@ function Chevron() {
 export default function PageHero({
   title,
   subtitle,
-  imageUrl = "/hero.jpg",
+  imageUrl = DEFAULT_HERO,
   crumbs,
   eyebrow,
   overlay = 0.55,

@@ -15,9 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(price);
-}
+const vnd = (n: number) => `${new Intl.NumberFormat("vi-VN").format(n)}đ`;
 
 function formatDuration(minutes: number): string {
   if (minutes < 60) return `${minutes} phút`;
@@ -33,8 +31,6 @@ const COMBOS = [
     saving:    "Tiết kiệm 15.000đ",
     price:     80000,
     highlight: "Phổ biến nhất",
-    color:     "from-emerald-600 to-teal-600",
-    glow:      "rgba(16,185,129,0.35)",
   },
   {
     title:     "Combo Hang Động & Hồ Suối",
@@ -42,8 +38,6 @@ const COMBOS = [
     saving:    "Tiết kiệm 25.000đ",
     price:     150000,
     highlight: "Trải nghiệm đầy đủ",
-    color:     "from-slate-700 to-slate-900",
-    glow:      "rgba(100,116,139,0.30)",
   },
   {
     title:     "Combo Gia Đình Trọn Gói",
@@ -51,146 +45,85 @@ const COMBOS = [
     saving:    "Tiết kiệm 40.000đ",
     price:     220000,
     highlight: "Giá trị nhất",
-    color:     "from-amber-500 to-orange-600",
-    glow:      "rgba(245,158,11,0.30)",
   },
 ];
 
-const NOTES = [
-  { icon: "👤", text: "Giá áp dụng cho người lớn (trên 1m4)." },
-  { icon: "🧒", text: "Trẻ em từ 1m – 1m4: 50.000đ/vé (Combo Tham Quan & Tắm Suối)." },
-  { icon: "🎠", text: "Trẻ em dưới 1m: MIỄN PHÍ hoàn toàn." },
-  { icon: "📅", text: "Giá có thể thay đổi vào dịp lễ, Tết — vui lòng xác nhận trước." },
-  { icon: "💳", text: "Thanh toán online, tại quầy hoặc chuyển khoản." },
-  { icon: "🔄", text: "Hoàn vé 100% nếu huỷ trước 24 giờ." },
-  { icon: "☂️", text: "Tạm hoãn hoạt động ngoài trời khi có mưa lớn — đổi ngày miễn phí." },
+const NOTES: { text: string; icon: React.ReactNode }[] = [
+  { text: "Giá áp dụng cho người lớn (trên 1m4).",
+    icon: <><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></> },
+  { text: "Trẻ em từ 1m – 1m4: 50.000đ/vé (Combo Tham Quan & Tắm Suối).",
+    icon: <><circle cx="12" cy="6" r="3"/><path d="M8 21v-5l-2-4h12l-2 4v5"/></> },
+  { text: "Trẻ em dưới 1m: miễn phí hoàn toàn.",
+    icon: <><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></> },
+  { text: "Giá có thể thay đổi vào dịp lễ, Tết — vui lòng xác nhận trước.",
+    icon: <><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></> },
+  { text: "Thanh toán online, tại quầy hoặc chuyển khoản.",
+    icon: <><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></> },
+  { text: "Hoàn vé 100% nếu huỷ trước 24 giờ.",
+    icon: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></> },
+  { text: "Tạm hoãn hoạt động ngoài trời khi có mưa lớn — đổi ngày miễn phí.",
+    icon: <><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/><path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/></> },
 ];
-
-const CAT_CONFIG: Record<ActivityCategory, {
-  label: string; icon: string;
-  gradient: string; glow: string;
-  tagBg: string; tagText: string;
-}> = {
-  CAVE: {
-    label:    "Hang Động",
-    icon:     "🦇",
-    gradient: "from-slate-700 to-slate-900",
-    glow:     "rgba(100,116,139,0.25)",
-    tagBg:    "bg-slate-100",
-    tagText:  "text-slate-700",
-  },
-  LAKE: {
-    label:    "Hồ & Suối",
-    icon:     "🏊",
-    gradient: "from-cyan-600 to-teal-700",
-    glow:     "rgba(6,182,212,0.25)",
-    tagBg:    "bg-cyan-50",
-    tagText:  "text-cyan-700",
-  },
-  SIGHTSEEING: {
-    label:    "Tham Quan",
-    icon:     "🌄",
-    gradient: "from-amber-500 to-orange-600",
-    glow:     "rgba(245,158,11,0.25)",
-    tagBg:    "bg-amber-50",
-    tagText:  "text-amber-700",
-  },
-  DINING: {
-    label:    "Ẩm Thực",
-    icon:     "🍽️",
-    gradient: "from-rose-500 to-orange-500",
-    glow:     "rgba(244,63,94,0.25)",
-    tagBg:    "bg-rose-50",
-    tagText:  "text-rose-700",
-  },
-};
 
 const CATEGORY_ORDER: ActivityCategory[] = ["CAVE", "LAKE", "SIGHTSEEING", "DINING"];
 
-function ActivityCard({ activity }: { activity: Activity }) {
-  const cfg = CAT_CONFIG[activity.category as ActivityCategory] ?? CAT_CONFIG.SIGHTSEEING;
-
+function ArrowRight() {
   return (
-    <div className="group flex flex-col overflow-hidden border border-gray-200 bg-white
-                    transition-all duration-300 hover:border-[#0F241D]/20
-                    hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-
-      {/* Image */}
-      <div className="relative h-44 overflow-hidden bg-[#0F241D]">
-        {activity.image_url ? (
-          <Image
-            src={activity.image_url}
-            alt={activity.name}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">
-            {cfg.icon}
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-        <span className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${cfg.tagBg} ${cfg.tagText}`}>
-          {cfg.icon} {cfg.label}
-        </span>
-        <span className="absolute bottom-3 right-3 rounded-full bg-black/50 px-3 py-1 text-[14px] font-black text-white backdrop-blur-sm">
-          {formatPrice(activity.price)}
-        </span>
-      </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[14px] font-black leading-snug text-gray-900
-                         transition-colors group-hover:text-emerald-700">
-            {activity.name}
-          </h3>
-          <div className="shrink-0 text-right">
-            <p className="text-[17px] font-black text-gray-900">{formatPrice(activity.price)}</p>
-            <p className="text-[11.5px] text-gray-400">/ người</p>
-          </div>
-        </div>
-
-        <p className="text-[12px] leading-relaxed text-gray-500 line-clamp-2">{activity.description}</p>
-
-        <div className="flex flex-wrap gap-1.5">
-          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${cfg.tagBg} ${cfg.tagText}`}>
-            ⏱ {formatDuration(activity.durationMinutes)}
-          </span>
-          <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${cfg.tagBg} ${cfg.tagText}`}>
-            👥 Tối đa {activity.maxPerSlot}/suất
-          </span>
-          {activity.difficultyLevel && (
-            <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${cfg.tagBg} ${cfg.tagText}`}>
-              ⚡ {activity.difficultyLevel}
-            </span>
-          )}
-        </div>
-
-        {activity.highlights.length > 0 && (
-          <ul className="space-y-1">
-            {activity.highlights.slice(0, 3).map(h => (
-              <li key={h} className="flex items-center gap-1.5 text-[12px] text-gray-600">
-                <span className="text-emerald-500">✓</span> {h}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-auto pt-2">
-          <Link href={`/booking?activity=${activity.id}`}
-            className="block w-full bg-emerald-600 px-4 py-2.5 text-center
-                       text-[13px] font-bold text-white transition hover:bg-emerald-500"
-            style={{ borderRadius: 0 }}>
-            Đặt Ngay
-          </Link>
-        </div>
-      </div>
-    </div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
   );
 }
 
+function Check() {
+  return (
+    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-jade-50 text-jade">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
+           strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+    </span>
+  );
+}
+
+function PriceRow({ activity }: { activity: Activity }) {
+  const cat = CATEGORY_META[activity.category];
+  return (
+    <li className="group grid grid-cols-[auto_1fr] items-center gap-4 py-5 sm:grid-cols-[auto_1fr_auto] sm:gap-6">
+      <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-sand sm:h-24 sm:w-32">
+        {activity.image_url && (
+          <Image src={activity.image_url} alt={activity.name} fill sizes="128px"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+        )}
+      </div>
+
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+          {cat && <span className="rounded-full bg-sand px-2.5 py-0.5 font-semibold text-[#3B4A44]">{cat.label}</span>}
+          <span className="text-[#6B7671]">{formatDuration(activity.durationMinutes)}</span>
+          {activity.difficultyLevel && <span className="text-[#6B7671]">· {activity.difficultyLevel}</span>}
+        </div>
+        <h3 className="mt-1.5 font-display text-[20px] font-medium leading-snug tracking-[-0.01em] text-ink sm:text-[22px]">
+          <Link href={`/activities/${activity.slug ?? activity.id}`} className="transition-colors hover:text-jade">
+            {activity.name}
+          </Link>
+        </h3>
+        {activity.highlights.length > 0 && (
+          <p className="mt-1 line-clamp-1 text-[14px] text-[#6B7671]">{activity.highlights.slice(0, 3).join(" · ")}</p>
+        )}
+      </div>
+
+      <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:flex-col sm:items-end sm:justify-center sm:gap-2">
+        <p className="text-right">
+          <span className="font-display text-[24px] font-semibold tracking-[-0.01em] text-ink">{vnd(activity.price)}</span>
+          <span className="text-[13px] text-[#6B7671]"> /khách</span>
+        </p>
+        <Link href={`/booking?activityId=${activity.id}`} className="ds-btn-primary px-5 py-2.5 text-[14px]">
+          Đặt vé <ArrowRight />
+        </Link>
+      </div>
+    </li>
+  );
+}
 
 export default async function PricingPage() {
   let activities: Activity[] = [];
@@ -224,180 +157,162 @@ export default async function PricingPage() {
     activities = ACTIVITIES;
   }
 
-  const grouped = activities.reduce<Partial<Record<ActivityCategory, Activity[]>>>((acc, a) => {
-    const cat = a.category as ActivityCategory;
-    if (!acc[cat]) acc[cat] = [];
-    acc[cat]!.push(a);
-    return acc;
-  }, {});
-
-  const hasActivities = activities.length > 0;
+  const sorted = CATEGORY_ORDER.flatMap(cat => activities.filter(a => a.category === cat));
 
   return (
-    <main className="min-h-screen">
-
+    <main className="min-h-screen bg-white">
       <PageHero
-        title="Bảng Giá Minh Bạch"
-        eyebrow="Giá Vé · Sơn Kiều"
-        subtitle="Giá rõ ràng, không phát sinh — đặt trước để đảm bảo suất tham quan. Trẻ em dưới 1m miễn phí."
-        crumbs={[{ label: "Bảng Giá" }]}
+        title="Bảng giá vé"
+        eyebrow="Giá minh bạch"
+        subtitle="Giá rõ ràng, không phát sinh — đặt trước để giữ suất tham quan. Trẻ em dưới 1m miễn phí."
+        crumbs={[{ label: "Bảng giá" }]}
         size="compact"
-        cta={{ label: "Đặt Vé Ngay", href: "/booking" }}
+        cta={{ label: "Đặt vé ngay", href: "/booking" }}
       />
 
-      {/* Fetch failed banner */}
       {fetchFailed && (
-        <div className="border-b border-amber-200 bg-amber-50 py-3">
-          <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <p className="text-center text-[13px] text-amber-700">
-              ⚠️ Không thể tải dữ liệu mới nhất — đang hiển thị bảng giá tham khảo. Gọi{" "}
-              <a href="tel:0374245367" className="font-bold underline">037 424 5367</a> để xác nhận.
-            </p>
-          </div>
+        <div className="border-b border-sun-100 bg-sun-50 py-3">
+          <p className="ds-container-wide text-center text-[14px] text-sun-700">
+            Không thể tải dữ liệu mới nhất — đang hiển thị bảng giá tham khảo. Gọi{" "}
+            <a href="tel:+84374245367" className="font-semibold underline">037 424 5367</a> để xác nhận.
+          </p>
         </div>
       )}
 
-      {/* Activities grid */}
-      <div className="bg-white">
-        <section className="mx-auto max-w-6xl px-4 py-14 md:px-6">
-          <div className="mb-8 flex items-center justify-between">
-            <div>
-              <h2 className="text-[22px] font-black text-gray-900">Hoạt Động & Giá Vé</h2>
-              <p className="mt-0.5 text-[13px] text-gray-400">{activities.length} hoạt động · Giá / người</p>
-            </div>
-            {/* Category legend */}
-            <div className="hidden sm:flex flex-wrap gap-2">
-              {CATEGORY_ORDER.filter(cat => grouped[cat]).map(cat => {
-                const cfg = CAT_CONFIG[cat];
-                return (
-                  <span key={cat} className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${cfg.tagBg} ${cfg.tagText}`}>
-                    {cfg.icon} {cfg.label}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-
-          {hasActivities ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {CATEGORY_ORDER.flatMap(cat => grouped[cat] ?? []).map(a => (
-                <ActivityCard key={a.id} activity={a} />
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center py-24 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gray-50 text-4xl">
-                🌿
-              </div>
-              <p className="mt-4 text-[16px] font-bold text-gray-700">Chưa có hoạt động nào.</p>
-              <p className="mt-1 text-[14px] text-gray-400">
-                Vui lòng gọi{" "}
-                <a href="tel:0374245367" className="font-bold text-emerald-600">037 424 5367</a>{" "}
-                để hỏi thêm.
+      {/* ── Price list ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <p className="ds-eyebrow">Vé hoạt động</p>
+              <h2 className="ds-title mt-4">Chọn trải nghiệm, xem giá ngay</h2>
+              <p className="ds-lead mt-5 max-w-md">
+                Giá tính theo mỗi khách. Đặt online để nhận mã QR ngay, đến cổng chỉ cần quét là vào.
               </p>
+              <div className="mt-8 flex items-center gap-4 rounded-3xl bg-sand-100 p-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-jade">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-[15px] font-semibold text-ink">Mở cửa 08:00 – 17:00</p>
+                  <p className="text-[14px] text-[#6B7671]">Tất cả các ngày trong tuần</p>
+                </div>
+              </div>
             </div>
-          )}
-        </section>
-      </div>
 
-      {/* Combo deals */}
-      <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mb-10 text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200
-                            bg-emerald-50 px-4 py-1.5 text-[11px] font-bold uppercase
-                            tracking-[0.12em] text-emerald-700">
-              Tiết Kiệm Hơn
+            {sorted.length > 0 ? (
+              <ul className="divide-y divide-ink/[0.07] border-y border-ink/[0.07]">
+                {sorted.map(a => <PriceRow key={a.id} activity={a} />)}
+              </ul>
+            ) : (
+              <div className="flex flex-col items-center rounded-[28px] bg-sand-100 px-6 py-16 text-center">
+                <p className="font-display text-[22px] font-medium text-ink">Chưa có hoạt động nào</p>
+                <p className="mt-2 text-[15px] text-[#6B7671]">
+                  Gọi <a href="tel:+84374245367" className="font-semibold text-jade">037 424 5367</a> để được tư vấn.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Combos ── */}
+      <section className="bg-sand-100">
+        <div className="ds-container-wide">
+          <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
+            <div>
+              <p className="ds-eyebrow">Tiết kiệm hơn</p>
+              <h2 className="ds-title mt-4">Gói combo ưu đãi</h2>
             </div>
-            <h2 className="text-[28px] font-black text-gray-900 md:text-[2rem]">Gói Combo Ưu Đãi</h2>
-            <p className="mt-2 text-[14px] text-gray-500">Kết hợp nhiều hoạt động — trải nghiệm trọn vẹn hơn với giá tốt hơn</p>
+            <p className="ds-lead md:justify-self-end md:text-right">
+              Kết hợp nhiều hoạt động — trải nghiệm trọn vẹn hơn với giá tốt hơn.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {COMBOS.map(combo => (
-              <div key={combo.title}
-                className="flex flex-col overflow-hidden border border-gray-200 bg-white
-                           transition-all hover:border-[#0F241D]/20
-                           hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                <div className="relative overflow-hidden bg-[#0F241D] p-6 text-white">
-                  <span className="inline-block border border-white/20 bg-white/10 px-2.5 py-0.5
-                                   text-[11px] font-bold uppercase tracking-[0.1em] text-white"
-                    style={{ borderRadius: 0 }}>
+          <div className="grid gap-5 md:grid-cols-3">
+            {COMBOS.map((combo, i) => {
+              const featured = i === 0;
+              return (
+                <div
+                  key={combo.title}
+                  className={`flex flex-col rounded-[28px] p-7 ${featured ? "bg-ink text-white" : "bg-white text-ink ring-1 ring-ink/[0.06]"}`}
+                >
+                  <span className={`w-fit rounded-full px-3 py-1 text-[12.5px] font-semibold ${
+                    featured ? "bg-sun text-white" : "bg-sand text-[#3B4A44]"
+                  }`}>
                     {combo.highlight}
                   </span>
-                  <h3 className="mt-2 text-[16px] font-black">{combo.title}</h3>
-                  <p className="mt-1.5 text-[24px] font-black">{formatPrice(combo.price)}</p>
-                  <p className="text-[12px] text-white/70">{combo.saving}</p>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="mb-3 text-[11px] font-bold uppercase tracking-wide text-gray-400">Bao gồm:</p>
-                  <ul className="flex-1 space-y-2">
+                  <h3 className={`mt-5 font-display text-[23px] font-medium leading-tight ${featured ? "text-white" : "text-ink"}`}>
+                    {combo.title}
+                  </h3>
+                  <p className="mt-4">
+                    <span className="font-display text-[40px] font-semibold leading-none tracking-[-0.02em]">{vnd(combo.price)}</span>
+                    <span className={`text-[14px] ${featured ? "text-white/60" : "text-[#6B7671]"}`}> /khách</span>
+                  </p>
+                  <p className={`mt-1.5 text-[14px] font-semibold ${featured ? "text-sun-100" : "text-jade"}`}>{combo.saving}</p>
+
+                  <ul className={`mt-6 flex-1 space-y-3 border-t pt-6 ${featured ? "border-white/10" : "border-ink/[0.07]"}`}>
                     {combo.includes.map(item => (
-                      <li key={item} className="flex items-start gap-2 text-[13px] text-gray-700">
-                        <span className="mt-0.5 text-emerald-500">✓</span>
-                        {item}
+                      <li key={item} className={`flex items-start gap-2.5 text-[15px] ${featured ? "text-white/85" : "text-[#3B4A44]"}`}>
+                        <Check /> {item}
                       </li>
                     ))}
                   </ul>
-                  <Link href="/booking"
-                    className="mt-5 block w-full bg-emerald-600 px-4 py-2.5 text-center
-                               text-[13px] font-bold text-white transition hover:bg-emerald-500"
-                    style={{ borderRadius: 0 }}>
-                    Đặt Combo Này
-                  </Link>
+
+                  <a
+                    href="tel:+84374245367"
+                    className={`mt-7 w-full ${featured ? "ds-btn-primary" : "ds-btn-outline"}`}
+                  >
+                    Gọi đặt combo
+                  </a>
                 </div>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-center text-[14px] text-[#6B7671]">
+            Combo chưa có trên hệ thống đặt vé online — gọi{" "}
+            <a href="tel:+84374245367" className="font-semibold text-jade">037 424 5367</a> để đặt trực tiếp.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Notes ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide">
+          <div className="mb-10">
+            <p className="ds-eyebrow">Trước khi đi</p>
+            <h2 className="ds-title mt-4">Lưu ý quan trọng</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {NOTES.map(note => (
+              <div key={note.text} className="flex items-start gap-4 rounded-3xl bg-sand-50 p-5 ring-1 ring-ink/[0.05]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-jade ring-1 ring-ink/[0.06]">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{note.icon}</svg>
+                </span>
+                <p className="pt-2 text-[15px] leading-relaxed text-[#3B4A44]">{note.text}</p>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-center text-[12px] text-gray-400">
-            * Combo chưa có trong hệ thống đặt vé. Gọi{" "}
-            <a href="tel:0374245367" className="font-medium text-emerald-600">037 424 5367</a>{" "}
-            để đặt combo trực tiếp.
-          </p>
         </div>
       </section>
 
-      {/* Notes */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="border border-gray-100 bg-gray-50 p-8">
-            <h2 className="mb-6 text-[18px] font-black text-gray-900">📋 Lưu Ý Quan Trọng</h2>
-            <div className="grid gap-px bg-gray-200 sm:grid-cols-2">
-              {NOTES.map(note => (
-                <div key={note.text}
-                  className="flex items-start gap-3 bg-white px-4 py-3">
-                  <span className="shrink-0 text-lg">{note.icon}</span>
-                  <p className="text-[13px] leading-relaxed text-gray-700">{note.text}</p>
-                </div>
-              ))}
+      {/* ── CTA ── */}
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide">
+          <div className="flex flex-col items-center justify-between gap-6 rounded-[36px] bg-ink px-8 py-12 text-center md:flex-row md:px-14 md:text-left">
+            <div>
+              <h2 className="font-display text-[clamp(1.8rem,3.6vw,2.75rem)] font-medium leading-tight tracking-[-0.02em] text-white">
+                Sẵn sàng khám phá?
+              </h2>
+              <p className="mt-2 text-[16px] text-white/70">Đặt vé ngay — xác nhận tức thì, nhận mã QR để check-in.</p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="py-16"
-        style={{ background: "linear-gradient(160deg,#030f05 0%,#071a0b 55%,#040e06 100%)" }}>
-        <div className="mx-auto max-w-6xl px-4 text-center md:px-6">
-          <h2 className="font-display text-[28px] font-medium text-white md:text-[2rem]">
-            Sẵn Sàng Khám Phá?
-          </h2>
-          <p className="mt-3 text-[15px] text-white/50">
-            Đặt vé ngay hôm nay — xác nhận tức thì, nhận QR code qua SMS &amp; email.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link href="/booking"
-              className="bg-emerald-600 px-8 py-3.5 text-[14px] font-bold text-white
-                         transition hover:bg-emerald-500"
-              style={{ borderRadius: 0 }}>
-              Đặt Vé Ngay
-            </Link>
-            <a href="tel:0374245367"
-              className="border border-white/20 bg-white/[0.06] px-8 py-3.5
-                         text-[14px] font-bold text-white transition hover:bg-white/[0.12]"
-              style={{ borderRadius: 0 }}>
-              Gọi 037 424 5367
-            </a>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/booking" className="ds-btn-primary px-7 py-3.5">Đặt vé ngay <ArrowRight /></Link>
+              <a href="tel:+84374245367" className="ds-btn-outline-white px-7 py-3.5">Gọi 037 424 5367</a>
+            </div>
           </div>
         </div>
       </section>

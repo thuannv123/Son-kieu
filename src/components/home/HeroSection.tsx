@@ -78,10 +78,10 @@ export default function HeroSection({
         <form
           action="/booking"
           method="get"
-          className="grid gap-2 rounded-[28px] bg-white p-2 shadow-float ring-1 ring-ink/5
-                     md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-stretch"
+          className="grid gap-2 rounded-[30px] bg-white p-2.5 shadow-float ring-1 ring-ink/5
+                     md:grid-cols-[1.15fr_1fr_1fr_auto] md:items-stretch md:gap-0"
         >
-          <label className="group flex cursor-pointer flex-col justify-center rounded-[22px] px-5 py-3.5 transition hover:bg-sand-50">
+          <label className="group flex cursor-pointer flex-col justify-center rounded-[22px] px-6 py-4 transition hover:bg-sand-50 md:mr-2">
             <span className="text-[12px] font-semibold text-[#6B7671]">Trải nghiệm</span>
             <select
               name="activityId"
@@ -102,12 +102,14 @@ export default function HeroSection({
             </select>
           </label>
 
-          <div className="hidden flex-col justify-center rounded-[22px] px-5 py-3.5 md:flex md:border-l md:border-ink/[0.06]">
+          <div className="relative hidden flex-col justify-center px-7 py-4 md:flex
+                          before:absolute before:inset-y-4 before:left-0 before:w-px before:bg-ink/10">
             <span className="text-[12px] font-semibold text-[#6B7671]">Mở cửa</span>
             <span className="mt-0.5 text-[16px] font-semibold text-ink">08:00 – 17:00 · Mỗi ngày</span>
           </div>
 
-          <div className="hidden flex-col justify-center rounded-[22px] px-5 py-3.5 md:flex md:border-l md:border-ink/[0.06]">
+          <div className="relative hidden flex-col justify-center px-7 py-4 md:mr-2 md:flex
+                          before:absolute before:inset-y-4 before:left-0 before:w-px before:bg-ink/10">
             <span className="text-[12px] font-semibold text-[#6B7671]">Giá vé</span>
             <span className="mt-0.5 text-[16px] font-semibold text-ink">
               {minPrice > 0 ? <>Từ {vnd(minPrice)}đ <span className="font-normal text-[#6B7671]">/khách</span></> : "Xem bảng giá"}
@@ -116,13 +118,13 @@ export default function HeroSection({
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-[22px] bg-sun px-8 py-4 text-[15px]
+            className="flex items-center justify-center gap-2 rounded-[22px] bg-sun px-9 py-4 text-[15px]
                        font-semibold text-white transition hover:bg-sun-600 active:scale-[0.99]"
           >
             Đặt vé ngay <ArrowIcon />
           </button>
         </form>
-        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] font-medium text-[#3B4A44]">
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[14px] font-medium text-[#3B4A44]">
           {["Vé QR nhận ngay", "Không cần in vé", "Hỗ trợ đổi ngày"].map(t => (
             <li key={t} className="flex items-center gap-2">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-jade-50 text-jade">

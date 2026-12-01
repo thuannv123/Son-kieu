@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { getMockSlots } from "@/lib/mock-data";
 import type { Activity, ActivitySelection } from "@/types";
 import Dialog from "@/components/ui/Dialog";
+import { readDishCart, writeDishCart, clearDishCart } from "@/lib/dish-cart";
 
 type Step = 1 | 2 | 3;
 
@@ -42,7 +43,7 @@ const STEPS = [
   { n: 3, label: "Xác nhận"  },
 ];
 
-const INPUT_BASE = "w-full rounded-xl border border-gray-200 bg-gray-50 pl-10 pr-4 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition";
+const INPUT_BASE = "w-full rounded-2xl border border-ink/10 bg-white py-3.5 pl-11 pr-4 text-[15px] text-ink placeholder:text-[#8A938F] transition focus:border-jade focus:outline-none focus:ring-4 focus:ring-jade/10";
 
 interface Dish {
   id: string; name: string; description: string;
@@ -80,6 +81,25 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
 
   const [bookingTab, setBookingTab]         = useState<"activities" | "dining">("activities");
   const [dishSelections, setDishSelections] = useState<DishOrder[]>([]);
+
+  /* ── Dish cart sync with the Dining page ─────────────────────── */
+  const cartLoaded = useRef(false);
+  const [fromMenu, setFromMenu] = useState(0);
+  useEffect(() => {
+    const saved = readDishCart().filter(c => dishes.some(d => d.id === c.dishId));
+    if (saved.length) {
+      setDishSelections(saved.map(c => ({ dishId: c.dishId, dishName: c.dishName, price: c.price, qty: c.qty })));
+      setFromMenu(saved.reduce((s, c) => s + c.qty, 0));
+    }
+    cartLoaded.current = true;
+  }, [dishes]);
+  useEffect(() => {
+    if (!cartLoaded.current) return;
+    writeDishCart(dishSelections.map(d => ({
+      dishId: d.dishId, dishName: d.dishName, price: d.price, qty: d.qty,
+      imageUrl: dishes.find(x => x.id === d.dishId)?.image_url ?? null,
+    })));
+  }, [dishSelections, dishes]);
 
   const [bookingRef] = useState(() =>
     "AMF-" + crypto.randomUUID().slice(0, 8).toUpperCase()
@@ -136,10 +156,9 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
   const dishTotal    = dishSelections.reduce((sum, d) => sum + parseDishPrice(d.price) * d.qty, 0);
   const totalPrice   = activityTotal + dishTotal;
 
+  /* Dishes are attached to a ticket booking, so at least one activity is required */
   function canProceedStep1() {
-    const activitiesReady = selections.length === 0 || (!!sharedDate && !!sharedSlot);
-    const hasSomething    = selections.length > 0 || dishSelections.length > 0;
-    return hasSomething && activitiesReady;
+    return selections.length > 0 && !!sharedDate && !!sharedSlot;
   }
   function canProceedStep2() {
     return (
@@ -179,6 +198,7 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
         }));
         const dishesForUrl = dishSelections.map(d => ({ dishName: d.dishName, qty: d.qty, price: d.price }));
         const grandTotal   = results.reduce((s, r) => s + Number(r.totalPrice ?? 0), 0);
+        clearDishCart();
 
         router.push(
           `/booking/success` +
@@ -203,109 +223,103 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
   /* ═══════════════════════════════════════════════════════════════
      RENDER
   ═══════════════════════════════════════════════════════════════ */
+  const NextArrow = () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  );
+  const BTN_PRIMARY  = "ds-btn-primary py-3.5 text-[15px] disabled:cursor-not-allowed disabled:border-ink/10 disabled:bg-ink/10 disabled:text-ink/35";
+  const BTN_SECOND   = "ds-btn-outline py-3.5 text-[15px]";
+  const fmtLongDate  = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fmtShortDate = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("vi-VN", { day: "numeric", month: "short", year: "numeric" });
+
   return (
     <>
     <Dialog open={!!alertMsg} type="alert" title="Thông báo"
       message={alertMsg} onConfirm={() => setAlertMsg("")} onClose={() => setAlertMsg("")} />
 
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-6xl">
 
       {/* ── Stepper ─────────────────────────────────────────────── */}
-      <div className="mb-10 flex items-center justify-center">
+      <ol className="mx-auto mb-10 flex max-w-xl items-center gap-2">
         {STEPS.map(({ n, label }, i) => {
           const done   = step > n;
           const active = step === n;
           return (
-            <div key={n} className="flex items-center">
-              <div className="flex flex-col items-center gap-1.5">
-                <div className={`flex h-10 w-10 items-center justify-center rounded-full text-[13px] font-black transition-all duration-300 ${
-                  done   ? "bg-emerald-500 text-white shadow-[0_4px_12px_rgba(16,185,129,0.40)]" :
-                  active ? "bg-emerald-600 text-white shadow-[0_4px_16px_rgba(16,185,129,0.45)] ring-4 ring-emerald-500/20" :
-                           "bg-gray-100 text-gray-400"
+            <li key={n} className="flex flex-1 items-center gap-2 last:flex-none">
+              <span className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-[13.5px] font-semibold transition-colors ${
+                active ? "bg-ink text-white" : done ? "bg-jade-50 text-jade-700" : "bg-sand text-[#6B7671]"
+              }`}>
+                <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-bold ${
+                  active ? "bg-sun text-white" : done ? "bg-jade text-white" : "bg-white text-[#6B7671]"
                 }`}>
                   {done ? <CheckIcon /> : n}
-                </div>
-                <span className={`text-[11px] font-bold ${active ? "text-emerald-700" : done ? "text-emerald-500" : "text-gray-400"}`}>
-                  {label}
                 </span>
-              </div>
+                <span className={active ? "" : "hidden sm:inline"}>{label}</span>
+              </span>
               {i < STEPS.length - 1 && (
-                <div className={`mx-3 mb-5 h-0.5 w-20 rounded-full transition-all duration-500 ${step > n ? "bg-emerald-400" : "bg-gray-200"}`} />
+                <span className={`h-px flex-1 ${step > n ? "bg-jade" : "bg-ink/10"}`} />
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
 
       {/* ── Two-column layout ───────────────────────────────────── */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
 
         {/* ══════ LEFT: Form ══════ */}
-        <div className="min-w-0 overflow-hidden rounded-3xl bg-white pb-20
-                        shadow-[0_2px_24px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] md:pb-0">
+        <div className="min-w-0 rounded-[28px] bg-white pb-20 ring-1 ring-ink/[0.07] md:pb-0">
 
           {/* Step header */}
-          <div className="border-b border-gray-100 px-6 py-5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl
-                              bg-gradient-to-br from-emerald-500 to-teal-500 text-white
-                              text-[12px] font-black shadow-[0_0_12px_rgba(16,185,129,0.35)]">
-                {step}
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-600">
-                  Bước {step} / 3
-                </p>
-                <h2 className="text-[17px] font-black text-gray-900">
-                  {step === 1 ? "Chọn hoạt động & thời gian" :
-                   step === 2 ? "Thông tin đặt vé" : "Xác nhận đơn hàng"}
-                </h2>
-              </div>
-            </div>
+          <div className="border-b border-ink/[0.06] px-6 py-6 sm:px-8">
+            <p className="text-[13px] font-semibold text-sun-600">Bước {step} / 3</p>
+            <h2 className="mt-1 font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-medium tracking-[-0.02em] text-ink">
+              {step === 1 ? "Chọn trải nghiệm & thời gian" :
+               step === 2 ? "Thông tin người đặt" : "Xác nhận & thanh toán"}
+            </h2>
           </div>
 
-          <div className="p-4 sm:p-6">
+          <div className="p-5 sm:p-8">
 
             {/* ════ STEP 1 ════ */}
             {step === 1 && (
-              <div className="space-y-6">
+              <div className="space-y-8">
+
+                {fromMenu > 0 && dishSelections.length > 0 && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-jade-50 px-4 py-3.5 ring-1 ring-jade/20">
+                    <p className="text-[14.5px] text-jade-700">
+                      <strong className="font-semibold">Đã thêm {dishSelections.reduce((n, d) => n + d.qty, 0)} món</strong> từ thực đơn vào đơn của bạn.
+                      {selections.length === 0 && " Chọn thêm ít nhất 1 vé tham quan bên dưới để hoàn tất đặt chỗ."}
+                    </p>
+                    <button type="button" onClick={() => setBookingTab("dining")}
+                      className="text-[14px] font-semibold text-jade underline underline-offset-4 hover:text-sun-600">
+                      Xem / sửa món
+                    </button>
+                  </div>
+                )}
 
                 {/* Tab switcher */}
-                <div className="flex gap-1.5 rounded-2xl bg-gray-100/80 p-1.5 w-fit">
+                <div className="grid w-full grid-cols-2 gap-1 rounded-full bg-sand-100 p-1 sm:w-fit">
                   {(["activities", "dining"] as const).map(t => (
                     <button key={t} type="button"
                       onClick={() => setBookingTab(t)}
-                      className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold transition-all duration-200 ${
-                        bookingTab === t
-                          ? t === "dining"
-                            ? "bg-orange-500 text-white shadow-[0_2px_8px_rgba(249,115,22,0.35)]"
-                            : "bg-emerald-600 text-white shadow-[0_2px_8px_rgba(16,185,129,0.35)]"
-                          : "text-gray-500 hover:text-gray-800"
+                      aria-pressed={bookingTab === t}
+                      className={`rounded-full px-6 py-2.5 text-[14px] font-semibold transition-colors ${
+                        bookingTab === t ? "bg-ink text-white" : "text-[#5A6762] hover:text-ink"
                       }`}>
-                      <span>{t === "activities" ? "🌿" : "🍽️"}</span>
                       {t === "activities" ? "Hoạt động" : "Ẩm thực"}
+                      {t === "activities" && selections.length > 0 && <span className="ml-1.5 opacity-70">({selections.length})</span>}
+                      {t === "dining" && dishSelections.length > 0 && <span className="ml-1.5 opacity-70">({dishSelections.length})</span>}
                     </button>
                   ))}
-                </div>
-
-                {/* Section label */}
-                <div className="flex items-center justify-between">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-400">
-                    {bookingTab === "dining" ? "Chọn trải nghiệm ẩm thực" : "Chọn hoạt động"}
-                  </p>
-                  {selections.length > 0 && bookingTab === "activities" && (
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                      ✓ {selections.length} đã chọn
-                    </span>
-                  )}
                 </div>
 
                 {/* ── Dining cards ── */}
                 {bookingTab === "dining" ? (
                   dishes.length === 0 ? (
-                    <div className="rounded-2xl bg-gray-50 py-12 text-center">
-                      <p className="text-3xl">🍜</p>
-                      <p className="mt-2 text-[13px] text-gray-400">Chưa có món ăn nào.</p>
+                    <div className="rounded-3xl bg-sand-50 py-12 text-center">
+                      <p className="text-[15px] text-[#6B7671]">Chưa có món ăn nào.</p>
                     </div>
                   ) : (
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -313,38 +327,32 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
                         const sel = dishSelections.find(d => d.dishId === dish.id);
                         return (
                           <div key={dish.id}
-                            className={`group relative flex items-center gap-3.5 overflow-hidden rounded-2xl
-                                        border-2 p-3.5 transition-all duration-200 ${
-                              sel ? "border-orange-400 bg-orange-50 shadow-[0_4px_16px_rgba(249,115,22,0.15)]"
-                                  : "border-gray-100 bg-gray-50/50 hover:border-orange-200 hover:bg-white hover:shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
+                            className={`flex items-center gap-3.5 rounded-2xl p-2.5 pr-3.5 ring-1 transition-all ${
+                              sel ? "bg-jade-50 ring-2 ring-jade" : "bg-white ring-ink/[0.08] hover:ring-ink/20"
                             }`}>
-                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl
-                                            bg-gradient-to-br from-orange-700 to-red-900 flex items-center justify-center text-2xl">
+                            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-sand text-2xl">
                               {dish.image_url
                                 ? <Image src={dish.image_url} alt={dish.name} fill className="object-cover" sizes="64px" />
-                                : <span>{dish.emoji}</span>
-                              }
+                                : <span>{dish.emoji}</span>}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className={`text-[13px] font-black leading-snug line-clamp-2 ${sel ? "text-orange-900" : "text-gray-800"}`}>
-                                {dish.name}
+                              <p className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink">{dish.name}</p>
+                              <p className="mt-0.5 text-[13.5px] font-semibold text-[#3B4A44]">
+                                {dish.price}{!dish.price.includes("/") && <span className="font-normal text-[#6B7671]"> /phần</span>}
                               </p>
-                              <p className="mt-1 text-[12px] font-bold text-orange-500">
-                              {dish.price}{!dish.price.includes("/") && <span className="font-normal text-gray-400">/phần</span>}
-                            </p>
                             </div>
                             {sel ? (
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <button type="button" onClick={() => updateDishQty(dish.id, sel.qty - 1)}
-                                  className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-orange-700 font-black text-base hover:bg-orange-200 transition">−</button>
-                                <span className="w-5 text-center text-[14px] font-black text-orange-800">{sel.qty}</span>
-                                <button type="button" onClick={() => updateDishQty(dish.id, sel.qty + 1)}
-                                  className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-white font-black text-base hover:bg-orange-600 transition">+</button>
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                <button type="button" onClick={() => updateDishQty(dish.id, sel.qty - 1)} aria-label="Bớt"
+                                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[17px] font-semibold text-ink ring-1 ring-ink/10 transition hover:bg-sand">−</button>
+                                <span className="w-6 text-center text-[15px] font-bold text-ink">{sel.qty}</span>
+                                <button type="button" onClick={() => updateDishQty(dish.id, sel.qty + 1)} aria-label="Thêm"
+                                  className="flex h-8 w-8 items-center justify-center rounded-full bg-jade text-[17px] font-semibold text-white transition hover:bg-jade-700">+</button>
                               </div>
                             ) : (
                               <button type="button" onClick={() => toggleDish(dish)}
-                                className="shrink-0 rounded-xl bg-orange-500 px-3.5 py-1.5 text-[12px] font-bold text-white hover:bg-orange-600 transition shadow-[0_2px_8px_rgba(249,115,22,0.30)]">
-                                Chọn
+                                className="shrink-0 rounded-full bg-white px-4 py-2 text-[13.5px] font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-ink hover:text-white">
+                                Thêm
                               </button>
                             )}
                           </div>
@@ -356,52 +364,30 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
                   /* ── Activity cards ── */
                   <div className="grid gap-3 sm:grid-cols-2">
                     {activities.filter(a => a.category !== "DINING").map(a => {
-                      const cat      = categoryMeta[a.category] ?? { label: a.category, icon: "📌", color: "bg-gray-500 text-white" };
+                      const cat      = categoryMeta[a.category] ?? { label: a.category, icon: "", color: "" };
                       const selected = !!selections.find(s => s.activityId === a.id);
                       return (
                         <button key={a.id} type="button"
                           onClick={() => toggleActivity(a.id)}
-                          className={`group relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl
-                                      border-2 p-3.5 text-left transition-all duration-200 ${
-                            selected
-                              ? "border-emerald-500 bg-emerald-50/80 shadow-[0_4px_16px_rgba(16,185,129,0.18)]"
-                              : "border-gray-100 bg-gray-50/50 hover:border-emerald-200 hover:bg-white hover:shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
+                          aria-pressed={selected}
+                          className={`group flex w-full items-center gap-3.5 rounded-2xl p-2.5 pr-4 text-left ring-1 transition-all ${
+                            selected ? "bg-jade-50 ring-2 ring-jade" : "bg-white ring-ink/[0.08] hover:ring-ink/20"
                           }`}>
-
-                          {/* Thumbnail */}
-                          <div className={`relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br ${a.coverGradient} shadow-sm`}>
-                            {a.image_url && (
-                              <Image src={a.image_url} alt={a.name} fill className="object-cover" sizes="72px" />
-                            )}
-                            {selected && (
-                              <div className="absolute inset-0 flex items-center justify-center bg-emerald-600/50 backdrop-blur-[1px]">
-                                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-emerald-600">
-                                  <CheckIcon />
-                                </div>
-                              </div>
-                            )}
+                          <div className={`relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br ${a.coverGradient}`}>
+                            {a.image_url && <Image src={a.image_url} alt={a.name} fill className="object-cover" sizes="76px" />}
                           </div>
-
                           <div className="min-w-0 flex-1">
-                            <p className={`text-[13px] font-black leading-snug line-clamp-2 ${selected ? "text-emerald-900" : "text-gray-900"}`}>
-                              {a.name}
+                            <p className="text-[12.5px] font-semibold text-[#6B7671]">{cat.label}</p>
+                            <p className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-ink">{a.name}</p>
+                            <p className="mt-1 text-[14px] font-semibold text-ink">
+                              {fmtVnd(a.price)}đ<span className="font-normal text-[#6B7671]"> /khách</span>
                             </p>
-                            <p className={`mt-1 text-[15px] font-black ${selected ? "text-emerald-600" : "text-gray-800"}`}>
-                              {fmtVnd(a.price)}<span className="text-[11px] font-normal text-gray-400">đ/khách</span>
-                            </p>
-                            <span className={`mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${cat.color}`}>
-                              {cat.icon} {cat.label}
-                            </span>
                           </div>
-
-                          {/* Checkmark */}
-                          <div className={`ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
-                            selected
-                              ? "border-emerald-500 bg-emerald-500 text-white shadow-[0_0_8px_rgba(16,185,129,0.50)]"
-                              : "border-gray-200 group-hover:border-emerald-300"
+                          <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-all ${
+                            selected ? "bg-jade text-white" : "ring-2 ring-ink/15 group-hover:ring-ink/30"
                           }`}>
                             {selected && <CheckIcon />}
-                          </div>
+                          </span>
                         </button>
                       );
                     })}
@@ -410,50 +396,47 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
 
                 {/* Date & time */}
                 {selections.length > 0 && (
-                  <div className="rounded-2xl border-2 border-emerald-100 bg-emerald-50/50 p-4 space-y-3">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-600">Chọn ngày &amp; giờ</p>
+                  <div className="space-y-4 rounded-3xl bg-sand-50 p-4 ring-1 ring-ink/[0.06] sm:p-5">
+                    <p className="text-[14px] font-semibold text-ink">Ngày & giờ tham quan</p>
 
-                    {/* ── Custom calendar picker ── */}
                     <div>
-                      <button type="button" onClick={() => setShowCal(v => !v)}
-                        className={`flex w-full items-center gap-3 rounded-xl border-2 bg-white px-4 py-3 text-left transition-all ${
-                          showCal ? "border-emerald-500 ring-2 ring-emerald-500/20" : "border-emerald-200 hover:border-emerald-300"
+                      <button type="button" onClick={() => setShowCal(v => !v)} aria-expanded={showCal}
+                        className={`flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-left ring-1 transition-all ${
+                          showCal ? "ring-2 ring-jade" : "ring-ink/10 hover:ring-ink/25"
                         }`}>
-                        <span className="text-emerald-500"><CalendarIcon /></span>
-                        <span className={`flex-1 text-[14px] font-semibold ${sharedDate ? "text-gray-900" : "text-gray-400"}`}>
-                          {sharedDate
-                            ? new Date(sharedDate + "T00:00:00").toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
-                            : "Chọn ngày tham quan"}
+                        <span className="text-jade"><CalendarIcon /></span>
+                        <span className={`flex-1 text-[15px] font-semibold capitalize ${sharedDate ? "text-ink" : "text-[#6B7671]"}`}>
+                          {sharedDate ? fmtLongDate(sharedDate) : "Chọn ngày tham quan"}
                         </span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                          className={`shrink-0 text-gray-400 transition-transform duration-200 ${showCal ? "rotate-180" : ""}`}>
+                          className={`shrink-0 text-[#6B7671] transition-transform duration-200 ${showCal ? "rotate-180" : ""}`}>
                           <polyline points="6 9 12 15 18 9"/>
                         </svg>
                       </button>
 
                       {showCal && (
-                        <div className="mt-2 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_8px_32px_rgba(0,0,0,0.13)]">
-                          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-                            <button type="button"
+                        <div className="mt-2 overflow-hidden rounded-2xl bg-white shadow-lift ring-1 ring-ink/[0.07]">
+                          <div className="flex items-center justify-between px-4 py-3">
+                            <button type="button" aria-label="Tháng trước"
                               onClick={() => setCalMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100">
+                              className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:bg-sand">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6"/></svg>
                             </button>
-                            <p className="text-[14px] font-black text-gray-900">
-                              Tháng {calMonth.getMonth() + 1} / {calMonth.getFullYear()}
+                            <p className="font-display text-[17px] font-medium text-ink">
+                              Tháng {calMonth.getMonth() + 1}, {calMonth.getFullYear()}
                             </p>
-                            <button type="button"
+                            <button type="button" aria-label="Tháng sau"
                               onClick={() => setCalMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100">
+                              className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:bg-sand">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                             </button>
                           </div>
-                          <div className="grid grid-cols-7 px-3 pt-2">
+                          <div className="grid grid-cols-7 px-3">
                             {["CN","T2","T3","T4","T5","T6","T7"].map(d => (
-                              <div key={d} className="py-1.5 text-center text-[10px] font-bold uppercase tracking-wide text-gray-400">{d}</div>
+                              <div key={d} className="py-1.5 text-center text-[12px] font-semibold text-[#6B7671]">{d}</div>
                             ))}
                           </div>
-                          <div className="grid grid-cols-7 gap-y-0.5 px-3 pb-3">
+                          <div className="grid grid-cols-7 gap-1 px-3 pb-3">
                             {(() => {
                               const yr = calMonth.getFullYear();
                               const mo = calMonth.getMonth();
@@ -470,28 +453,27 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
                                 cells.push(
                                   <button key={d} type="button" disabled={past}
                                     onClick={() => { handleDateChange(ds); setShowCal(false); }}
-                                    className={`relative flex h-9 w-full items-center justify-center rounded-xl text-[13px] transition-all ${
-                                      sel  ? "bg-emerald-600 font-black text-white shadow-[0_4px_10px_rgba(16,185,129,0.40)]" :
-                                      past ? "cursor-not-allowed text-gray-300" :
-                                      tod  ? "border-2 border-emerald-400 font-black text-emerald-700 hover:bg-emerald-50" :
-                                             "font-medium text-gray-700 hover:bg-emerald-50 hover:text-emerald-700"
+                                    className={`relative flex h-10 w-full items-center justify-center rounded-full text-[14px] transition-all ${
+                                      sel  ? "bg-ink font-bold text-white" :
+                                      past ? "cursor-not-allowed text-ink/20" :
+                                      tod  ? "font-bold text-jade ring-1 ring-jade hover:bg-jade-50" :
+                                             "font-medium text-ink hover:bg-sand"
                                     }`}>
                                     {d}
-                                    {tod && !sel && <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-emerald-500" />}
                                   </button>
                                 );
                               }
                               return cells;
                             })()}
                           </div>
-                          <div className="flex items-center justify-between border-t border-gray-100 px-4 py-2.5">
+                          <div className="flex items-center justify-between border-t border-ink/[0.06] px-4 py-2.5">
                             <button type="button"
                               onClick={() => { const t = getTodayString(); handleDateChange(t); setCalMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1)); setShowCal(false); }}
-                              className="text-[12px] font-bold text-emerald-600 transition hover:text-emerald-700">
+                              className="text-[13.5px] font-semibold text-jade transition hover:text-sun-600">
                               Hôm nay
                             </button>
                             <button type="button" onClick={() => setShowCal(false)}
-                              className="text-[12px] font-semibold text-gray-400 transition hover:text-gray-600">
+                              className="text-[13.5px] font-semibold text-[#6B7671] transition hover:text-ink">
                               Đóng
                             </button>
                           </div>
@@ -499,20 +481,21 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
                       )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                       {getMockSlots(selections[0].activityId, sharedDate).map(slot => {
                         const full     = slot.available === 0;
                         const selected = sharedSlot === slot.time;
                         return (
                           <button key={slot.id} type="button" disabled={full}
                             onClick={() => handleSlotChange(slot.time)}
-                            className={`rounded-xl border-2 py-3 text-center transition-all duration-200 ${
-                              full     ? "cursor-not-allowed border-gray-100 bg-white/60 text-gray-300" :
-                              selected ? "border-emerald-500 bg-emerald-600 text-white shadow-[0_4px_12px_rgba(16,185,129,0.35)]" :
-                                         "border-gray-200 bg-white text-gray-700 hover:border-emerald-300 hover:bg-emerald-50"
+                            aria-pressed={selected}
+                            className={`rounded-2xl py-3 text-center ring-1 transition-all ${
+                              full     ? "cursor-not-allowed bg-white/60 text-ink/25 ring-ink/[0.05]" :
+                              selected ? "bg-ink text-white ring-ink" :
+                                         "bg-white text-ink ring-ink/10 hover:ring-ink/30"
                             }`}>
-                            <p className="text-[14px] font-black">{slot.time}</p>
-                            {full && <p className="mt-0.5 text-[9px] text-gray-300">Hết chỗ</p>}
+                            <p className="text-[15px] font-semibold">{slot.time}</p>
+                            {full && <p className="mt-0.5 text-[11px]">Hết chỗ</p>}
                           </button>
                         );
                       })}
@@ -520,52 +503,43 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
                   </div>
                 )}
 
-                {/* Guest count input */}
-                <div className="rounded-2xl border-2 border-gray-100 bg-white p-3 sm:p-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-                  <div className="mb-3 flex items-center gap-2">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
-                      <UsersIcon />
+                {/* Guest count */}
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white p-4 ring-1 ring-ink/[0.08] sm:p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-jade-50 text-jade"><UsersIcon /></span>
+                    <div>
+                      <p className="text-[15px] font-semibold text-ink">Số lượng khách</p>
+                      <p className="text-[13px] text-[#6B7671]">Tạm tính vé: <span className="font-semibold text-ink">{fmtVnd(activityTotal)}đ</span></p>
                     </div>
-                    <span className="text-[12px] font-bold text-gray-700">Số lượng khách</span>
                   </div>
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <button type="button"
+                  <div className="flex items-center gap-2">
+                    <button type="button" aria-label="Giảm số khách"
                       onClick={() => updateGuest("guestCount", Math.max(1, guest.guestCount - 1))}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-gray-200 bg-white
-                                 text-[18px] font-black text-gray-500 transition hover:border-emerald-400 hover:text-emerald-600 active:scale-95">
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[20px] text-ink ring-1 ring-ink/15 transition hover:bg-sand active:scale-95">
                       −
                     </button>
                     <input
-                      type="text"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
+                      type="text" inputMode="numeric" pattern="[0-9]*" aria-label="Số khách"
                       value={guest.guestCount}
                       onChange={e => updateGuest("guestCount", Math.max(1, Number(e.target.value.replace(/\D/g, "")) || 1))}
-                      className="min-w-0 flex-1 rounded-xl border-2 border-gray-100 bg-gray-50 py-2.5 text-center text-[22px] font-black
-                                 text-gray-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2
-                                 focus:ring-emerald-500/20 transition"
+                      className="w-16 border-0 bg-transparent text-center font-display text-[26px] font-semibold text-ink focus:outline-none focus:ring-0"
                     />
-                    <button type="button"
+                    <button type="button" aria-label="Tăng số khách"
                       onClick={() => updateGuest("guestCount", guest.guestCount + 1)}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl
-                                 bg-emerald-600 text-[18px] font-black text-white shadow-[0_4px_10px_rgba(16,185,129,0.35)]
-                                 transition hover:bg-emerald-500 active:scale-95">
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-[20px] text-white transition hover:bg-ink-800 active:scale-95">
                       +
                     </button>
                   </div>
-                  <p className="mt-2.5 text-center text-[11px] text-gray-400">
-                    {guest.guestCount === 1 ? "1 người" : `${guest.guestCount} người`} · Tổng{" "}
-                    <span className="font-bold text-emerald-600">{new Intl.NumberFormat("vi-VN").format(activityTotal)}đ</span>
-                  </p>
                 </div>
 
-                <button onClick={() => setStep(2)} disabled={!canProceedStep1()}
-                  className={`w-full rounded-2xl py-4 text-[15px] font-black transition-all duration-200 ${
-                    canProceedStep1()
-                      ? "bg-emerald-600 text-white shadow-[0_6px_20px_rgba(16,185,129,0.40)] hover:bg-emerald-500 hover:-translate-y-0.5"
-                      : "cursor-not-allowed bg-gray-100 text-gray-400"
-                  }`}>
-                  Tiếp theo →
+                {selections.length === 0 && dishSelections.length > 0 && (
+                  <p className="text-center text-[14px] text-sun-700">Món ăn được đặt kèm vé — vui lòng chọn ít nhất 1 hoạt động.</p>
+                )}
+                {selections.length > 0 && !sharedSlot && (
+                  <p className="text-center text-[14px] text-[#6B7671]">Chọn khung giờ tham quan để tiếp tục.</p>
+                )}
+                <button onClick={() => setStep(2)} disabled={!canProceedStep1()} className={`${BTN_PRIMARY} hidden w-full md:flex`}>
+                  Tiếp tục <NextArrow />
                 </button>
               </div>
             )}
@@ -574,135 +548,93 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
             {step === 2 && (
               <div className="space-y-5">
                 {[
-                  { key: "guestName",  label: "Họ và tên",    type: "text",  placeholder: "Nguyễn Văn A",      icon: <UserIcon />  },
-                  { key: "guestEmail", label: "Email",         type: "email", placeholder: "email@example.com", icon: <MailIcon />  },
-                  { key: "guestPhone", label: "Số điện thoại", type: "tel",   placeholder: "0901 234 567",       icon: <PhoneIcon /> },
-                ].map(({ key, label, type, placeholder, icon }) => (
-                  <div key={key}>
-                    <label className="mb-1.5 block text-[12px] font-bold uppercase tracking-[0.14em] text-gray-500">{label}</label>
-                    <div className="relative">
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">{icon}</span>
-                      <input type={type} placeholder={placeholder}
+                  { key: "guestName",  label: "Họ và tên",     type: "text",  placeholder: "Nguyễn Văn A",      icon: <UserIcon />,  auto: "name"  },
+                  { key: "guestEmail", label: "Email nhận vé", type: "email", placeholder: "email@example.com", icon: <MailIcon />,  auto: "email" },
+                  { key: "guestPhone", label: "Số điện thoại", type: "tel",   placeholder: "0901 234 567",      icon: <PhoneIcon />, auto: "tel"   },
+                ].map(({ key, label, type, placeholder, icon, auto }) => (
+                  <label key={key} className="block">
+                    <span className="mb-2 block text-[14px] font-semibold text-ink">{label}</span>
+                    <span className="relative block">
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6B7671]">{icon}</span>
+                      <input type={type} placeholder={placeholder} autoComplete={auto}
                         value={guest[key as keyof GuestInfo] as string}
                         onChange={e => updateGuest(key as keyof GuestInfo, e.target.value)}
                         className={INPUT_BASE} />
-                    </div>
-                  </div>
+                    </span>
+                  </label>
                 ))}
+                <p className="text-[13.5px] text-[#6B7671]">Vé điện tử và mã QR sẽ được gửi tới email này.</p>
 
-                <div className="flex gap-3 pt-2">
-                  <button onClick={() => setStep(1)}
-                    className="flex-1 rounded-2xl border border-gray-200 py-3.5 text-[13px] font-semibold text-gray-600 transition hover:bg-gray-50">
-                    ← Quay lại
-                  </button>
-                  <button onClick={() => setStep(3)} disabled={!canProceedStep2()}
-                    className={`flex-[2] rounded-2xl py-3.5 text-[14px] font-black transition-all duration-200 ${
-                      canProceedStep2()
-                        ? "bg-emerald-600 text-white shadow-[0_6px_20px_rgba(16,185,129,0.40)] hover:bg-emerald-500 hover:-translate-y-0.5"
-                        : "cursor-not-allowed bg-gray-100 text-gray-400"
-                    }`}>
-                    Xem lại →
+                <div className="hidden gap-3 pt-2 md:flex">
+                  <button onClick={() => setStep(1)} className={`${BTN_SECOND} flex-1`}>← Quay lại</button>
+                  <button onClick={() => setStep(3)} disabled={!canProceedStep2()} className={`${BTN_PRIMARY} flex-[2]`}>
+                    Xem lại đơn <NextArrow />
                   </button>
                 </div>
+                <button onClick={() => setStep(1)} className="text-[14px] font-semibold text-jade md:hidden">← Quay lại bước 1</button>
               </div>
             )}
 
             {/* ════ STEP 3 ════ */}
             {step === 3 && (
-              <div className="space-y-5">
-                {/* Ticket card */}
-                <div className="overflow-hidden rounded-2xl border border-dashed border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-white">
-
-                  <div className="flex items-center gap-3 border-b border-dashed border-emerald-200 px-5 py-3.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full
-                                    bg-gradient-to-br from-emerald-500 to-teal-500 text-[14px] font-black text-white
-                                    shadow-[0_0_12px_rgba(16,185,129,0.35)]">
-                      {guest.guestName.charAt(0).toUpperCase()}
+              <div className="space-y-6">
+                {/* Ticket */}
+                <div className="overflow-hidden rounded-[24px] bg-sand-50 ring-1 ring-ink/[0.07]">
+                  <div className="flex flex-wrap items-center gap-3 px-5 py-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-display text-[20px] font-medium leading-tight text-ink">{guest.guestName}</p>
+                      <p className="truncate text-[13.5px] text-[#6B7671]">{guest.guestEmail} · {guest.guestPhone}</p>
                     </div>
-                    <div>
-                      <p className="text-[13px] font-bold text-gray-900">{guest.guestName}</p>
-                      <p className="text-[11px] text-gray-400">{guest.guestEmail} · {guest.guestPhone}</p>
-                    </div>
-                    <span className="ml-auto flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                      <UsersIcon /> {guest.guestCount} khách
+                    <span className="rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-ink ring-1 ring-ink/10">
+                      {guest.guestCount} khách
                     </span>
                   </div>
 
-                  {selections.map((sel, idx) => {
-                    const act = selectedActivities.find(a => a.id === sel.activityId)!;
-                    if (!act) return null;
-                    const cat = categoryMeta[act.category] ?? { label: act.category, icon: "📌", color: "bg-gray-500 text-white" };
-                    return (
-                      <div key={sel.activityId}>
-                        <div className="flex gap-3 px-5 py-4">
-                          <div className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br ${act.coverGradient} shadow-sm`}>
-                            {act.image_url && (
-                              <Image src={act.image_url} alt={act.name} fill className="object-cover" sizes="64px" />
-                            )}
-                            <div className="absolute inset-0 bg-black/10" />
+                  <ul className="divide-y divide-ink/[0.06] border-t border-ink/[0.06]">
+                    {selections.map(sel => {
+                      const act = selectedActivities.find(a => a.id === sel.activityId);
+                      if (!act) return null;
+                      return (
+                        <li key={sel.activityId} className="flex gap-3.5 px-5 py-4">
+                          <div className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br ${act.coverGradient}`}>
+                            {act.image_url && <Image src={act.image_url} alt={act.name} fill className="object-cover" sizes="56px" />}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="text-[13px] font-black leading-snug text-gray-900">{act.name}</p>
-                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${cat.color}`}>
-                                {cat.icon} {cat.label}
-                              </span>
-                            </div>
-                            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                              <span className="flex items-center gap-1 text-[11px] text-gray-500">
-                                <CalendarIcon />
-                                {new Date(sel.date + "T00:00:00").toLocaleDateString("vi-VN", { dateStyle: "medium" })}
-                              </span>
-                              <span className="flex items-center gap-1 text-[11px] text-gray-500">
-                                <ClockIcon /> {sel.slotTime}
-                              </span>
-                            </div>
-                            <p className="mt-1.5 text-[13px] font-black text-emerald-600">
-                              {fmtVnd(act.price * guest.guestCount)}đ
+                            <p className="text-[15px] font-semibold leading-snug text-ink">{act.name}</p>
+                            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-[#6B7671]">
+                              <span className="flex items-center gap-1"><CalendarIcon /> {fmtShortDate(sel.date)}</span>
+                              <span className="flex items-center gap-1"><ClockIcon /> {sel.slotTime}</span>
                             </p>
                           </div>
-                        </div>
-                        {idx < selections.length - 1 && (
-                          <div className="mx-5 border-t border-dashed border-emerald-100" />
-                        )}
-                      </div>
-                    );
-                  })}
-
+                          <p className="shrink-0 text-[15px] font-semibold text-ink">{fmtVnd(act.price * guest.guestCount)}đ</p>
+                        </li>
+                      );
+                    })}
+                    {dishSelections.map(d => (
+                      <li key={d.dishId} className="flex items-center justify-between gap-3 px-5 py-3 text-[14.5px]">
+                        <span className="text-ink">{d.dishName} <span className="text-[#6B7671]">×{d.qty}</span></span>
+                        <span className="font-semibold text-ink">{fmtVnd(parseDishPrice(d.price) * d.qty)}đ</span>
+                      </li>
+                    ))}
+                  </ul>
                   {dishSelections.length > 0 && (
-                    <>
-                      <div className="mx-5 border-t border-dashed border-orange-200" />
-                      <div className="px-5 py-3">
-                        <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-orange-500">🍽️ Đơn ăn uống</p>
-                        {dishSelections.map(d => (
-                          <div key={d.dishId} className="flex items-center justify-between py-1.5">
-                            <span className="text-[13px] text-gray-700">{d.dishName} <span className="text-gray-400">×{d.qty}</span></span>
-                            <span className="text-[12px] font-semibold text-orange-600">
-                              {fmtVnd(parseDishPrice(d.price) * d.qty)}đ
-                            </span>
-                          </div>
-                        ))}
-                        <p className="mt-2 text-[11px] italic text-orange-400">* Đơn ăn uống xác nhận khi check-in</p>
-                      </div>
-                    </>
+                    <p className="px-5 pb-3 text-[12.5px] text-[#6B7671]">* Đơn ăn uống được xác nhận khi check-in.</p>
                   )}
 
-                  <div className="relative flex items-center">
-                    <div className="absolute -left-3 h-6 w-6 rounded-full bg-white" />
-                    <div className="absolute -right-3 h-6 w-6 rounded-full bg-white" />
-                    <div className="w-full border-t border-dashed border-emerald-200" />
+                  <div className="relative h-5" aria-hidden="true">
+                    <span className="absolute -left-2.5 top-0 h-5 w-5 rounded-full bg-white ring-1 ring-ink/[0.07]" />
+                    <span className="absolute -right-2.5 top-0 h-5 w-5 rounded-full bg-white ring-1 ring-ink/[0.07]" />
+                    <span className="absolute inset-x-5 top-1/2 border-t-2 border-dashed border-ink/10" />
                   </div>
 
-                  <div className="flex items-center justify-between bg-gradient-to-r from-emerald-700 to-teal-700 px-5 py-4">
+                  <div className="flex items-end justify-between px-5 pb-5 pt-2">
                     <div>
-                      <p className="text-[11px] font-medium text-emerald-200">Tổng thanh toán</p>
-                      <p className="text-[11px] text-emerald-300">
+                      <p className="text-[13.5px] text-[#6B7671]">Tổng thanh toán</p>
+                      <p className="text-[12.5px] text-[#6B7671]">
                         {selections.length > 0 && `${selections.length} hoạt động · `}{guest.guestCount} khách
                       </p>
                     </div>
-                    <p className="text-[26px] font-black text-white">
-                      {fmtVnd(totalPrice)}<span className="text-sm font-normal">đ</span>
-                    </p>
+                    <p className="font-display text-[30px] font-semibold leading-none tracking-[-0.02em] text-ink">{fmtVnd(totalPrice)}đ</p>
                   </div>
                 </div>
 
@@ -714,87 +646,68 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
                   const addInfo     = encodeURIComponent(bookingRef);
                   const qrUrl       = `https://img.vietqr.io/image/${bankId}-${bankAccount}-compact2.png?amount=${totalPrice}&addInfo=${addInfo}&accountName=${encodeURIComponent(bankName)}`;
                   return (
-                    <div className="overflow-hidden rounded-2xl ring-1 ring-blue-100">
-                      <div className="bg-blue-600 px-5 py-3.5 text-center">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-100">Quét mã thanh toán</p>
-                        <p className="mt-0.5 text-[12px] text-blue-200">Dùng app ngân hàng bất kỳ hỗ trợ VietQR</p>
+                    <div className="overflow-hidden rounded-[24px] bg-ink text-white">
+                      <div className="px-5 pb-1 pt-5 sm:px-6">
+                        <p className="font-display text-[20px] font-medium">Quét mã để thanh toán</p>
+                        <p className="mt-0.5 text-[13.5px] text-white/60">Dùng app ngân hàng bất kỳ hỗ trợ VietQR</p>
                       </div>
-                      <div className="flex flex-col items-center gap-5 bg-blue-50/40 px-5 py-5 sm:flex-row sm:gap-6">
-                        <div className="shrink-0 rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                      <div className="flex flex-col items-center gap-6 p-5 sm:flex-row sm:items-start sm:p-6">
+                        <div className="shrink-0 rounded-2xl bg-white p-3">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={qrUrl} alt="VietQR thanh toán" width={160} height={160} className="h-40 w-40 object-contain" />
+                          <img src={qrUrl} alt="Mã VietQR thanh toán" width={168} height={168} className="h-[168px] w-[168px] object-contain" />
                         </div>
-                        <div className="flex-1 space-y-3 text-center sm:text-left">
+                        <dl className="grid w-full flex-1 grid-cols-2 gap-x-4 gap-y-3.5 text-left">
                           {[
-                            { label: "Ngân hàng",    value: bankId, mono: false },
-                            { label: "Số tài khoản", value: bankAccount, mono: true },
-                            { label: "Chủ tài khoản", value: bankName, mono: false },
+                            { label: "Ngân hàng",     value: bankId,      mono: false },
+                            { label: "Chủ tài khoản", value: bankName,    mono: false },
+                            { label: "Số tài khoản",  value: bankAccount, mono: true  },
+                            { label: "Số tiền",       value: `${fmtVnd(totalPrice)}đ`, mono: false },
                           ].map(({ label, value, mono }) => (
                             <div key={label}>
-                              <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{label}</p>
-                              <p className={`text-[14px] font-black text-gray-900 ${mono ? "font-mono tracking-widest" : ""}`}>{value}</p>
+                              <dt className="text-[12px] text-white/55">{label}</dt>
+                              <dd className={`mt-0.5 text-[15px] font-semibold ${mono ? "font-mono tracking-wider" : ""}`}>{value}</dd>
                             </div>
                           ))}
-                          <div>
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Số tiền</p>
-                            <p className="text-[20px] font-black text-blue-600">{fmtVnd(totalPrice)}<span className="text-sm font-normal">đ</span></p>
+                          <div className="col-span-2 rounded-2xl bg-white/[0.08] px-4 py-3 ring-1 ring-white/10">
+                            <dt className="text-[12px] text-white/55">Nội dung chuyển khoản (bắt buộc)</dt>
+                            <dd className="mt-0.5 font-mono text-[17px] font-bold tracking-wider text-sun-100">{bookingRef}</dd>
                           </div>
-                          <div>
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Nội dung CK</p>
-                            <p className="font-mono text-[14px] font-black tracking-widest text-blue-700">{bookingRef}</p>
-                          </div>
-                        </div>
+                        </dl>
                       </div>
-                      <div className="border-t border-blue-100 bg-blue-50 px-5 py-3 text-center">
-                        <p className="text-[11px] text-blue-600">
-                          Sau khi chuyển khoản thành công, nhấn <strong>Xác nhận</strong> bên dưới
-                        </p>
-                      </div>
+                      <p className="border-t border-white/10 px-5 py-3.5 text-center text-[13.5px] text-white/70 sm:px-6">
+                        Sau khi chuyển khoản thành công, bấm <strong className="text-white">Xác nhận</strong> bên dưới.
+                      </p>
                     </div>
                   );
                 })()}
 
-                {/* Lưu ý chính sách hoàn tiền */}
-                <div className="rounded-2xl bg-amber-50 ring-1 ring-amber-200 px-4 py-4 space-y-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-base">⚠️</span>
-                    <p className="text-[12px] font-bold text-amber-900">Lưu ý chính sách hoàn tiền</p>
-                  </div>
-                  <div className="space-y-1.5 text-[12px] text-amber-800 leading-relaxed">
-                    <div className="flex gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-                      <span><strong>Trong 24 giờ</strong> sau khi chuyển khoản: có thể hoàn tiền hoặc đổi sang ngày khác.</span>
-                    </div>
-                    <div className="flex gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-                      <span><strong>Sau 24 giờ:</strong> không hoàn tiền — chỉ hỗ trợ đổi lịch trong 30 ngày (1 lần, tùy chỗ còn).</span>
-                    </div>
-                    <div className="flex gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-                      <span>Yêu cầu hoàn tiền phải kèm <strong>ảnh biên lai chuyển khoản</strong> thể hiện rõ số tiền, ngân hàng và mã giao dịch.</span>
-                    </div>
-                  </div>
-                  <p className="text-[11px] text-amber-700">
-                    Liên hệ: <a href="tel:0374245367" className="font-semibold underline">037 424 5367</a>
+                {/* Refund policy */}
+                <div className="rounded-[24px] bg-sun-50 p-5 ring-1 ring-sun-100">
+                  <p className="text-[15px] font-semibold text-ink">Chính sách hoàn tiền</p>
+                  <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-[#3B4A44]">
+                    <li className="flex gap-2.5"><span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                      <span><strong>Trong 24 giờ</strong> sau khi chuyển khoản: có thể hoàn tiền hoặc đổi sang ngày khác.</span></li>
+                    <li className="flex gap-2.5"><span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                      <span><strong>Sau 24 giờ:</strong> không hoàn tiền — chỉ hỗ trợ đổi lịch trong 30 ngày (1 lần, tùy chỗ còn).</span></li>
+                    <li className="flex gap-2.5"><span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                      <span>Yêu cầu hoàn tiền cần kèm <strong>ảnh biên lai chuyển khoản</strong> thể hiện rõ số tiền, ngân hàng và mã giao dịch.</span></li>
+                  </ul>
+                  <p className="mt-3 text-[13.5px] text-[#5A6762]">
+                    Hỗ trợ: <a href="tel:+84374245367" className="font-semibold text-jade">037 424 5367</a>
                   </p>
                 </div>
 
-                <div className="flex gap-3">
-                  <button onClick={() => setStep(2)}
-                    className="flex-1 rounded-2xl border border-gray-200 py-3.5 text-[13px] font-semibold text-gray-600 transition hover:bg-gray-50">
-                    ← Sửa lại
-                  </button>
-                  <button onClick={handleSubmit} disabled={isPending}
-                    className="flex-[2] rounded-2xl bg-blue-600 py-3.5 text-[14px] font-black text-white
-                               shadow-[0_6px_20px_rgba(37,99,235,0.35)] transition-all
-                               hover:bg-blue-500 hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0">
-                    {isPending ? "Đang xử lý…" : "Tôi đã chuyển khoản → Xác nhận"}
+                <div className="hidden gap-3 md:flex">
+                  <button onClick={() => setStep(2)} className={`${BTN_SECOND} flex-1`}>← Sửa lại</button>
+                  <button onClick={handleSubmit} disabled={isPending} className={`${BTN_PRIMARY} flex-[2]`}>
+                    {isPending ? "Đang xử lý…" : "Tôi đã chuyển khoản — Xác nhận"}
                   </button>
                 </div>
+                <button onClick={() => setStep(2)} className="text-[14px] font-semibold text-jade md:hidden">← Sửa thông tin</button>
 
-                <p className="text-center text-[11px] text-gray-400">
+                <p className="text-center text-[13px] text-[#6B7671]">
                   Bằng cách xác nhận, bạn đồng ý với{" "}
-                  <a href="/terms" className="text-emerald-600 underline hover:text-emerald-700">điều khoản sử dụng</a>.
+                  <a href="/terms" className="font-semibold text-jade underline underline-offset-4">điều khoản sử dụng</a>.
                 </p>
               </div>
             )}
@@ -802,143 +715,94 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
         </div>
 
         {/* ══════ RIGHT: Summary ══════ */}
-        <div className="space-y-4 self-start lg:sticky lg:top-24">
-
-          {/* Booking summary */}
-          <div className="overflow-hidden rounded-3xl bg-white shadow-[0_2px_20px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04]">
-
-            <div className="border-b border-gray-100 px-5 py-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-400">Tóm tắt đặt vé</p>
+        <aside className="space-y-4 self-start lg:sticky lg:top-24">
+          <div className="overflow-hidden rounded-[28px] bg-white ring-1 ring-ink/[0.07]">
+            <div className="px-5 pb-3 pt-5">
+              <p className="font-display text-[19px] font-medium text-ink">Đơn của bạn</p>
             </div>
 
             {selections.length > 0 || dishSelections.length > 0 ? (
               <>
-                {selections.length > 0 && (
-                  <div className="divide-y divide-gray-50">
-                    {selections.map(sel => {
-                      const act = activities.find(a => a.id === sel.activityId);
-                      if (!act) return null;
-                      return (
-                        <div key={sel.activityId} className="flex items-center gap-3 px-5 py-3.5">
-                          <div className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br ${act.coverGradient} shadow-sm`}>
-                            {act.image_url && (
-                              <Image src={act.image_url} alt={act.name} fill className="object-cover" sizes="44px" />
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-[12px] font-bold text-gray-800">{act.name}</p>
-                            <p className="text-[11px] text-gray-400">
-                              {sel.date
-                                ? new Date(sel.date + "T00:00:00").toLocaleDateString("vi-VN")
-                                : "Chưa chọn ngày"}
-                              {sel.slotTime ? ` · ${sel.slotTime}` : ""}
-                            </p>
-                          </div>
-                          <p className="shrink-0 text-[13px] font-black text-emerald-600">
-                            {fmtVnd(act.price * guest.guestCount)}đ
+                <ul className="divide-y divide-ink/[0.06] border-t border-ink/[0.06]">
+                  {selections.map(sel => {
+                    const act = activities.find(a => a.id === sel.activityId);
+                    if (!act) return null;
+                    return (
+                      <li key={sel.activityId} className="flex items-center gap-3 px-5 py-3.5">
+                        <div className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br ${act.coverGradient}`}>
+                          {act.image_url && <Image src={act.image_url} alt={act.name} fill className="object-cover" sizes="44px" />}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-[14px] font-semibold text-ink">{act.name}</p>
+                          <p className="text-[12.5px] text-[#6B7671]">
+                            {sel.date ? fmtShortDate(sel.date) : "Chưa chọn ngày"}
+                            {sel.slotTime ? ` · ${sel.slotTime}` : " · chưa chọn giờ"}
                           </p>
                         </div>
-                      );
-                    })}
-                  </div>
-                )}
+                        <p className="shrink-0 text-[14px] font-semibold text-ink">{fmtVnd(act.price * guest.guestCount)}đ</p>
+                      </li>
+                    );
+                  })}
+                  {dishSelections.map(d => (
+                    <li key={d.dishId} className="flex items-center justify-between gap-3 px-5 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-[14px] font-semibold text-ink">{d.dishName}</p>
+                        <p className="text-[12.5px] text-[#6B7671]">{d.price} × {d.qty}</p>
+                      </div>
+                      <p className="shrink-0 text-[14px] font-semibold text-ink">{fmtVnd(parseDishPrice(d.price) * d.qty)}đ</p>
+                    </li>
+                  ))}
+                </ul>
 
-                {dishSelections.length > 0 && (
-                  <div className="border-t border-dashed border-orange-200 bg-orange-50/40">
-                    <p className="px-5 pb-1 pt-3 text-[10px] font-bold uppercase tracking-wider text-orange-400">🍽️ Ẩm thực</p>
-                    <div className="divide-y divide-orange-100/60">
-                      {dishSelections.map(d => (
-                        <div key={d.dishId} className="flex items-center justify-between px-5 py-2.5">
-                          <div>
-                            <p className="text-[12px] font-semibold text-gray-800">{d.dishName}</p>
-                            <p className="text-[11px] text-gray-400">{d.price} × {d.qty}</p>
-                          </div>
-                          <p className="text-[12px] font-bold text-orange-500">
-                            {fmtVnd(parseDishPrice(d.price) * d.qty)}đ
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="border-t border-gray-100 px-5 py-3">
-                  <div className="flex items-center justify-between text-[13px]">
-                    <span className="text-gray-500">Số khách</span>
-                    <span className="font-bold text-gray-900">{guest.guestCount} người</span>
-                  </div>
+                <div className="flex items-center justify-between border-t border-ink/[0.06] px-5 py-3 text-[14px]">
+                  <span className="text-[#6B7671]">Số khách</span>
+                  <span className="font-semibold text-ink">{guest.guestCount} người</span>
                 </div>
-
-                <div className="flex items-center justify-between bg-gradient-to-r from-emerald-700 to-teal-700 px-5 py-4">
-                  <span className="text-[12px] font-semibold text-emerald-200">Tổng cộng</span>
-                  <span className="text-[20px] font-black text-white">
-                    {fmtVnd(totalPrice)}<span className="text-sm font-normal">đ</span>
-                  </span>
+                <div className="flex items-center justify-between bg-ink px-5 py-4">
+                  <span className="text-[14px] text-white/70">Tổng cộng</span>
+                  <span className="font-display text-[24px] font-semibold text-white">{fmtVnd(totalPrice)}đ</span>
                 </div>
               </>
             ) : (
-              <div className="px-5 py-12 text-center">
-                <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl
-                                border-2 border-dashed border-gray-200 text-3xl text-gray-300">
-                  🎫
-                </div>
-                <p className="text-[13px] font-bold text-gray-600">Chưa chọn hoạt động</p>
-                <p className="mt-1 text-[12px] text-gray-400">Chọn một hoặc nhiều tour ở bên trái</p>
+              <div className="border-t border-ink/[0.06] px-5 py-10 text-center">
+                <p className="text-[15px] font-semibold text-ink">Chưa chọn trải nghiệm nào</p>
+                <p className="mt-1 text-[13.5px] text-[#6B7671]">Chọn một hoặc nhiều hoạt động ở bên trái.</p>
               </div>
             )}
           </div>
 
-          {/* Trust badges */}
-          <div className="overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.04]">
-            <div className="px-5 pt-4 pb-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">Cam kết của chúng tôi</p>
-            </div>
-            <div className="divide-y divide-gray-50 px-5 pb-4">
-              {[
-                { icon: "✅", label: "Xác nhận tức thì",   desc: "Nhận email & SMS ngay",     bg: "bg-emerald-100", color: "text-emerald-600" },
-                { icon: "📱", label: "QR không cần in vé", desc: "Check-in bằng điện thoại",  bg: "bg-blue-100",    color: "text-blue-600"    },
-                { icon: "🔄", label: "Hoàn vé 100%",       desc: "Hủy trước 24 giờ",          bg: "bg-violet-100",  color: "text-violet-600"  },
-                { icon: "🔒", label: "Bảo mật SSL",        desc: "Thanh toán an toàn tuyệt đối", bg: "bg-slate-100", color: "text-slate-600"  },
-              ].map(({ icon, label, desc, bg, color }) => (
-                <div key={label} className="flex items-center gap-3 py-3">
-                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${bg} text-lg`}>
-                    {icon}
-                  </div>
-                  <div>
-                    <p className={`text-[12px] font-bold ${color}`}>{label}</p>
-                    <p className="text-[11px] text-gray-400">{desc}</p>
-                  </div>
+          <ul className="space-y-3 rounded-[28px] bg-sand-50 p-5 ring-1 ring-ink/[0.05]">
+            {[
+              { label: "Xác nhận tức thì",   desc: "Mã QR hiện ngay sau khi đặt" },
+              { label: "Không cần in vé",    desc: "Check-in bằng điện thoại tại cổng" },
+              { label: "Đổi lịch linh hoạt", desc: "Hỗ trợ đổi ngày theo chính sách" },
+            ].map(({ label, desc }) => (
+              <li key={label} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-jade-50 text-jade"><CheckIcon /></span>
+                <div>
+                  <p className="text-[14px] font-semibold text-ink">{label}</p>
+                  <p className="text-[13px] text-[#6B7671]">{desc}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </div>
 
     {/* ── Sticky mobile CTA ─────────────────────────────────────── */}
     {(() => {
+      const bar = "fixed bottom-0 left-0 right-0 z-30 border-t border-ink/[0.06] bg-white/95 px-4 py-3 backdrop-blur-md md:hidden";
       if (step === 1 && (selections.length > 0 || dishSelections.length > 0)) {
-        const actCount  = selections.length;
-        const dishCount = dishSelections.length;
-        let summaryText = "";
-        if (actCount > 0) {
-          summaryText = `${actCount} hoạt động · ${fmtVnd(activityTotal)}đ`;
-        } else if (dishCount > 0) {
-          summaryText = `${dishCount} món · ${fmtVnd(dishTotal)}đ`;
-        }
         return (
-          <div className="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+          <div className={bar}>
             <div className="flex items-center gap-3">
-              <p className="min-w-0 flex-1 truncate text-[12px] font-semibold text-gray-600">{summaryText}</p>
-              <button onClick={() => setStep(2)} disabled={!canProceedStep1()}
-                className={`shrink-0 rounded-xl px-5 py-2.5 text-[13px] font-black transition-all ${
-                  canProceedStep1()
-                    ? "bg-emerald-600 text-white shadow-[0_4px_14px_rgba(16,185,129,0.35)] hover:bg-emerald-500"
-                    : "cursor-not-allowed bg-gray-200 text-gray-400"
-                }`}>
-                Tiếp theo →
+              <div className="min-w-0 flex-1">
+                <p className="text-[12.5px] text-[#6B7671]">Tạm tính</p>
+                <p className="truncate font-display text-[19px] font-semibold text-ink">{fmtVnd(totalPrice)}đ</p>
+              </div>
+              <button onClick={() => setStep(2)} disabled={!canProceedStep1()} className={`${BTN_PRIMARY} shrink-0 px-6`}>
+                Tiếp tục <NextArrow />
               </button>
             </div>
           </div>
@@ -946,24 +810,18 @@ export default function BookingForm({ activities, categoryMeta, preselectedActiv
       }
       if (step === 2) {
         return (
-          <div className="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-            <button onClick={() => setStep(3)} disabled={!canProceedStep2()}
-              className={`w-full rounded-xl py-3 text-[13px] font-black transition-all ${
-                canProceedStep2()
-                  ? "bg-emerald-600 text-white shadow-[0_4px_14px_rgba(16,185,129,0.35)] hover:bg-emerald-500"
-                  : "cursor-not-allowed bg-gray-200 text-gray-400"
-              }`}>
-              Xem lại →
+          <div className={bar}>
+            <button onClick={() => setStep(3)} disabled={!canProceedStep2()} className={`${BTN_PRIMARY} w-full`}>
+              Xem lại đơn <NextArrow />
             </button>
           </div>
         );
       }
       if (step === 3) {
         return (
-          <div className="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-            <button onClick={handleSubmit} disabled={isPending}
-              className="w-full rounded-xl bg-blue-600 py-3 text-[13px] font-black text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition hover:bg-blue-500 disabled:opacity-60">
-              {isPending ? "Đang xử lý…" : "Tôi đã chuyển khoản → Xác nhận"}
+          <div className={bar}>
+            <button onClick={handleSubmit} disabled={isPending} className={`${BTN_PRIMARY} w-full`}>
+              {isPending ? "Đang xử lý…" : "Tôi đã chuyển khoản — Xác nhận"}
             </button>
           </div>
         );

@@ -75,10 +75,10 @@ export default function ReviewsSection({ activityId }: { activityId: string }) {
   }
 
   return (
-    <section className="mt-10 border-t border-gray-100 pt-10">
+    <section className="mt-14 border-t border-ink/[0.07] pt-12">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">⭐ Đánh Giá Của Khách</h2>
+          <h2 className="font-display text-[clamp(1.45rem,2.6vw,1.85rem)] font-medium tracking-[-0.02em] text-ink">Đánh giá của khách</h2>
           {avgRating && (
             <p className="mt-1 text-[13px] text-gray-500">
               <span className="font-bold text-amber-500">{avgRating}</span>/5 · {reviews.length} đánh giá
@@ -87,7 +87,7 @@ export default function ReviewsSection({ activityId }: { activityId: string }) {
         </div>
         {!submitted && (
           <button onClick={() => setShowForm(v => !v)}
-            className="rounded-xl bg-emerald-600 px-4 py-2 text-[13px] font-bold text-white transition hover:bg-emerald-700">
+            className="ds-btn-outline px-5 py-2.5 text-[14px]">
             {showForm ? "Huỷ" : "✏️ Viết đánh giá"}
           </button>
         )}
@@ -124,7 +124,7 @@ export default function ReviewsSection({ activityId }: { activityId: string }) {
           </div>
           {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-[12px] text-red-600">{error}</p>}
           <button type="submit"
-            className="w-full rounded-xl bg-emerald-600 py-3 text-[13px] font-bold text-white transition hover:bg-emerald-700">
+            className="ds-btn-primary w-full py-3.5">
             Gửi đánh giá
           </button>
           <p className="text-center text-[11px] text-gray-400">Đánh giá sẽ hiển thị sau khi được kiểm duyệt</p>
@@ -146,8 +146,7 @@ export default function ReviewsSection({ activityId }: { activityId: string }) {
         </div>
       ) : reviews.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gray-200 py-10 text-center">
-          <p className="text-2xl">💬</p>
-          <p className="mt-2 text-[13px] text-gray-500">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+                    <p className="mt-2 text-[13px] text-gray-500">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
         </div>
       ) : (
         <div className="space-y-4">

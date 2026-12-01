@@ -171,7 +171,7 @@ export default async function HomePage() {
       .limit(6),
   ]);
 
-  const heroImageUrl    = heroSetting?.value    ?? "/hero.jpg";
+  const heroImageUrl    = heroSetting?.value    ?? "https://ortoyhoexbattwdogatq.supabase.co/storage/v1/object/public/media/hero/1784017531610-wvnstaloy5n.jpg";
   const weatherBgUrl    = weatherSetting?.value ?? "";
   const aboutImageUrl   = aboutSetting?.value   ?? undefined;
   const reviews         = reviewRows ?? [];

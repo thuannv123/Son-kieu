@@ -4,6 +4,9 @@ import Image from "next/image";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import DishTabs from "@/components/dining/DishTabs";
 import PageHero from "@/components/ui/PageHero";
+import ActivityCard from "@/components/home/ActivityCard";
+import BlogCard from "@/components/blog/BlogCard";
+import type { Activity } from "@/types";
 
 export const revalidate = 60;
 
@@ -14,33 +17,36 @@ export const metadata: Metadata = {
   alternates:  { canonical: "/dining" },
 };
 
+const HERO_IMAGE =
+  "https://ortoyhoexbattwdogatq.supabase.co/storage/v1/object/public/media/dishes/1777216144032-ty75ody2oa.jpg";
+
 const FOOD_TIPS = [
-  { num: "01", title: "Nướng than hoa",    tip: "Toàn bộ món nướng dùng than hoa tự nhiên — giữ nguyên hương vị đặc trưng của đặc sản rừng." },
-  { num: "02", title: "Nguyên liệu tươi",  tip: "Gà, cá, tôm đều được lấy tươi trong ngày. Hỏi nhân viên về món đặc biệt theo mùa." },
-  { num: "03", title: "Combo gia đình",    tip: "Combo Đặc Biệt phục vụ tốt cho 4–6 người. Đặt trước để nhà hàng chuẩn bị tốt nhất." },
-  { num: "04", title: "Điều chỉnh độ cay", tip: "Ẩm thực miền Trung thường khá cay — hãy nói 'ít ớt' nếu chưa quen." },
+  {
+    title: "Nướng than hoa",
+    tip:   "Các món nướng dùng than hoa tự nhiên, giữ trọn hương vị đặc trưng của đặc sản núi rừng.",
+    icon:  <path d="M12 22c4-2 6-5 6-9 0-3-2-5-3-7-1 2-2 3-3 3 0-3-1-5-3-7-1 4-5 7-5 11 0 4 4 7 8 9z" />,
+  },
+  {
+    title: "Nguyên liệu tươi",
+    tip:   "Gà, cá, tôm được chuẩn bị tươi trong ngày. Hỏi nhân viên về món đặc biệt theo mùa.",
+    icon:  <><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></>,
+  },
+  {
+    title: "Combo cho nhóm",
+    tip:   "Combo Đặc Biệt hợp cho nhóm 4–6 người. Đoàn đông nên gọi trước để bếp chuẩn bị kịp.",
+    icon:  <><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></>,
+  },
+  {
+    title: "Chỉnh độ cay",
+    tip:   "Món miền Trung thường khá cay — cứ dặn “ít ớt” nếu bạn hoặc trẻ nhỏ chưa quen.",
+    icon:  <><path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4"/><path d="M8 16c0-4 3-7 8-8-1 5-4 8-8 8z"/><path d="M8 16l-4 4"/></>,
+  },
 ];
-
-function StarIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" className="text-amber-400">
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400">
-      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-    </svg>
-  );
-}
 
 function ArrowRight() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12h14M12 5l7 7-7 7"/>
     </svg>
   );
@@ -50,137 +56,82 @@ export default async function DiningPage() {
   const [
     { data: dishes },
     { data: categories },
-    { data: restaurants },
     { data: foodPosts },
-    { data: diningActivities },
+    { data: diningRows },
   ] = await Promise.all([
     supabaseAdmin.from("dishes").select("*").eq("is_active", true).order("sort_order").order("created_at"),
     supabaseAdmin.from("dish_categories").select("*").order("sort_order"),
-    supabaseAdmin.from("restaurants").select("*").eq("is_active", true).order("sort_order").order("created_at"),
-    supabaseAdmin.from("posts").select("id,title,slug,excerpt,author,published_at").eq("is_published", true).eq("category", "food").order("published_at", { ascending: false }).limit(3),
+    supabaseAdmin
+      .from("posts")
+      .select("id,title,slug,excerpt,category,published_at,cover_image,cover_image_alt")
+      .eq("is_published", true)
+      .eq("category", "food")
+      .order("published_at", { ascending: false })
+      .limit(3),
     supabaseAdmin
       .from("activities")
-      .select("id,name,description,price,cover_gradient,image_url,rating,review_count,highlights,duration_minutes")
+      .select("id,name,category,description,safety_guideline,difficulty_level,price,max_capacity,max_per_slot,cover_gradient,image_url,rating,review_count,highlights,duration_minutes")
       .eq("is_active", true)
       .eq("category", "DINING")
       .order("name"),
   ]);
 
-  return (
-    <main className="min-h-screen">
+  const diningActivities: Activity[] = (diningRows ?? []).map(r => ({
+    id:              r.id,
+    name:            r.name,
+    category:        r.category,
+    description:     r.description ?? "",
+    safetyGuideline: r.safety_guideline ?? "",
+    difficultyLevel: r.difficulty_level ?? undefined,
+    price:           Number(r.price),
+    maxCapacity:     r.max_capacity,
+    maxPerSlot:      r.max_per_slot,
+    coverGradient:   r.cover_gradient ?? "from-emerald-800 via-emerald-700 to-teal-800",
+    image_url:       r.image_url ?? undefined,
+    rating:          Number(r.rating ?? 4.5),
+    reviewCount:     r.review_count ?? 0,
+    highlights:      r.highlights ?? [],
+    durationMinutes: r.duration_minutes ?? 60,
+  }));
 
+  return (
+    <main className="min-h-screen bg-white">
       <PageHero
-        title="Hương Vị Sơn Kiều"
-        eyebrow="Ẩm Thực Bản Địa"
-        subtitle="Combo nướng than hoa, đặc sản rừng núi và món lẻ đa dạng — tất cả được phục vụ ngay tại khu du lịch."
-        crumbs={[{ label: "Ẩm Thực" }]}
+        title="Hương vị núi rừng Sơn Kiều"
+        eyebrow="Ẩm thực bản địa"
+        subtitle="Combo nướng than hoa, đặc sản rừng và món lẻ đa dạng — phục vụ ngay tại khu du lịch."
+        crumbs={[{ label: "Ẩm thực" }]}
+        imageUrl={HERO_IMAGE}
         size="compact"
-        cta={{ label: "Xem Thực Đơn", href: "#dishes" }}
+        cta={{ label: "Xem thực đơn", href: "#dishes" }}
       />
 
-      {/* ── Dining Experiences ── */}
-      {(diningActivities?.length ?? 0) > 0 && (
-        <section id="experiences" className="bg-white py-20">
-          <div className="mx-auto max-w-5xl px-4 md:px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                Đặt chỗ ngay
-              </p>
-              <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                             leading-[1.06] tracking-[-0.015em] text-gray-950">
-                Trải Nghiệm Ẩm Thực
-              </h2>
-              <p className="mx-auto max-w-md text-[15px] font-light leading-[2] text-gray-400">
-                Những trải nghiệm đặc biệt tại resort — đặt trước để đảm bảo suất.
-              </p>
+      {/* ── Dining experiences (bookable) ── */}
+      {diningActivities.length > 0 && (
+        <section id="experiences" className="bg-sand-100">
+          <div className="ds-container-wide">
+            <div className="mb-12 max-w-2xl">
+              <p className="ds-eyebrow">Đặt chỗ trước</p>
+              <h2 className="ds-title mt-4">Trải nghiệm ẩm thực</h2>
             </div>
-            <div className="grid gap-px bg-gray-100 sm:grid-cols-2 lg:grid-cols-3">
-              {diningActivities!.map((act, i) => (
-                <div key={act.id}
-                  className="group flex flex-col overflow-hidden bg-white
-                             transition-all duration-300 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                  <div className="relative h-52 overflow-hidden bg-[#0F241D]">
-                    {act.image_url && (
-                      <Image src={act.image_url} alt={act.name} fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        sizes="(max-width: 640px) 100vw, 33vw" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F241D]/70 via-black/10 to-transparent" />
-                    <div className="absolute left-3 bottom-3 right-3 flex items-end justify-between gap-2">
-                      <span className="border border-white/20 bg-[#0F241D]/60 px-2.5 py-0.5
-                                       text-[11px] font-bold uppercase tracking-[0.12em]
-                                       text-white/85 backdrop-blur-sm"
-                        style={{ borderRadius: 0 }}>
-                        Ẩm thực
-                      </span>
-                      <span className="border border-[#E07A35]/50 bg-[#0F241D]/70 px-3 py-1
-                                       font-display text-[13px] font-medium text-[#E07A35]
-                                       backdrop-blur-sm"
-                        style={{ borderRadius: 0 }}>
-                        {Number(act.price).toLocaleString("vi-VN")}đ
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-display text-[17px] font-medium leading-snug
-                                   tracking-[-0.015em] text-gray-900
-                                   transition-colors group-hover:text-[#1F6B57]">
-                      {act.name}
-                    </h3>
-                    <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-gray-500 line-clamp-2">
-                      {act.description}
-                    </p>
-                    <div className="mt-3 flex items-center gap-3 text-[11px] text-gray-500">
-                      <span className="flex items-center gap-1">
-                        <StarIcon />
-                        {Number(act.rating ?? 4.5).toFixed(1)}
-                        <span className="text-gray-400">({act.review_count ?? 0})</span>
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <ClockIcon />
-                        {act.duration_minutes ?? 60} phút
-                      </span>
-                    </div>
-                    {(act.highlights as string[] | null)?.length ? (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {(act.highlights as string[]).slice(0, 2).map((h: string) => (
-                          <span key={h} className="border border-emerald-100 bg-emerald-50 px-2.5 py-0.5
-                                                    text-[11.5px] font-semibold text-emerald-700"
-                            style={{ borderRadius: 0 }}>
-                            {h}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                    <Link href={`/booking?activity=${act.id}`}
-                      className="mt-4 flex w-full items-center justify-center gap-1.5
-                                 bg-[#0F241D] py-2.5 text-[12px] font-bold uppercase
-                                 tracking-[0.16em] text-white transition hover:bg-[#173A2E]"
-                      style={{ borderRadius: 0 }}>
-                      Đặt chỗ ngay <ArrowRight />
-                    </Link>
-                  </div>
-                </div>
-              ))}
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {diningActivities.map(a => <ActivityCard key={a.id} activity={a} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* ── Dishes ── */}
+      {/* ── Menu ── */}
       {(dishes?.length ?? 0) > 0 && (
-        <section id="dishes" className="bg-white py-20">
-          <div className="mx-auto max-w-5xl px-4 md:px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                Thực đơn
-              </p>
-              <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                             leading-[1.06] tracking-[-0.015em] text-gray-950">
-                Món Ăn Tại Sơn Kiều
-              </h2>
-              <p className="mx-auto max-w-md text-[15px] font-light leading-[2] text-gray-400">
-                Combo, đặc sản rừng, món lẻ và đồ uống — phục vụ ngay tại khu du lịch.
+        <section id="dishes" className="scroll-mt-20 bg-white">
+          <div className="ds-container-wide">
+            <div className="mb-10 grid gap-6 md:grid-cols-2 md:items-end">
+              <div>
+                <p className="ds-eyebrow">Thực đơn</p>
+                <h2 className="ds-title mt-4">Món ăn tại Sơn Kiều</h2>
+              </div>
+              <p className="ds-lead md:justify-self-end md:text-right">
+                Combo, đặc sản rừng, món lẻ và đồ uống. Giá có thể thay đổi theo mùa.
               </p>
             </div>
             <DishTabs dishes={dishes!} categories={categories ?? []} />
@@ -188,208 +139,75 @@ export default async function DiningPage() {
         </section>
       )}
 
-      {/* ── Food Tips (dark section) ── */}
-      
-      <section className="bg-[#0F241D] py-20">
-        <div className="mx-auto max-w-5xl px-4 md:px-6">
-          <div className="mb-14 text-center">
-            <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-              Mẹo du lịch
-            </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                           leading-[1.06] tracking-[-0.015em] text-white">
-              Ăn Như Người Địa Phương
-            </h2>
-            <p className="mx-auto max-w-md text-[15px] font-light leading-[2] text-white/50">
-              Bí quyết để có bữa ăn ngon nhất tại Sơn Kiều.
-            </p>
+      {/* ── Tips ── */}
+      <section className="bg-sand-100">
+        <div className="ds-container-wide">
+          <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
+            <div>
+              <p className="ds-eyebrow">Mẹo nhỏ</p>
+              <h2 className="ds-title mt-4">Ăn ngon như người địa phương</h2>
+            </div>
           </div>
-          <div className="grid gap-px bg-white/10 md:grid-cols-2 lg:grid-cols-4">
-            {FOOD_TIPS.map(({ num, title, tip }) => (
-              <div key={num}
-                className="group flex flex-col bg-[#0F241D] p-8
-                           transition-colors hover:bg-[#173A2E]">
-                <p className="mb-5 font-display text-[3.5rem] font-medium leading-none
-                               tracking-[-0.015em] text-white/10 transition-colors
-                               group-hover:text-[#E07A35]/20">
-                  {num}
-                </p>
-                <div className="mb-5 flex h-10 w-10 items-center justify-center
-                                border border-white/20 text-white/50
-                                transition-colors group-hover:border-[#E07A35]/50 group-hover:text-[#E07A35]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/>
-                    <path d="M12 8v4l3 3"/>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FOOD_TIPS.map(({ title, tip, icon }) => (
+              <div key={title} className="flex flex-col rounded-[28px] bg-white p-7 ring-1 ring-ink/[0.05]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sun-50 text-sun-600">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {icon}
                   </svg>
-                </div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-white
-                               transition-colors group-hover:text-[#E07A35]">
-                  {title}
-                </h3>
-                <p className="mt-2.5 text-[13px] leading-relaxed text-white/50">{tip}</p>
+                </span>
+                <h3 className="mt-8 font-display text-[21px] font-medium leading-tight text-ink">{title}</h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#5A6762]">{tip}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
-      
-
-      {/* ── Restaurants ── */}
-      {(restaurants?.length ?? 0) > 0 && (
-        <section id="restaurants" className="bg-white py-20">
-          <div className="mx-auto max-w-5xl px-4 md:px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                Địa điểm
-              </p>
-              <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                             leading-[1.06] tracking-[-0.015em] text-gray-950">
-                Nhà Hàng Được Đề Xuất
-              </h2>
-            </div>
-            <div className="grid gap-px bg-gray-100 md:grid-cols-3">
-              {restaurants!.map(r => (
-                <div key={r.id}
-                  className="group flex flex-col bg-white p-8
-                             transition-colors hover:bg-[#0F241D]/[0.02]">
-                  {r.tag && (
-                    <span className="mb-4 inline-flex border border-emerald-100 bg-emerald-50 px-3 py-0.5
-                                     text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#1F6B57]"
-                      style={{ borderRadius: 0 }}>
-                      {r.tag}
-                    </span>
-                  )}
-                  <h3 className="font-display text-[18px] font-medium text-gray-900
-                                 transition-colors group-hover:text-[#1F6B57]">
-                    {r.name}
-                  </h3>
-                  <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-400">
-                    {r.type}
-                  </p>
-                  <div className="mt-5 space-y-2 border-t border-gray-100 pt-5 text-[12px] text-gray-500">
-                    {r.address && (
-                      <div className="flex items-center gap-2">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                          stroke="#1F6B57" strokeWidth="2.5" className="shrink-0">
-                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                          <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                        {r.address}
-                      </div>
-                    )}
-                    {r.hours && (
-                      <div className="flex items-center gap-2">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                          stroke="#1F6B57" strokeWidth="2.5" className="shrink-0">
-                          <circle cx="12" cy="12" r="10"/>
-                          <polyline points="12 6 12 12 16 14"/>
-                        </svg>
-                        {r.hours}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ── Food blog posts ── */}
       {(foodPosts?.length ?? 0) > 0 && (
-        <section className="bg-gray-50 py-20">
-          <div className="mx-auto max-w-5xl px-4 md:px-6">
-            <div className="mb-10 flex items-end justify-between gap-4">
+        <section className="bg-white">
+          <div className="ds-container-wide">
+            <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
-                <p className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                  Blog
-                </p>
-                <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-medium
-                               leading-[1.06] tracking-[-0.015em] text-gray-950">
-                  Bài Viết Về Ẩm Thực
-                </h2>
+                <p className="ds-eyebrow">Cẩm nang</p>
+                <h2 className="ds-title mt-4">Bài viết về ẩm thực</h2>
               </div>
-              <Link href="/blog?category=food"
-                className="inline-flex shrink-0 items-center gap-2 border border-gray-200
-                           px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em]
-                           text-gray-600 transition hover:border-[#0F241D] hover:text-[#0F241D]"
-                style={{ borderRadius: 0 }}>
+              <Link href="/blog?category=food" className="ds-btn-outline shrink-0">
                 Xem tất cả <ArrowRight />
               </Link>
             </div>
-            <div className="grid gap-px bg-gray-200 md:grid-cols-3">
-              {foodPosts!.map(post => (
-                <Link key={post.id} href={`/blog/${post.slug}`}
-                  className="group flex flex-col bg-white p-6
-                             transition-colors hover:bg-[#0F241D]/[0.02]">
-                  <span className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                    Ẩm thực
-                  </span>
-                  <h3 className="font-display text-[16px] font-medium leading-snug
-                                 tracking-[-0.015em] text-gray-900 line-clamp-2
-                                 transition-colors group-hover:text-[#1F6B57]">
-                    {post.title}
-                  </h3>
-                  {post.excerpt && (
-                    <p className="mt-2 flex-1 text-[12px] leading-relaxed text-gray-500 line-clamp-2">
-                      {post.excerpt}
-                    </p>
-                  )}
-                  <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
-                    <p className="text-[11px] text-gray-400">{post.author}</p>
-                    <span className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#1F6B57]
-                                     opacity-0 transition-opacity group-hover:opacity-100">
-                      Đọc →
-                    </span>
-                  </div>
-                </Link>
-              ))}
+            <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {foodPosts!.map(post => <BlogCard key={post.id} post={post} />)}
             </div>
           </div>
         </section>
       )}
 
       {/* ── CTA ── */}
-      <section className="bg-[#0F241D] py-28 md:py-36">
-        <div className="mx-auto max-w-3xl px-4 text-center">
-          <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-            Sẵn Sàng Thưởng Thức?
-          </p>
-          <h2 className="font-display text-[clamp(2.6rem,6vw,5rem)] font-medium
-                         leading-[1.04] tracking-[-0.015em] text-white">
-            Đặt Bàn Tại Sơn Kiều
-          </h2>
-          <p className="mx-auto max-w-xl text-[15px] font-light leading-[2] text-white/60">
-            Đặt tour ngay hôm nay và nhận bản đồ ẩm thực địa phương cùng
-            danh sách đặc sản theo mùa miễn phí.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/booking"
-              className="inline-flex min-h-[48px] items-center gap-2.5 border border-white
-                         bg-white px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em]
-                         text-[#0F241D] transition hover:bg-white/90"
-              style={{ borderRadius: 0 }}>
-              Đặt Tour Ngay <ArrowRight />
-            </Link>
-            <Link href="/blog?category=food"
-              className="inline-flex min-h-[48px] items-center gap-2.5 border border-white/30
-                         bg-transparent px-9 py-3.5 text-[11px] font-bold uppercase
-                         tracking-[0.12em] text-white transition hover:bg-white/10"
-              style={{ borderRadius: 0 }}>
-              Cẩm Nang Ẩm Thực
-            </Link>
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-6 border-t border-white/8 pt-8">
-            {["Nướng than hoa", "Đặc sản rừng", "Combo gia đình", "Đồ uống mát lạnh"].map(tag => (
-              <span key={tag} className="flex items-center gap-1.5 text-[12px] text-white/40">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-                  stroke="#E07A35" strokeWidth="2.5" strokeLinecap="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                {tag}
-              </span>
-            ))}
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide">
+          <div className="relative overflow-hidden rounded-[36px] bg-ink">
+            <Image src={HERO_IMAGE} alt="" fill className="object-cover" sizes="100vw" />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
+            <div className="relative max-w-2xl px-7 py-16 md:px-14 md:py-20">
+              <p className="ds-eyebrow text-sun-100">Đi theo nhóm đông?</p>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-white">
+                Gọi trước để bếp chuẩn bị chu đáo
+              </h2>
+              <p className="mt-5 max-w-lg text-[16.5px] leading-[1.7] text-white/75">
+                Báo số người và món muốn ăn qua hotline, đến nơi chỉ việc ngồi vào bàn sau khi vui chơi.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a href="tel:+84374245367" className="ds-btn-primary px-7 py-3.5">
+                  Gọi 037 424 5367
+                </a>
+                <Link href="/booking" className="ds-btn-outline-white px-7 py-3.5">
+                  Đặt vé tham quan <ArrowRight />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

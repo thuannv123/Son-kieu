@@ -6,6 +6,7 @@
 ALTER TABLE activities ADD COLUMN IF NOT EXISTS image_url    TEXT;
 ALTER TABLE dishes     ADD COLUMN IF NOT EXISTS image_url    TEXT;
 ALTER TABLE posts      ADD COLUMN IF NOT EXISTS cover_image  TEXT;
+ALTER TABLE posts      ADD COLUMN IF NOT EXISTS cover_image_alt TEXT;
 
 -- 2. Thêm category DINING
 ALTER TYPE activity_category ADD VALUE IF NOT EXISTS 'DINING';

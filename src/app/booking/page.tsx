@@ -73,10 +73,10 @@ export default async function BookingPage({ searchParams }: PageProps) {
   return (
     <main className="min-h-screen bg-white">
       <PageHero
-        title="Đặt Vé Tham Quan"
-        eyebrow="Đặt Vé Trực Tuyến"
-        subtitle="Hoàn thành trong 3 bước · Nhận QR check-in tức thì · Xác nhận tức thì"
-        crumbs={[{ label: "Đặt Vé" }]}
+        title="Đặt vé tham quan"
+        eyebrow="Đặt vé trực tuyến"
+        subtitle="Hoàn tất trong 3 bước — nhận mã QR check-in ngay sau khi đặt."
+        crumbs={[{ label: "Đặt vé" }]}
         size="compact"
       />
 

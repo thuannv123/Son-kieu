@@ -66,7 +66,7 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const overPhoto = PHOTO_HERO_ROUTES.has(pathname) && !scrolled;
+  const overPhoto = (PHOTO_HERO_ROUTES.has(pathname) || pathname.startsWith("/blog/") || pathname.startsWith("/activities/")) && !scrolled;
   const solid     = !overPhoto;
 
   return (

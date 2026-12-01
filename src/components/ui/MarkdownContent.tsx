@@ -1,18 +1,33 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+/* Friendly labels for internal links written as bare paths in post content */
+const PATH_LABELS: Record<string, string> = {
+  "/booking":    "Đặt vé",
+  "/activities": "Trải nghiệm",
+  "/dining":     "Ẩm thực",
+  "/pricing":    "Bảng giá",
+  "/directions": "Đường đến",
+  "/contact":    "Liên hệ",
+  "/blog":       "Cẩm nang",
+  "/gallery":    "Thư viện ảnh",
+  "/about":      "Giới thiệu",
+  "/events":     "Sự kiện",
+  "/faq":        "Hỏi đáp",
+};
+
 function parseInline(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\/[a-z0-9][a-z0-9/_-]*)/gi);
   if (parts.length === 1) return text;
   return parts.map((p, i) => {
     if (p.startsWith("**") && p.endsWith("**"))
-      return <strong key={i} className="font-semibold text-gray-900">{p.slice(2, -2)}</strong>;
+      return <strong key={i} className="font-semibold text-ink">{p.slice(2, -2)}</strong>;
     if (p.startsWith("*") && p.endsWith("*"))
       return <em key={i}>{p.slice(1, -1)}</em>;
     if (p.startsWith("`") && p.endsWith("`"))
-      return <code key={i} className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.85em] text-gray-700">{p.slice(1, -1)}</code>;
+      return <code key={i} className="rounded-md bg-sand px-1.5 py-0.5 font-mono text-[0.85em] text-ink">{p.slice(1, -1)}</code>;
     if (/^\/[a-z0-9][a-z0-9/_-]*$/i.test(p))
-      return <Link key={i} href={p} className="font-semibold text-emerald-700 hover:text-emerald-800">{p}</Link>;
+      return <Link key={i} href={p} className="font-semibold text-jade underline decoration-jade/30 underline-offset-4 transition hover:text-sun-600 hover:decoration-sun-600">{PATH_LABELS[p] ?? p}</Link>;
     return p;
   });
 }
@@ -56,10 +71,10 @@ export default function MarkdownContent({ content, className = "" }: Props) {
   function flushList() {
     if (!list.length) return;
     nodes.push(
-      <ul key={`ul-${nodes.length}`} className="space-y-2 pl-1">
+      <ul key={`ul-${nodes.length}`} className="space-y-2.5 pl-1">
         {list.map((item, li) => (
-          <li key={li} className="flex items-start gap-2.5">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+          <li key={li} className="flex items-start gap-3">
+            <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
             <span>{parseInline(item)}</span>
           </li>
         ))}
@@ -80,7 +95,7 @@ export default function MarkdownContent({ content, className = "" }: Props) {
     if (line === "---") {
       flushParagraph();
       flushList();
-      nodes.push(<hr key={`hr-${nodes.length}`} className="border-gray-200" />);
+      nodes.push(<hr key={`hr-${nodes.length}`} className="my-4 border-ink/10" />);
       continue;
     }
 
@@ -89,26 +104,28 @@ export default function MarkdownContent({ content, className = "" }: Props) {
       flushParagraph();
       flushList();
       if (heading.level === 1) {
+        /* The page already renders the post title as <h1>; skip a duplicate opening title */
+        if (nodes.length === 0) continue;
         nodes.push(
-          <h2 key={`h1-${nodes.length}`} className="mt-2 text-2xl font-black leading-tight text-gray-900">
+          <h2 key={`h1-${nodes.length}`} className="!mt-12 font-display text-[clamp(1.6rem,3vw,2.1rem)] font-medium leading-tight tracking-[-0.02em] text-ink">
             {parseInline(heading.text)}
           </h2>
         );
       } else if (heading.level === 2) {
         nodes.push(
-          <h2 key={`h2-${nodes.length}`} className="mt-2 text-xl font-bold text-gray-900">
+          <h2 key={`h2-${nodes.length}`} className="!mt-12 font-display text-[clamp(1.45rem,2.6vw,1.85rem)] font-medium leading-tight tracking-[-0.02em] text-ink">
             {parseInline(heading.text)}
           </h2>
         );
       } else if (heading.level === 3) {
         nodes.push(
-          <h3 key={`h3-${nodes.length}`} className="mt-1 text-[17px] font-bold text-gray-800">
+          <h3 key={`h3-${nodes.length}`} className="!mt-8 font-sans text-[19px] font-semibold tracking-normal text-ink">
             {parseInline(heading.text)}
           </h3>
         );
       } else {
         nodes.push(
-          <h4 key={`h4-${nodes.length}`} className="text-[15px] font-bold text-gray-800">
+          <h4 key={`h4-${nodes.length}`} className="!mt-6 font-sans text-[17px] font-semibold tracking-normal text-ink">
             {parseInline(heading.text)}
           </h4>
         );
@@ -122,17 +139,17 @@ export default function MarkdownContent({ content, className = "" }: Props) {
       flushList();
       const [, alt, src] = image;
       nodes.push(
-        <figure key={`img-${nodes.length}`} className="my-6">
+        <figure key={`img-${nodes.length}`} className="!my-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
             alt={alt}
             loading="lazy"
             decoding="async"
-            className="w-full rounded-[22px] bg-sand object-cover"
+            className="aspect-[16/10] w-full rounded-[22px] bg-sand object-cover"
           />
           {alt && (
-            <figcaption className="mt-2.5 text-center text-[13.5px] text-gray-500">{alt}</figcaption>
+            <figcaption className="mt-3 text-center text-[14px] text-[#6B7671]">{alt}</figcaption>
           )}
         </figure>
       );
@@ -153,7 +170,7 @@ export default function MarkdownContent({ content, className = "" }: Props) {
   flushList();
 
   return (
-    <div className={`space-y-4 text-[15px] leading-relaxed text-gray-700 ${className}`}>
+    <div className={`space-y-5 text-[17px] leading-[1.8] text-[#3B4A44] ${className}`}>
       {nodes}
     </div>
   );

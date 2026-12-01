@@ -64,212 +64,160 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
   const sharedTime = bookings[0]?.time ?? "—";
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-16">
-
+    <main className="min-h-screen bg-sand-50 pb-20 pt-[68px]">
       {/* Hero */}
-      <div className="relative overflow-hidden pb-16 pt-14 text-center"
-        style={{ background: "linear-gradient(160deg,#030f05 0%,#071a0b 55%,#040e06 100%)" }}>
-
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-[380px] w-[650px] -translate-x-1/2 -translate-y-1/4 rounded-full blur-[100px]"
-            style={{ background: "radial-gradient(ellipse,rgba(16,185,129,0.18) 0%,transparent 70%)" }} />
-        </div>
-
-        <div className="pointer-events-none absolute inset-0 opacity-[0.025]">
-          <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="scdots" width="32" height="32" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r="1" fill="white"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#scdots)" />
-          </svg>
-        </div>
-
-        <div className="relative z-10 px-4">
-          <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full
-                          bg-emerald-500 shadow-2xl shadow-emerald-500/50 ring-4 ring-emerald-400/30">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <section className="relative overflow-hidden bg-ink px-5 pb-28 pt-14 text-center">
+        <div className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-jade/40 blur-[110px]" />
+        <div className="pointer-events-none absolute -bottom-40 -left-32 h-[380px] w-[380px] rounded-full bg-sun/20 blur-[110px]" />
+        <div className="relative">
+          <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-jade-300 text-ink">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
-          </div>
-          <h1 className="text-3xl font-black text-white sm:text-4xl">Đặt vé thành công!</h1>
-          <p className="mt-2 text-[15px] text-white/60">
-            Xin chào <span className="font-bold text-emerald-300">{name}</span> —{" "}
-            {bookings.length > 1 ? `${bookings.length} hoạt động đã được ghi nhận` : "vé của bạn đã được ghi nhận"}
+          </span>
+          <h1 className="font-display text-[clamp(2.2rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.025em] text-white">
+            Đặt vé thành công!
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-[16.5px] leading-relaxed text-white/75">
+            Cảm ơn <span className="font-semibold text-white">{name}</span> —{" "}
+            {bookings.length > 1 ? `${bookings.length} hoạt động đã được ghi nhận.` : "vé của bạn đã được ghi nhận."}
           </p>
           {sharedDate !== "—" && (
-            <div className="mt-4 inline-flex items-center gap-3 rounded-full border border-white/10
-                            bg-white/[0.06] px-5 py-2 text-[13px] text-white/70 backdrop-blur-sm">
-              <span>📅 {fmtDate(sharedDate)}</span>
-              {sharedTime !== "—" && <><span className="text-white/20">·</span><span>🕐 {sharedTime}</span></>}
-            </div>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px] text-white/85 ring-1 ring-white/15">
+              {fmtDate(sharedDate)}{sharedTime !== "—" && <> · {sharedTime}</>}
+            </p>
           )}
         </div>
+      </section>
 
-        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-gray-50" />
-      </div>
+      <div className="relative mx-auto -mt-16 max-w-2xl space-y-5 px-4">
 
-      <div className="mx-auto max-w-2xl px-4 py-10 space-y-5">
-
-        {/* ── Payment status banner (auto-polls until PAID) ──────────── */}
+        {/* Payment status (auto-polls until PAID) */}
         <PaymentStatusPoller bookingRef={bookingRef} />
 
-        {/* ── Ticket card ────────────────────────────────────────────── */}
-        <div className="overflow-hidden rounded-3xl bg-white shadow-[0_4px_32px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.04]">
-
-          {/* Header */}
-          <div className="flex items-center gap-3 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 px-6 py-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl">🌿</div>
-            <div className="flex-1">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-emerald-300">Vé điện tử</p>
-              <p className="text-[15px] font-black text-white">SƠN KIỀU</p>
+        {/* Ticket */}
+        <article className="overflow-hidden rounded-[28px] bg-white shadow-lift ring-1 ring-ink/[0.06]">
+          <div className="flex items-center justify-between gap-4 px-6 pb-4 pt-6">
+            <div>
+              <p className="text-[13px] font-semibold text-sun-600">Vé điện tử</p>
+              <p className="font-display text-[22px] font-medium text-ink">Khu Du Lịch Sơn Kiều</p>
             </div>
             {bookingRef && (
               <div className="text-right">
-                <p className="text-[11.5px] font-bold uppercase tracking-wider text-emerald-300">Mã thanh toán</p>
-                <p className="font-mono text-[13px] font-bold text-white">{bookingRef}</p>
+                <p className="text-[12px] text-[#6B7671]">Mã đặt vé</p>
+                <p className="font-mono text-[15px] font-bold tracking-wider text-ink">{bookingRef}</p>
               </div>
             )}
           </div>
 
-          {/* Guest info */}
-          <div className="grid grid-cols-3 divide-x divide-gray-100 border-b border-gray-100">
+          <dl className="mx-6 grid grid-cols-3 gap-3 rounded-2xl bg-sand-50 p-4">
             {[
               { label: "Khách hàng",    value: name   },
-              { label: "Số điện thoại", value: phone  },
+              { label: "Số điện thoại", value: phone || "—" },
               { label: "Số khách",      value: `${guests} người` },
             ].map(({ label, value }) => (
-              <div key={label} className="px-4 py-3">
-                <p className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400">{label}</p>
-                <p className="mt-0.5 truncate text-[13px] font-semibold text-gray-900">{value}</p>
+              <div key={label} className="min-w-0">
+                <dt className="text-[12px] text-[#6B7671]">{label}</dt>
+                <dd className="mt-0.5 truncate text-[14.5px] font-semibold text-ink">{value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
 
-          {/* Activities */}
-          {bookings.length > 0 && (
-            <div className="divide-y divide-gray-50">
-              <p className="px-6 pb-1 pt-4 text-[11.5px] font-bold uppercase tracking-wider text-gray-400">Hoạt động đã đặt</p>
+          {(bookings.length > 0 || dishes.length > 0) && (
+            <ul className="mt-2 divide-y divide-ink/[0.06] px-6">
               {bookings.map((b, idx) => (
-                <div key={b.token ?? idx} className="flex items-center gap-4 px-6 py-3.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[16px]">🏞️</div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-bold text-gray-900">{b.activity}</p>
-                    <p className="text-[11px] text-gray-500">{fmtDate(b.date)} · {b.time}</p>
+                <li key={b.token ?? idx} className="flex items-center justify-between gap-4 py-3.5">
+                  <div className="min-w-0">
+                    <p className="truncate text-[15px] font-semibold text-ink">{b.activity}</p>
+                    <p className="text-[13px] text-[#6B7671]">{fmtDate(b.date)} · {b.time}</p>
                   </div>
-                  <p className="shrink-0 text-[13px] font-bold text-emerald-600">{fmt(b.price)}đ</p>
-                </div>
+                  <p className="shrink-0 text-[15px] font-semibold text-ink">{fmt(b.price)}đ</p>
+                </li>
               ))}
-            </div>
+              {dishes.map((d, i) => (
+                <li key={`d${i}`} className="flex items-center justify-between gap-4 py-3">
+                  <p className="text-[14.5px] text-ink">{d.dishName} <span className="text-[#6B7671]">×{d.qty}</span></p>
+                  <p className="shrink-0 text-[14.5px] font-semibold text-ink">{d.price}</p>
+                </li>
+              ))}
+            </ul>
           )}
-
-          {/* Dishes */}
           {dishes.length > 0 && (
-            <div className="border-t border-dashed border-orange-200 bg-orange-50/40">
-              <p className="px-6 pb-1 pt-4 text-[11.5px] font-bold uppercase tracking-wider text-orange-500">🍽️ Đơn ăn uống</p>
-              <div className="divide-y divide-orange-100/60">
-                {dishes.map((d, i) => (
-                  <div key={i} className="flex items-center justify-between px-6 py-3">
-                    <div>
-                      <p className="text-[13px] font-semibold text-gray-800">{d.dishName}</p>
-                      <p className="text-[11px] text-gray-500">x{d.qty}</p>
-                    </div>
-                    <p className="text-[13px] font-bold text-orange-500">{d.price}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="px-6 pb-3 pt-1 text-[11px] italic text-orange-400">* Xác nhận khi check-in tại nhà hàng</p>
-            </div>
+            <p className="px-6 pb-1 text-[12.5px] text-[#6B7671]">* Đơn ăn uống được xác nhận khi check-in.</p>
           )}
 
-          {/* Perforated divider */}
-          <div className="relative flex items-center">
-            <div className="absolute -left-4 h-8 w-8 rounded-full bg-gradient-to-b from-gray-50 to-gray-100" />
-            <div className="absolute -right-4 h-8 w-8 rounded-full bg-gradient-to-b from-gray-50 to-gray-100" />
-            <div className="mx-4 w-full border-t-2 border-dashed border-gray-200" />
-          </div>
-
-          {/* QR section — 1 QR duy nhất cho cả đơn */}
-          <div className="px-6 py-6">
-            <p className="mb-4 text-center text-[11.5px] font-bold uppercase tracking-[0.15em] text-gray-400">
-              Xuất trình tại cổng check-in
-            </p>
-            <div className="flex flex-col items-center gap-3">
-              <QRCodeDisplay value={bookingRef || bookings[0]?.token || ""} size={200} />
-              <p className="font-mono text-[14px] font-bold tracking-widest text-emerald-700">
-                {bookingRef}
-              </p>
-              {bookings.length > 1 && (
-                <p className="text-[11px] text-gray-400">
-                  1 mã QR cho {bookings.length} hoạt động
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Total */}
-          <div className="flex items-center justify-between bg-gradient-to-r from-emerald-700 to-teal-700 px-6 py-4">
+          <div className="flex items-end justify-between px-6 pb-5 pt-3">
             <div>
-              <p className="text-[11px] font-medium text-emerald-200">Tổng thanh toán</p>
-              <p className="text-[11px] text-emerald-300/80">
+              <p className="text-[13.5px] text-[#6B7671]">Tổng thanh toán</p>
+              <p className="text-[12.5px] text-[#6B7671]">
                 {bookings.length > 0 && `${bookings.length} hoạt động · `}{guests} khách
               </p>
             </div>
-            <p className="text-2xl font-black text-white">
-              {fmt(grandTotal)}<span className="text-sm font-normal">đ</span>
-            </p>
+            <p className="font-display text-[30px] font-semibold leading-none tracking-[-0.02em] text-ink">{fmt(grandTotal)}đ</p>
           </div>
-        </div>
 
-        {/* ── Notification status ─────────────────────────────────────── */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="flex items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-sm">✓</span>
+          {/* Perforation */}
+          <div className="relative h-6" aria-hidden="true">
+            <span className="absolute -left-3 top-0 h-6 w-6 rounded-full bg-sand-50" />
+            <span className="absolute -right-3 top-0 h-6 w-6 rounded-full bg-sand-50" />
+            <span className="absolute inset-x-6 top-1/2 border-t-2 border-dashed border-ink/10" />
+          </div>
+
+          {/* QR — one code for the whole order */}
+          <div className="flex flex-col items-center gap-3 px-6 pb-8 pt-4">
+            <div className="rounded-3xl bg-white p-4 ring-1 ring-ink/[0.08]">
+              <QRCodeDisplay value={bookingRef || bookings[0]?.token || ""} size={200} />
+            </div>
+            <p className="text-[15px] font-semibold text-ink">Đưa mã này tại cổng để check-in</p>
+            {bookings.length > 1 && (
+              <p className="text-[13px] text-[#6B7671]">1 mã QR dùng cho cả {bookings.length} hoạt động</p>
+            )}
+          </div>
+        </article>
+
+        {/* Email confirmation */}
+        {email && (
+          <div className="flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-ink/[0.06]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-jade-50 text-jade">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold text-emerald-800">Email xác nhận</p>
-              <p className="truncate text-[11.5px] text-emerald-600">{email || "Đã gửi"}</p>
+              <p className="text-[15px] font-semibold text-ink">Vé đã được gửi tới email</p>
+              <p className="truncate text-[14px] text-[#6B7671]">{email} — kiểm tra cả hộp thư Spam nếu chưa thấy.</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-500 text-sm">💬</span>
-            <div>
-              <p className="text-[11px] font-bold text-gray-600">Zalo thông báo</p>
-              <p className="text-[11.5px] text-gray-400">Sau khi thanh toán xác nhận</p>
-            </div>
-          </div>
+        )}
+
+        {/* Reminders */}
+        <div className="rounded-3xl bg-white p-6 ring-1 ring-ink/[0.06]">
+          <p className="font-display text-[19px] font-medium text-ink">Lưu ý khi tham quan</p>
+          <ul className="mt-4 space-y-3">
+            {[
+              "Có mặt trước giờ đã chọn 15 phút để check-in tại cổng.",
+              "Mang giày đế bám khi khám phá hang động.",
+              "Cần hỗ trợ? Gọi 037 424 5367 (7:00–17:00 hằng ngày).",
+            ].map(t => (
+              <li key={t} className="flex items-start gap-3 text-[15px] leading-relaxed text-[#3B4A44]">
+                <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* ── Reminders ──────────────────────────────────────────────── */}
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 space-y-2.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-amber-600">Lưu ý khi tham quan</p>
-          {[
-            "Có mặt trước giờ khởi hành 15 phút để check-in tại cổng.",
-            "Mang theo giày dép phù hợp khi khám phá hang động.",
-            "Liên hệ hỗ trợ: 7:00–17:00 hàng ngày.",
-          ].map(t => (
-            <div key={t} className="flex items-start gap-2.5">
-              <span className="mt-0.5 shrink-0 text-amber-400">›</span>
-              <p className="text-[12px] leading-relaxed text-amber-700">{t}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* ── Social share ───────────────────────────────────────────── */}
+        {/* Social share */}
         <SocialShare />
 
-        {/* ── CTA ────────────────────────────────────────────────────── */}
-        <div className="flex flex-col gap-3 pt-1">
-          <Link href="/activities"
-            className="rounded-2xl bg-emerald-600 py-4 text-center text-[14px] font-bold text-white shadow-lg shadow-emerald-600/25 transition-all hover:bg-emerald-500 hover:-translate-y-px">
-            Khám phá thêm hoạt động →
+        {/* CTA */}
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <Link href="/activities" className="ds-btn-primary flex-1 py-3.5 text-[15px]">
+            Khám phá thêm hoạt động
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </Link>
-          <Link href="/"
-            className="rounded-2xl border border-gray-200 bg-white py-3.5 text-center text-[13px] font-semibold text-gray-700 transition hover:bg-gray-50">
-            Về trang chủ
-          </Link>
+          <Link href="/" className="ds-btn-outline flex-1 py-3.5 text-[15px]">Về trang chủ</Link>
         </div>
-
       </div>
     </main>
   );
