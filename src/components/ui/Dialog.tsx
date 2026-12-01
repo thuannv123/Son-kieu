@@ -39,25 +39,21 @@ export default function Dialog({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
       onClick={onClose}>
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" />
 
       {/* Panel — Keemala: 35px radius card */}
       <div
-        className="relative w-full max-w-sm overflow-hidden border border-brand-border bg-white shadow-none ring-0"
-        style={{ borderRadius: "35px" }}
+        className="relative w-full max-w-sm overflow-hidden rounded-[28px] bg-white shadow-float ring-1 ring-ink/5"
         onClick={e => e.stopPropagation()}
       >
         {/* Icon + title */}
         <div className="px-6 pt-7 pb-4">
-          <div className={`mb-5 flex h-10 w-10 items-center justify-center ${
-            isAlert
-              ? "bg-blue-50"
-              : danger ? "bg-red-50" : "bg-emerald-50"
-          }`}
-          style={{ borderRadius: "35px" }}>
+          <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-full ${
+            danger ? "bg-red-50" : isAlert ? "bg-sun-50" : "bg-jade-50"
+          }`}>
             {isAlert ? (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke={danger ? "#ef4444" : "#3b82f6"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                stroke={danger ? "#ef4444" : "#C9642A"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <line x1="12" y1="8" x2="12" y2="12"/>
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -70,7 +66,7 @@ export default function Dialog({
               </svg>
             ) : (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                stroke="#1F6B57" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <line x1="12" y1="8" x2="12" y2="12"/>
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -79,35 +75,30 @@ export default function Dialog({
           </div>
 
           {title && (
-            <p className="mb-1.5 font-display text-[17px] font-medium tracking-[-0.015em] text-gray-900">
+            <p className="mb-1.5 font-display text-[21px] font-medium tracking-[-0.015em] text-ink">
               {title}
             </p>
           )}
-          <p className="text-[13px] leading-relaxed text-gray-500 whitespace-pre-line">
+          <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#5A6762]">
             {message}
           </p>
         </div>
 
         {/* Actions — Keemala sharp buttons */}
-        <div className="flex justify-end gap-2 border-t border-gray-100 px-6 py-4">
+        <div className="flex justify-end gap-2 border-t border-ink/[0.06] px-6 py-4">
           {!isAlert && (
             <button
               onClick={onClose}
-              className="border border-gray-200 px-5 py-2 text-[12px] font-semibold
-                         uppercase tracking-[0.12em] text-gray-700 transition hover:bg-gray-50"
-              style={{ borderRadius: 0 }}
+              className="ds-btn-outline px-5 py-2.5 text-[14px]"
             >
               {cancelLabel}
             </button>
           )}
           <button
             onClick={() => { onConfirm(); onClose(); }}
-            className={`px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition ${
-              danger
-                ? "bg-red-500 hover:bg-red-600"
-                : "bg-emerald-600 hover:bg-emerald-700"
+            className={`rounded-full px-6 py-2.5 text-[14px] font-semibold text-white transition active:scale-[0.98] ${
+              danger ? "bg-red-500 hover:bg-red-600" : "bg-ink hover:bg-ink-800"
             }`}
-            style={{ borderRadius: 0 }}
           >
             {label}
           </button>

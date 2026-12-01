@@ -53,7 +53,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
 
   const categories = [...new Set(activities.map(a => a.category))].sort();
   const filterTabs = [
-    { key: "ALL", label: "Tất Cả", icon: "🌿" },
+    { key: "ALL", label: "Tất cả", icon: "" },
     ...categories.map(c => ({
       key:   c,
       label: CATEGORY_META[c]?.label ?? c,
@@ -66,19 +66,19 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
     : activities.filter(a => a.category === activeCategory);
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
 
       <PageHero
-        title="Khám Phá Thiên Nhiên"
+        title="Trải nghiệm tại Sơn Kiều"
         eyebrow="Trường Sơn · Quảng Trị"
-        subtitle={`${activities.length} trải nghiệm độc đáo · hang động · hồ suối · sinh thái`}
-        crumbs={[{ label: "Hoạt Động" }]}
+        subtitle={`${activities.length} trải nghiệm giữa thiên nhiên: hang động, hồ suối và tham quan sinh thái.`}
+        crumbs={[{ label: "Trải nghiệm" }]}
         size="compact"
       />
 
       {/* ── Filter + Grid ── */}
       <div className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 md:px-6">
+        <div className="ds-container-wide pb-24 pt-10 md:pt-12">
 
           {/* Filter tabs */}
           <div className="mb-10 flex flex-wrap gap-2">
@@ -100,7 +100,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
                 >
                   {label}
                   <span className={`rounded-full px-1.5 text-[12px] font-semibold ${
-                    isActive ? "text-white/60" : "text-gray-400"
+                    isActive ? "text-white/60" : "text-[#6B7671]"
                   }`}>
                     {count}
                   </span>
@@ -110,15 +110,11 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
           </div>
 
           {/* Results label */}
-          <div className="mb-8 flex items-center gap-3 border-b border-gray-100 pb-5">
-            {activeCategory !== "ALL" && CATEGORY_META[activeCategory] ? (
-              <span className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                {CATEGORY_META[activeCategory].label}
-              </span>
-            ) : null}
-            <span className="text-[12px] text-gray-400">
-              <span className="font-bold text-gray-700">{filtered.length}</span> hoạt động
-            </span>
+          <div className="mb-8 flex items-baseline justify-between gap-3 border-b border-ink/[0.07] pb-4">
+            <h2 className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium tracking-[-0.02em] text-ink">
+              {activeCategory !== "ALL" && CATEGORY_META[activeCategory] ? CATEGORY_META[activeCategory].label : "Tất cả trải nghiệm"}
+            </h2>
+            <span className="text-[14px] text-[#6B7671]">{filtered.length} hoạt động</span>
           </div>
 
           {/* Grid */}
@@ -129,18 +125,10 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center py-24 text-center">
-              <p className="font-display text-[1.6rem] font-medium text-gray-300">
-                Không tìm thấy hoạt động
-              </p>
-              <p className="mt-2 text-[13px] text-gray-400">Thử chọn danh mục khác</p>
-              <Link href="/activities"
-                className="mt-8 inline-flex items-center gap-2 border border-[#0F241D]
-                           px-6 py-3 text-[11px] font-bold uppercase tracking-[0.12em]
-                           text-[#0F241D] transition hover:bg-[#0F241D] hover:text-white"
-                style={{ borderRadius: 0 }}>
-                Xem tất cả
-              </Link>
+            <div className="flex flex-col items-center rounded-[28px] bg-sand-100 px-6 py-20 text-center">
+              <p className="font-display text-[24px] font-medium text-ink">Không tìm thấy hoạt động</p>
+              <p className="mt-2 text-[15px] text-[#6B7671]">Thử chọn danh mục khác</p>
+              <Link href="/activities" className="ds-btn-outline mt-6">Xem tất cả</Link>
             </div>
           )}
         </div>

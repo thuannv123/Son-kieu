@@ -20,7 +20,7 @@ const TOC = [
 
 function Chip({ n }: { n: string }) {
   return (
-    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-[11px] font-black text-white">
+    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-jade-50 text-[12.5px] font-bold text-jade">
       {n}
     </span>
   );
@@ -28,13 +28,12 @@ function Chip({ n }: { n: string }) {
 
 function Note({ color, icon, children }: { color: "amber" | "emerald" | "blue"; icon: string; children: React.ReactNode }) {
   const cls = {
-    amber:   "bg-amber-50 ring-amber-200 text-amber-800",
-    emerald: "bg-emerald-50 ring-emerald-200 text-emerald-800",
-    blue:    "bg-blue-50 ring-blue-200 text-blue-800",
+    amber:   "bg-sun-50 ring-sun-100 text-[#3B4A44]",
+    emerald: "bg-jade-50 ring-jade/20 text-jade-700",
+    blue:    "bg-jade-50 ring-jade/20 text-jade-700",
   }[color];
   return (
-    <div className={`flex gap-3 border px-4 py-3.5 text-[13.5px] leading-relaxed ${cls}`}>
-      <span className="mt-0.5 shrink-0 text-base">{icon}</span>
+    <div className={`flex gap-3 rounded-2xl px-5 py-4 text-[15px] leading-relaxed ring-1 ${cls}`}>
       <div>{children}</div>
     </div>
   );
@@ -42,11 +41,10 @@ function Note({ color, icon, children }: { color: "amber" | "emerald" | "blue"; 
 
 function DataItem({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
-    <div className="flex gap-3 border border-gray-100 bg-gray-50 px-4 py-3.5">
-      <span className="mt-0.5 text-base shrink-0">{icon}</span>
+    <div className="flex gap-3 rounded-2xl bg-sand-50 ring-1 ring-ink/[0.04] px-4 py-3.5">
       <div>
-        <p className="text-[12px] font-bold text-gray-700 mb-0.5">{title}</p>
-        <p className="text-[13px] text-gray-500 leading-relaxed">{body}</p>
+        <p className="text-[14px] font-bold text-ink mb-0.5">{title}</p>
+        <p className="text-[14.5px] text-[#5A6762] leading-relaxed">{body}</p>
       </div>
     </div>
   );
@@ -54,36 +52,36 @@ function DataItem({ icon, title, body }: { icon: string; title: string; body: st
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-gray-50/50">
+    <main className="min-h-screen bg-white">
 
       <PageHero
-        title="Chính Sách Bảo Mật"
-        eyebrow="Bảo Mật · Sơn Kiều"
+        title="Chính sách bảo mật"
+        eyebrow="Pháp lý"
         subtitle="Cam kết bảo vệ quyền riêng tư và thông tin cá nhân của quý khách khi sử dụng dịch vụ của Sơn Kiều."
-        crumbs={[{ label: "Chính Sách Bảo Mật" }]}
+        crumbs={[{ label: "Chính sách bảo mật" }]}
         size="compact"
       />
 
       {/* Body */}
-      <div className="mx-auto max-w-5xl px-4 py-10 md:px-6">
-        <div className="flex gap-8 items-start">
+      <div className="ds-container-wide py-12 md:py-16">
+        <div className="flex items-start gap-10">
 
           {/* Sidebar TOC */}
-          <aside className="hidden lg:block w-52 shrink-0 sticky top-24">
-            <div className="border border-gray-200 bg-white p-4">
-              <p className="mb-3 text-[11.5px] font-bold uppercase tracking-widest text-gray-400">Nội dung</p>
+          <aside className="sticky top-24 hidden w-60 shrink-0 lg:block">
+            <div className="rounded-[24px] bg-sand-50 p-4 ring-1 ring-ink/[0.05]">
+              <p className="mb-3 px-3 text-[14.5px] font-semibold text-[#6B7671]">Nội dung</p>
               <nav className="space-y-1">
                 {TOC.map(item => (
                   <a key={item.id} href={`#${item.id}`}
-                    className="block px-3 py-2 text-[12px] font-medium text-gray-500 transition hover:bg-blue-50 hover:text-blue-700">
+                    className="block rounded-xl px-3 py-2 text-[14px] font-medium text-[#3B4A44] transition hover:bg-white hover:text-ink">
                     {item.label}
                   </a>
                 ))}
               </nav>
-              <div className="mt-4 border-t border-gray-100 pt-4">
+              <div className="mt-4 border-t border-ink/[0.06] pt-4">
                 <Link href="/terms"
-                  className="flex items-center gap-2 px-3 py-2 text-[12px] font-medium text-gray-400 transition hover:bg-gray-50 hover:text-gray-600">
-                  <span>📋</span> Điều khoản sử dụng
+                  className="flex items-center gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#6B7671] transition hover:bg-white hover:text-ink">
+                  Điều khoản sử dụng
                 </Link>
               </div>
             </div>
@@ -93,19 +91,19 @@ export default function PrivacyPage() {
           <div className="min-w-0 flex-1 space-y-5">
 
             {/* Intro */}
-            <div className="border border-gray-200 bg-white p-6">
-              <p className="text-[14px] leading-relaxed text-gray-600">
+            <div className="rounded-[24px] bg-sand-50 p-6 ring-1 ring-ink/[0.05]">
+              <p className="text-[16px] leading-relaxed text-[#3B4A44]">
                 Khu Du Lịch Sinh Thái Sơn Kiều xây dựng chính sách này nhằm giải thích rõ cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ thông tin cá nhân của quý khách khi sử dụng{" "}
-                <span className="font-semibold text-blue-700">khudulichsonkieu.vn</span> và dịch vụ đặt vé trực tuyến.
+                <span className="font-semibold text-jade-700">khudulichsonkieu.vn</span> và dịch vụ đặt vé trực tuyến.
                 Việc tiếp tục sử dụng dịch vụ đồng nghĩa quý khách đồng ý với chính sách này.
               </p>
             </div>
 
             {/* 1. Thu thập */}
-            <section id="thu-thap" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="thu-thap" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="01" />
-                <h2 className="text-[16px] font-bold text-gray-900">Thu Thập Thông Tin</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Thu Thập Thông Tin</h2>
               </div>
               <div className="p-6 space-y-3">
                 <DataItem icon="🎫" title="Đặt vé trực tuyến"
@@ -123,10 +121,10 @@ export default function PrivacyPage() {
             </section>
 
             {/* 2. Sử dụng */}
-            <section id="su-dung" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="su-dung" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="02" />
-                <h2 className="text-[16px] font-bold text-gray-900">Sử Dụng Thông Tin</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Sử Dụng Thông Tin</h2>
               </div>
               <div className="p-6">
                 <ul className="space-y-2.5">
@@ -138,8 +136,8 @@ export default function PrivacyPage() {
                     "Tuân thủ yêu cầu pháp lý, giải quyết tranh chấp và thực thi điều khoản dịch vụ.",
                     "Phân tích thống kê tổng hợp (không định danh cá nhân) nhằm nâng cao trải nghiệm người dùng.",
                   ].map((item, i) => (
-                    <li key={i} className="flex gap-3 text-[13.5px] text-gray-600 leading-relaxed">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                    <li key={i} className="flex gap-3 text-[15px] text-[#3B4A44] leading-relaxed">
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
                       {item}
                     </li>
                   ))}
@@ -148,10 +146,10 @@ export default function PrivacyPage() {
             </section>
 
             {/* 3. Bảo mật */}
-            <section id="bao-mat" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="bao-mat" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="03" />
-                <h2 className="text-[16px] font-bold text-gray-900">Bảo Mật Thông Tin</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Bảo Mật Thông Tin</h2>
               </div>
               <div className="p-6 space-y-3">
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -161,12 +159,11 @@ export default function PrivacyPage() {
                     { icon: "🗄️", title: "Quyền truy cập hạn chế", body: "Chỉ nhân viên có thẩm quyền mới được phép xem dữ liệu khách hàng." },
                     { icon: "💾", title: "Sao lưu định kỳ", body: "Dữ liệu sao lưu thường xuyên với quy trình ứng phó sự cố sẵn sàng." },
                   ].map(({ icon, title, body }) => (
-                    <div key={title} className="border border-gray-100 bg-gray-50 px-4 py-3.5">
+                    <div key={title} className="rounded-2xl bg-sand-50 ring-1 ring-ink/[0.04] px-4 py-3.5">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-sm">{icon}</span>
-                        <p className="text-[12px] font-bold text-gray-700">{title}</p>
+                        <p className="text-[14px] font-bold text-ink">{title}</p>
                       </div>
-                      <p className="text-[12px] text-gray-500 leading-relaxed">{body}</p>
+                      <p className="text-[14px] text-[#5A6762] leading-relaxed">{body}</p>
                     </div>
                   ))}
                 </div>
@@ -177,22 +174,21 @@ export default function PrivacyPage() {
             </section>
 
             {/* 4. Cookies */}
-            <section id="cookies" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="cookies" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="04" />
-                <h2 className="text-[16px] font-bold text-gray-900">Cookies & Công Nghệ Theo Dõi</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Cookies & Công Nghệ Theo Dõi</h2>
               </div>
               <div className="p-6 space-y-3">
                 {[
-                  { type: "Cần thiết", icon: "⚙️", color: "bg-gray-100 text-gray-700", body: "Duy trì phiên đặt vé và giỏ vé. Không thể vô hiệu hóa vì cần cho website hoạt động." },
-                  { type: "Phân tích", icon: "📊", color: "bg-blue-100 text-blue-700", body: "Google Analytics giúp hiểu cách khách sử dụng website. Dữ liệu được ẩn danh hóa." },
-                  { type: "Tiếp thị", icon: "📣", color: "bg-purple-100 text-purple-700", body: "Facebook Pixel để hiển thị quảng cáo phù hợp. Quý khách có thể từ chối loại cookies này." },
+                  { type: "Cần thiết", icon: "⚙️", color: "bg-sand text-ink", body: "Duy trì phiên đặt vé và giỏ vé. Không thể vô hiệu hóa vì cần cho website hoạt động." },
+                  { type: "Phân tích", icon: "📊", color: "bg-jade-50 text-jade-700", body: "Google Analytics giúp hiểu cách khách sử dụng website. Dữ liệu được ẩn danh hóa." },
+                  { type: "Tiếp thị", icon: "📣", color: "bg-sun-50 text-sun-700", body: "Facebook Pixel để hiển thị quảng cáo phù hợp. Quý khách có thể từ chối loại cookies này." },
                 ].map(({ type, icon, color, body }) => (
-                  <div key={type} className="flex gap-3 border border-gray-100 bg-gray-50 px-4 py-3.5">
-                    <span className="mt-0.5 text-base shrink-0">{icon}</span>
+                  <div key={type} className="flex gap-3 rounded-2xl bg-sand-50 ring-1 ring-ink/[0.04] px-4 py-3.5">
                     <div className="min-w-0">
-                      <span className={`inline-block px-2.5 py-0.5 text-[11.5px] font-bold mb-1 ${color}`} style={{ borderRadius: 0 }}>{type}</span>
-                      <p className="text-[13px] text-gray-500 leading-relaxed">{body}</p>
+                      <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11.5px] font-bold mb-1 ${color}`}>{type}</span>
+                      <p className="text-[14.5px] text-[#5A6762] leading-relaxed">{body}</p>
                     </div>
                   </div>
                 ))}
@@ -203,10 +199,10 @@ export default function PrivacyPage() {
             </section>
 
             {/* 5. Quyền */}
-            <section id="quyen" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="quyen" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="05" />
-                <h2 className="text-[16px] font-bold text-gray-900">Quyền Của Quý Khách</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Quyền Của Quý Khách</h2>
               </div>
               <div className="p-6">
                 <div className="grid gap-2.5 sm:grid-cols-2">
@@ -217,28 +213,27 @@ export default function PrivacyPage() {
                     { icon: "🚫", title: "Quyền phản đối", body: "Hạn chế hoặc phản đối việc xử lý dữ liệu cá nhân của mình." },
                     { icon: "📧", title: "Hủy nhận email", body: "Hủy đăng ký nhận email marketing bất kỳ lúc nào qua link trong email." },
                   ].map(({ icon, title, body }) => (
-                    <div key={title} className="flex gap-3 border border-gray-100 bg-gray-50 px-4 py-3.5">
-                      <span className="mt-0.5 text-base shrink-0">{icon}</span>
+                    <div key={title} className="flex gap-3 rounded-2xl bg-sand-50 ring-1 ring-ink/[0.04] px-4 py-3.5">
                       <div>
-                        <p className="text-[12px] font-bold text-gray-700 mb-0.5">{title}</p>
-                        <p className="text-[12px] text-gray-500 leading-relaxed">{body}</p>
+                        <p className="text-[14px] font-bold text-ink mb-0.5">{title}</p>
+                        <p className="text-[14px] text-[#5A6762] leading-relaxed">{body}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-                <p className="mt-4 text-[13px] text-gray-500 leading-relaxed">
-                  Để thực hiện các quyền trên, vui lòng liên hệ chúng tôi. Chúng tôi sẽ phản hồi trong vòng <strong className="text-gray-700">7 ngày làm việc</strong>.
+                <p className="mt-4 text-[14.5px] text-[#5A6762] leading-relaxed">
+                  Để thực hiện các quyền trên, vui lòng liên hệ chúng tôi. Chúng tôi sẽ phản hồi trong vòng <strong className="text-ink">7 ngày làm việc</strong>.
                 </p>
               </div>
             </section>
 
             {/* 6. Liên hệ */}
-            <section id="lien-he" className="bg-[#0F241D] p-6 text-white">
+            <section id="lien-he" className="rounded-[28px] bg-ink p-7 text-white">
               <div className="flex items-center gap-3 mb-4">
                 <Chip n="06" />
-                <h2 className="text-[16px] font-bold">Liên Hệ</h2>
+                <h2 className="font-display text-[21px] font-medium">Liên Hệ</h2>
               </div>
-              <p className="text-[13px] text-blue-200 mb-4">
+              <p className="text-[14.5px] text-white/70 mb-4">
                 Mọi câu hỏi, góp ý hoặc yêu cầu liên quan đến chính sách bảo mật, vui lòng liên hệ:
               </p>
               <div className="space-y-2 mb-4">
@@ -247,24 +242,24 @@ export default function PrivacyPage() {
                   { icon: "📍", label: "Trường Sơn, Quảng Ninh, tỉnh Quảng Trị" },
                   { icon: "🌐", label: "khudulichsonkieu.vn" },
                 ].map(({ icon, label }) => (
-                  <p key={label} className="flex items-center gap-2 text-[13px] text-blue-100">
-                    <span>{icon}</span>{label}
+                  <p key={label} className="flex items-center gap-2 text-[14.5px] text-white/85">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sun-400" />{label}
                   </p>
                 ))}
               </div>
               <div className="flex flex-wrap gap-3">
                 <a href="tel:0374245367"
-                  className="inline-flex items-center gap-2 border border-white/20 bg-white/15 px-4 py-2 text-[13px] font-semibold hover:bg-white/25 transition">
-                  📞 037 424 5367
+                  className="ds-btn-white px-5 py-2.5 text-[14px]">
+                  Gọi 037 424 5367
                 </a>
               </div>
             </section>
 
             {/* Footer nav */}
-            <div className="flex flex-wrap justify-center gap-6 text-[12px] text-gray-400 pb-4">
-              <Link href="/terms" className="hover:text-blue-600 transition">Điều Khoản Sử Dụng</Link>
-              <Link href="/faq" className="hover:text-blue-600 transition">Câu Hỏi Thường Gặp</Link>
-              <Link href="/contact" className="hover:text-blue-600 transition">Liên Hệ</Link>
+            <div className="flex flex-wrap justify-center gap-6 pb-4 text-[14px] text-[#6B7671]">
+              <Link href="/terms" className="transition hover:text-jade">Điều Khoản Sử Dụng</Link>
+              <Link href="/faq" className="transition hover:text-jade">Câu Hỏi Thường Gặp</Link>
+              <Link href="/contact" className="transition hover:text-jade">Liên Hệ</Link>
             </div>
           </div>
         </div>

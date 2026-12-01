@@ -93,15 +93,15 @@ export default function PaymentStatusPoller({ bookingRef }: Props) {
 
   if (status === "paid") {
     return (
-      <div className="flex items-center gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md shadow-emerald-300">
+      <div className="flex items-center gap-4 rounded-3xl bg-jade-50 ring-1 ring-jade/20 px-5 py-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white ">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12"/>
           </svg>
         </div>
         <div>
-          <p className="text-[14px] font-bold text-emerald-800">Thanh toán đã xác nhận!</p>
-          <p className="text-[12px] text-emerald-600">Vé của bạn đã được kích hoạt. Xuất trình QR tại cổng vào.</p>
+          <p className="text-[15px] font-semibold text-emerald-800">Thanh toán đã xác nhận!</p>
+          <p className="text-[13.5px] text-emerald-600">Vé của bạn đã được kích hoạt. Xuất trình QR tại cổng vào.</p>
         </div>
       </div>
     );
@@ -109,24 +109,24 @@ export default function PaymentStatusPoller({ bookingRef }: Props) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100">
-          <svg className={`${checking ? "animate-spin" : ""} text-amber-500`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <div className="flex items-center gap-4 rounded-3xl bg-sun-50 ring-1 ring-sun-100 px-5 py-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+          <svg className={`${checking ? "animate-spin" : ""} text-sun-600`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
           </svg>
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[14px] font-bold text-amber-800">Chờ xác nhận thanh toán</p>
-          <p className="text-[12px] text-amber-600">
+          <p className="text-[15px] font-semibold text-ink">Chờ xác nhận thanh toán</p>
+          <p className="text-[13.5px] text-[#5A6762]">
             Nội dung CK: <span className="font-mono font-bold">{bookingRef}</span>
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1.5">
-          <p className="font-mono text-[11px] font-bold text-amber-700 bg-amber-100 rounded-lg px-2 py-1">{bookingRef}</p>
+          <p className="font-mono text-[11px] font-bold text-sun-700 bg-white rounded-lg px-2 py-1">{bookingRef}</p>
           <button
             onClick={verifySePay}
             disabled={checking}
-            className="text-[11px] font-semibold text-amber-600 underline underline-offset-2 hover:text-amber-800 disabled:opacity-50"
+            className="text-[11px] font-semibold text-[#5A6762] underline underline-offset-2 hover:text-ink disabled:opacity-50"
           >
             {checking ? "Đang kiểm tra…" : "Kiểm tra lại"}
           </button>
@@ -134,16 +134,16 @@ export default function PaymentStatusPoller({ bookingRef }: Props) {
       </div>
 
       {verifyErr && (
-        <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-[12px] text-red-600">
+        <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-[13.5px] text-red-600">
           {verifyErr}
         </div>
       )}
 
       {slowMode && !verifyErr && (
-        <div className="rounded-xl border border-amber-100 bg-white px-4 py-3 text-[12px] text-gray-500">
+        <div className="rounded-xl border border-sun-100 bg-white px-4 py-3 text-[13.5px] text-gray-500">
           Đã chuyển khoản nhưng chờ lâu?{" "}
           <span className="font-semibold text-gray-700">
-            Lưu mã <span className="font-mono text-amber-700">{bookingRef}</span> và liên hệ{" "}
+            Lưu mã <span className="font-mono text-sun-700">{bookingRef}</span> và liên hệ{" "}
             <a href="tel:+84374245367" className="font-bold text-emerald-700 underline">
               037 424 5367
             </a>{" "}

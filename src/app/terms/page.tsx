@@ -19,7 +19,7 @@ const TOC = [
 
 function Chip({ n }: { n: string }) {
   return (
-    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-[11px] font-black text-white">
+    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-jade-50 text-[12.5px] font-bold text-jade">
       {n}
     </span>
   );
@@ -27,14 +27,13 @@ function Chip({ n }: { n: string }) {
 
 function Note({ color, icon, children }: { color: "amber" | "emerald" | "blue" | "red"; icon: string; children: React.ReactNode }) {
   const cls = {
-    amber:   "bg-amber-50 ring-amber-200 text-amber-800",
-    emerald: "bg-emerald-50 ring-emerald-200 text-emerald-800",
-    blue:    "bg-blue-50 ring-blue-200 text-blue-800",
+    amber:   "bg-sun-50 ring-sun-100 text-[#3B4A44]",
+    emerald: "bg-jade-50 ring-jade/20 text-jade-700",
+    blue:    "bg-jade-50 ring-jade/20 text-jade-700",
     red:     "bg-red-50 ring-red-200 text-red-700",
   }[color];
   return (
-    <div className={`flex gap-3 border px-4 py-3.5 text-[13.5px] leading-relaxed ${cls}`}>
-      <span className="mt-0.5 shrink-0 text-base">{icon}</span>
+    <div className={`flex gap-3 rounded-2xl px-5 py-4 text-[15px] leading-relaxed ring-1 ${cls}`}>
       <div>{children}</div>
     </div>
   );
@@ -42,45 +41,45 @@ function Note({ color, icon, children }: { color: "amber" | "emerald" | "blue" |
 
 function Row({ when, refund, color }: { when: string; refund: string; color: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 border border-gray-100 bg-gray-50 px-4 py-3">
-      <span className="text-[13px] text-gray-600">{when}</span>
-      <span className={`shrink-0 px-3 py-0.5 text-[11px] font-bold ${color}`}>{refund}</span>
+    <div className="flex items-center justify-between gap-4 rounded-2xl bg-sand-50 px-5 py-3.5 ring-1 ring-ink/[0.04]">
+      <span className="text-[14.5px] text-[#3B4A44]">{when}</span>
+      <span className={`shrink-0 rounded-full px-3 py-0.5 text-[11px] font-bold ${color}`}>{refund}</span>
     </div>
   );
 }
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-gray-50/50">
+    <main className="min-h-screen bg-white">
 
       <PageHero
-        title="Điều Khoản Sử Dụng"
-        eyebrow="Pháp Lý · Sơn Kiều"
+        title="Điều khoản sử dụng"
+        eyebrow="Pháp lý"
         subtitle="Áp dụng khi quý khách sử dụng dịch vụ đặt vé và tham quan tại Khu Du Lịch Sinh Thái Sơn Kiều."
-        crumbs={[{ label: "Điều Khoản" }]}
+        crumbs={[{ label: "Điều khoản sử dụng" }]}
         size="compact"
       />
 
       {/* Body */}
-      <div className="mx-auto max-w-5xl px-4 py-10 md:px-6">
-        <div className="flex gap-8 items-start">
+      <div className="ds-container-wide py-12 md:py-16">
+        <div className="flex items-start gap-10">
 
           {/* Sidebar TOC */}
-          <aside className="hidden lg:block w-52 shrink-0 sticky top-24">
-            <div className="border border-gray-200 bg-white p-4">
-              <p className="mb-3 text-[11.5px] font-bold uppercase tracking-widest text-gray-400">Nội dung</p>
+          <aside className="sticky top-24 hidden w-60 shrink-0 lg:block">
+            <div className="rounded-[24px] bg-sand-50 p-4 ring-1 ring-ink/[0.05]">
+              <p className="mb-3 px-3 text-[14.5px] font-semibold text-[#6B7671]">Nội dung</p>
               <nav className="space-y-1">
                 {TOC.map(item => (
                   <a key={item.id} href={`#${item.id}`}
-                    className="block px-3 py-2 text-[12px] font-medium text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700">
+                    className="block rounded-xl px-3 py-2 text-[14px] font-medium text-[#3B4A44] transition hover:bg-white hover:text-ink">
                     {item.label}
                   </a>
                 ))}
               </nav>
-              <div className="mt-4 border-t border-gray-100 pt-4">
+              <div className="mt-4 border-t border-ink/[0.06] pt-4">
                 <Link href="/privacy"
-                  className="flex items-center gap-2 px-3 py-2 text-[12px] font-medium text-gray-400 transition hover:bg-gray-50 hover:text-gray-600">
-                  <span>🔒</span> Chính sách bảo mật
+                  className="flex items-center gap-2 rounded-xl px-3 py-2 text-[14px] font-medium text-[#6B7671] transition hover:bg-white hover:text-ink">
+                  Chính sách bảo mật
                 </Link>
               </div>
             </div>
@@ -90,19 +89,19 @@ export default function TermsPage() {
           <div className="min-w-0 flex-1 space-y-5">
 
             {/* Intro */}
-            <div className="border border-gray-200 bg-white p-6">
-              <p className="text-[14px] leading-relaxed text-gray-600">
+            <div className="rounded-[24px] bg-sand-50 p-6 ring-1 ring-ink/[0.05]">
+              <p className="text-[16px] leading-relaxed text-[#3B4A44]">
                 Các điều khoản này điều chỉnh việc quý khách sử dụng website{" "}
-                <span className="font-semibold text-emerald-700">khudulichsonkieu.vn</span> và dịch vụ đặt vé, tham quan của Khu Du Lịch Sinh Thái Sơn Kiều.
+                <span className="font-semibold text-jade-700">khudulichsonkieu.vn</span> và dịch vụ đặt vé, tham quan của Khu Du Lịch Sinh Thái Sơn Kiều.
                 Bằng cách đặt vé hoặc sử dụng dịch vụ, quý khách xác nhận đã đọc và đồng ý bị ràng buộc bởi các điều khoản này.
               </p>
             </div>
 
             {/* 1. Quy định đặt vé */}
-            <section id="dat-ve" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="dat-ve" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="01" />
-                <h2 className="text-[16px] font-bold text-gray-900">Quy Định Đặt Vé</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Quy Định Đặt Vé</h2>
               </div>
               <div className="p-6 space-y-4">
                 <ul className="space-y-2.5">
@@ -114,8 +113,8 @@ export default function TermsPage() {
                     "Trẻ 5–12 tuổi giảm 50%; dưới 5 tuổi miễn phí. Xuất trình giấy tờ khi check-in nếu cần.",
                     "Giá áp dụng tại thời điểm hoàn tất thanh toán — giá đã xác nhận không thay đổi.",
                   ].map((item, i) => (
-                    <li key={i} className="flex gap-3 text-[13.5px] text-gray-600 leading-relaxed">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                    <li key={i} className="flex gap-3 text-[15px] text-[#3B4A44] leading-relaxed">
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-jade-400" />
                       {item}
                     </li>
                   ))}
@@ -128,19 +127,19 @@ export default function TermsPage() {
             </section>
 
             {/* 2. Hủy & hoàn vé */}
-            <section id="huy-hoan" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="huy-hoan" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="02" />
-                <h2 className="text-[16px] font-bold text-gray-900">Chính Sách Hủy & Hoàn Vé</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Chính Sách Hủy & Hoàn Vé</h2>
               </div>
               <div className="p-6 space-y-4">
                 <div className="space-y-2">
-                  <Row when="Hủy trước 24 giờ trở lên" refund="Hoàn 100%" color="bg-emerald-100 text-emerald-800" />
-                  <Row when="Hủy trong vòng 24 giờ" refund="Hoàn 50%" color="bg-amber-100 text-amber-800" />
+                  <Row when="Hủy trước 24 giờ trở lên" refund="Hoàn 100%" color="bg-jade-50 text-jade-700" />
+                  <Row when="Hủy trong vòng 24 giờ" refund="Hoàn 50%" color="bg-sun-100 text-sun-700" />
                   <Row when="Vào ngày tham quan / Không đến" refund="Không hoàn" color="bg-red-100 text-red-700" />
                 </div>
 
-                <ul className="space-y-2 text-[13.5px] text-gray-600 leading-relaxed">
+                <ul className="space-y-2 text-[15px] text-[#3B4A44] leading-relaxed">
                   {[
                     "Thời điểm hủy tính theo giờ địa phương GMT+7 của ngày tham quan đã đặt.",
                     "Yêu cầu hủy gửi qua email hoặc tin nhắn, kèm mã đặt vé và lý do.",
@@ -149,35 +148,33 @@ export default function TermsPage() {
                     "Nếu Sơn Kiều hủy do thời tiết nguy hiểm: hoàn 100% hoặc đổi lịch miễn phí.",
                   ].map((item, i) => (
                     <li key={i} className="flex gap-3">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
                       {item}
                     </li>
                   ))}
                 </ul>
 
                 {/* Chuyển khoản */}
-                <div className="border border-amber-200 bg-amber-50 p-5 space-y-3">
+                <div className="space-y-3 rounded-[24px] bg-sun-50 p-6 ring-1 ring-sun-100">
                   <div className="flex items-center gap-2">
-                    <span className="text-base">⚠️</span>
-                    <p className="text-[13px] font-bold text-amber-900">Thanh toán chuyển khoản — liên hệ trong 24 giờ</p>
+                    <p className="text-[14.5px] font-bold text-ink">Thanh toán chuyển khoản — liên hệ trong 24 giờ</p>
                   </div>
-                  <div className="space-y-2 text-[13px] text-amber-800 leading-relaxed">
+                  <div className="space-y-2 text-[14.5px] text-[#3B4A44] leading-relaxed">
                     <div className="flex gap-3">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
                       <span><strong>Trong 24 giờ sau chuyển khoản:</strong> có thể hoàn tiền hoặc đổi ngày tham quan.</span>
                     </div>
                     <div className="flex gap-3">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
                       <span><strong>Sau 24 giờ:</strong> không hoàn tiền — chỉ hỗ trợ đổi lịch trong vòng 30 ngày (1 lần, tùy chỗ còn).</span>
                     </div>
                   </div>
-                  <div className="border border-amber-300 bg-amber-100 px-4 py-3 flex gap-3 text-[13px] text-amber-900 leading-relaxed">
-                    <span className="mt-0.5 shrink-0">🖼️</span>
+                  <div className="flex gap-3 rounded-2xl bg-white px-5 py-4 ring-1 ring-sun-100 text-[14.5px] text-ink leading-relaxed">
                     <span>
                       <strong>Bắt buộc để được xét hoàn tiền:</strong> cung cấp ảnh biên lai chuyển khoản thể hiện rõ số tiền, ngân hàng, thời gian và mã giao dịch. Yêu cầu không có bằng chứng sẽ không được xử lý.
                     </span>
                   </div>
-                  <p className="text-[13px] font-semibold text-amber-800">
+                  <p className="text-[14.5px] font-semibold text-[#3B4A44]">
                     Liên hệ:{" "}
                     <a href="tel:0374245367" className="underline">037 424 5367</a>
                   </p>
@@ -190,10 +187,10 @@ export default function TermsPage() {
             </section>
 
             {/* 3. Trách nhiệm */}
-            <section id="trach-nhiem" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="trach-nhiem" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="03" />
-                <h2 className="text-[16px] font-bold text-gray-900">Trách Nhiệm & Giới Hạn Bồi Thường</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Trách Nhiệm & Giới Hạn Bồi Thường</h2>
               </div>
               <div className="p-6">
                 <ul className="space-y-2.5">
@@ -204,8 +201,8 @@ export default function TermsPage() {
                     "Mức bồi thường tối đa không vượt quá giá trị vé tham quan đã thanh toán.",
                     "Sơn Kiều có mua bảo hiểm trách nhiệm cho khách trong khuôn viên khu du lịch — chi tiết theo yêu cầu.",
                   ].map((item, i) => (
-                    <li key={i} className="flex gap-3 text-[13.5px] text-gray-600 leading-relaxed">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                    <li key={i} className="flex gap-3 text-[15px] text-[#3B4A44] leading-relaxed">
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
                       {item}
                     </li>
                   ))}
@@ -214,10 +211,10 @@ export default function TermsPage() {
             </section>
 
             {/* 4. An toàn */}
-            <section id="an-toan" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="an-toan" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="04" />
-                <h2 className="text-[16px] font-bold text-gray-900">Quy Định An Toàn</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Quy Định An Toàn</h2>
               </div>
               <div className="p-6 space-y-4">
                 <ul className="space-y-2.5">
@@ -230,7 +227,7 @@ export default function TermsPage() {
                     "Không xả rác, bẻ cây, bắt sinh vật hoặc có hành vi gây hại môi trường sinh thái.",
                     "Khách có trách nhiệm giám sát trẻ em — không để trẻ chạy nhảy tại khu vực nguy hiểm.",
                   ].map((item, i) => (
-                    <li key={i} className="flex gap-3 text-[13.5px] text-gray-600 leading-relaxed">
+                    <li key={i} className="flex gap-3 text-[15px] text-[#3B4A44] leading-relaxed">
                       <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-red-400" />
                       {item}
                     </li>
@@ -243,10 +240,10 @@ export default function TermsPage() {
             </section>
 
             {/* 5. Điều khoản chung */}
-            <section id="chung" className="overflow-hidden border border-gray-200 bg-white">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-6 py-4">
+            <section id="chung" className="overflow-hidden rounded-[24px] bg-white ring-1 ring-ink/[0.08]">
+              <div className="flex items-center gap-3 border-b border-ink/[0.06] px-6 py-4">
                 <Chip n="05" />
-                <h2 className="text-[16px] font-bold text-gray-900">Điều Khoản Chung</h2>
+                <h2 className="font-display text-[21px] font-medium text-ink">Điều Khoản Chung</h2>
               </div>
               <div className="p-6 space-y-3">
                 {[
@@ -256,9 +253,9 @@ export default function TermsPage() {
                   { title: "Liên kết bên thứ ba", body: "Website có thể chứa liên kết đến trang web bên ngoài. Sơn Kiều không chịu trách nhiệm về nội dung hoặc chính sách bảo mật của các trang đó." },
                   { title: "Ngôn ngữ", body: "Điều khoản soạn thảo bằng tiếng Việt. Bản tiếng Việt có giá trị pháp lý cao hơn bản dịch." },
                 ].map(({ title, body }) => (
-                  <div key={title} className="border border-gray-100 bg-gray-50 px-4 py-3.5">
-                    <p className="text-[12px] font-bold text-gray-700 mb-1">{title}</p>
-                    <p className="text-[13px] text-gray-500 leading-relaxed">{body}</p>
+                  <div key={title} className="rounded-2xl bg-sand-50 ring-1 ring-ink/[0.04] px-4 py-3.5">
+                    <p className="text-[14px] font-bold text-ink mb-1">{title}</p>
+                    <p className="text-[14.5px] text-[#5A6762] leading-relaxed">{body}</p>
                   </div>
                 ))}
                 <Note color="emerald" icon="⚖️">
@@ -269,25 +266,25 @@ export default function TermsPage() {
 
             {/* Contact */}
             <div className="bg-[#0F241D] p-6 text-white">
-              <p className="text-[13px] font-bold text-emerald-200 mb-1">Câu hỏi về điều khoản?</p>
-              <h3 className="text-[18px] font-black mb-3">Liên hệ với chúng tôi</h3>
+              <p className="text-[14.5px] font-bold text-sun-100 mb-1">Câu hỏi về điều khoản?</p>
+              <h3 className="mb-3 font-display text-[22px] font-medium">Liên hệ với chúng tôi</h3>
               <div className="flex flex-wrap gap-3">
                 <a href="tel:0374245367"
-                  className="inline-flex items-center gap-2 border border-white/20 bg-white/15 px-4 py-2 text-[13px] font-semibold hover:bg-white/25 transition">
-                  📞 037 424 5367
+                  className="ds-btn-white px-5 py-2.5 text-[14px]">
+                  Gọi 037 424 5367
                 </a>
                 <Link href="/contact"
-                  className="inline-flex items-center gap-2 border border-white/20 bg-white/15 px-4 py-2 text-[13px] font-semibold hover:bg-white/25 transition">
+                  className="ds-btn-white px-5 py-2.5 text-[14px]">
                   Trang liên hệ →
                 </Link>
               </div>
             </div>
 
             {/* Footer nav */}
-            <div className="flex flex-wrap justify-center gap-6 text-[12px] text-gray-400 pb-4">
-              <Link href="/privacy" className="hover:text-emerald-600 transition">Chính Sách Bảo Mật</Link>
-              <Link href="/faq" className="hover:text-emerald-600 transition">Câu Hỏi Thường Gặp</Link>
-              <Link href="/booking" className="hover:text-emerald-600 transition">Đặt Vé</Link>
+            <div className="flex flex-wrap justify-center gap-6 pb-4 text-[14px] text-[#6B7671]">
+              <Link href="/privacy" className="transition hover:text-jade">Chính Sách Bảo Mật</Link>
+              <Link href="/faq" className="transition hover:text-jade">Câu Hỏi Thường Gặp</Link>
+              <Link href="/booking" className="transition hover:text-jade">Đặt Vé</Link>
             </div>
           </div>
         </div>

@@ -18,7 +18,7 @@ const CONTACT_CARDS = [
     ),
     gradient: "from-emerald-500 to-teal-600",
     glow: "rgba(16,185,129,0.35)",
-    label: "Địa Chỉ",
+    label: "Địa chỉ",
     value: " Xã Trường Sơn, Tỉnh Quảng Trị",
     sub: "Cách Đồng Hới ~60km về phía Tây",
     href: undefined as string | undefined,
@@ -31,10 +31,10 @@ const CONTACT_CARDS = [
     ),
     gradient: "from-blue-500 to-indigo-600",
     glow: "rgba(99,102,241,0.35)",
-    label: "Điện Thoại",
+    label: "Điện thoại",
     value: " 037 424 5367",
     sub: "Hỗ trợ 08:00 – 17:00 hàng ngày",
-    href: "tel:0374245367",
+    href: "tel:+84374245367",
   },
   {
     icon: (
@@ -46,7 +46,7 @@ const CONTACT_CARDS = [
     gradient: "from-violet-500 to-purple-600",
     glow: "rgba(139,92,246,0.35)",
     label: "Email",
-    value: "thuannv0602@gmail.com",
+    value: "thuannv06022001@gmail.com",
     sub: "Phản hồi trong vòng 24 giờ",
     href: "mailto:thuannv06022001@gmail.com",
   },
@@ -58,22 +58,23 @@ const CONTACT_CARDS = [
     ),
     gradient: "from-amber-500 to-orange-600",
     glow: "rgba(249,115,22,0.35)",
-    label: "Giờ Làm Việc",
+    label: "Giờ làm việc",
     value: "08:00 – 17:00",
     sub: "Mở cửa tất cả các ngày trong tuần",
     href: undefined,
   },
 ];
 
-const inputBase = "w-full border bg-gray-50 px-4 py-3 text-[14px] text-gray-900 placeholder-gray-400 outline-none transition-all hover:border-gray-300 focus:border-emerald-500 focus:bg-white";
-const inputError = "border-red-400 bg-red-50 focus:border-red-400 focus:ring-red-400/20";
-const inputOk    = "border-gray-200";
+const inputBase  = "ds-input";
+const inputError = "!border-red-400 !bg-red-50";
+const inputOk    = "";
 
 export default function ContactPage() {
   const [form,      setForm]      = useState<FormData>(INITIAL);
   const [errors,    setErrors]    = useState<Partial<FormData>>({});
   const [loading,   setLoading]   = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sendError, setSendError] = useState("");
 
   function validate(): boolean {
     const e: Partial<FormData> = {};
@@ -93,185 +94,153 @@ export default function ContactPage() {
     if (errors[name as keyof FormData]) setErrors(prev => ({ ...prev, [name]: undefined }));
   }
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    setTimeout(() => { setLoading(false); setSubmitted(true); }, 1200);
+    setSendError("");
+    try {
+      const res  = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error ?? "Chưa gửi được tin nhắn.");
+      setSubmitted(true);
+    } catch (err) {
+      setSendError(err instanceof Error ? err.message : "Chưa gửi được tin nhắn. Vui lòng gọi 037 424 5367.");
+    } finally {
+      setLoading(false);
+    }
   }
 
+  const Label = ({ children, required }: { children: React.ReactNode; required?: boolean }) => (
+    <span className="mb-2 block text-[14px] font-semibold text-ink">
+      {children}{required && <span className="text-sun-600"> *</span>}
+    </span>
+  );
+  const Err = ({ msg }: { msg?: string }) => msg ? <p className="mt-1.5 text-[13px] text-red-600">{msg}</p> : null;
+
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
 
       <PageHero
-        title="Liên Hệ Với Chúng Tôi"
-        eyebrow="Luôn Sẵn Sàng Hỗ Trợ"
-        subtitle="Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn. Hãy để lại tin nhắn — phản hồi trong vòng 24 giờ."
-        crumbs={[{ label: "Liên Hệ" }]}
+        title="Liên hệ với chúng tôi"
+        eyebrow="Luôn sẵn sàng hỗ trợ"
+        subtitle="Gọi hotline để được tư vấn nhanh nhất, hoặc để lại tin nhắn — chúng tôi phản hồi trong vòng 24 giờ."
+        crumbs={[{ label: "Liên hệ" }]}
         size="compact"
-        cta={{ label: "037 424 5367", href: "tel:0374245367" }}
+        cta={{ label: "Gọi 037 424 5367", href: "tel:+84374245367" }}
       />
 
-      {/* ── Contact info cards ── */}
-      <div className="bg-white px-4 pb-0 pt-12 md:px-6">
-        <div className="mx-auto max-w-5xl grid grid-cols-2 gap-px bg-gray-100 lg:grid-cols-4">
-          {CONTACT_CARDS.map(card => (
-            <div key={card.label}
-              className="group flex flex-col gap-5 bg-white p-6
-                         transition-colors hover:bg-[#0F241D]/[0.02]">
-              <div className="flex h-11 w-11 items-center justify-center border border-gray-200
-                              text-[#0F241D]/50 transition-colors
-                              group-hover:border-[#E07A35] group-hover:text-[#E07A35]">
-                {card.icon}
-              </div>
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
-                  {card.label}
-                </p>
-                {card.href ? (
-                  <a href={card.href}
-                    className="mt-1.5 block font-display text-[15px] font-medium
-                               tracking-[-0.015em] text-gray-900 break-words
-                               transition-colors hover:text-[#1F6B57]">
-                    {card.value}
-                  </a>
-                ) : (
-                  <p className="mt-1.5 font-display text-[15px] font-medium
-                                tracking-[-0.015em] text-gray-900 break-words">
-                    {card.value}
-                  </p>
-                )}
-                <p className="mt-0.5 text-[11px] text-gray-400">{card.sub}</p>
-              </div>
-            </div>
-          ))}
+      {/* ── Contact cards ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CONTACT_CARDS.map(card => {
+              const inner = (
+                <>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-jade-50 text-jade">{card.icon}</span>
+                  <p className="mt-6 text-[13px] font-semibold text-[#6B7671]">{card.label}</p>
+                  <p className="mt-1 break-words font-display text-[19px] font-medium leading-snug text-ink">{card.value.trim()}</p>
+                  <p className="mt-1 text-[14px] text-[#6B7671]">{card.sub}</p>
+                </>
+              );
+              const cls = "flex flex-col rounded-[28px] bg-sand-50 p-6 ring-1 ring-ink/[0.05] transition-all duration-300";
+              return card.href ? (
+                <a key={card.label} href={card.href} className={`${cls} hover:-translate-y-1 hover:bg-white hover:shadow-lift`}>{inner}</a>
+              ) : (
+                <div key={card.label} className={cls}>{inner}</div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* ── Form + Map ── */}
-      <section className="bg-gray-50 px-4 py-10 md:px-6 pb-20">
-        <div className="mx-auto max-w-5xl grid gap-8 lg:grid-cols-5">
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
 
-          {/* Form */}
-          <div className="lg:col-span-3">
-            <div className="border border-gray-100 bg-white p-8">
-              {submitted ? (
-                <div className="flex flex-col items-center justify-center py-14 text-center">
-                  <div className="mb-5 flex h-20 w-20 items-center justify-center border border-emerald-100
-                                  bg-emerald-50">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
-                      stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10"/>
-                      <polyline points="9 12 11 14 15 10"/>
-                    </svg>
+          <div className="rounded-[28px] bg-white p-6 ring-1 ring-ink/[0.08] sm:p-10">
+            {submitted ? (
+              <div className="flex flex-col items-center justify-center py-14 text-center">
+                <span className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-jade-50 text-jade">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <h2 className="font-display text-[28px] font-medium text-ink">Đã gửi tin nhắn!</h2>
+                <p className="mt-3 max-w-sm text-[15.5px] leading-relaxed text-[#5A6762]">
+                  Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi qua email trong vòng <strong className="text-ink">24 giờ</strong> làm việc.
+                </p>
+                <button onClick={() => { setForm(INITIAL); setSubmitted(false); }} className="ds-btn-outline mt-8">
+                  Gửi tin nhắn khác
+                </button>
+              </div>
+            ) : (
+              <>
+                <h2 className="font-display text-[clamp(1.6rem,2.8vw,2.1rem)] font-medium tracking-[-0.02em] text-ink">Gửi tin nhắn</h2>
+                <p className="mt-1.5 text-[15px] text-[#6B7671]">Điền thông tin bên dưới — chúng tôi sẽ liên hệ lại sớm nhất.</p>
+
+                <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+                  <label className="block">
+                    <Label required>Họ và tên</Label>
+                    <input name="name" value={form.name} onChange={handleChange} placeholder="Nguyễn Văn A" autoComplete="name"
+                      className={`${inputBase} ${errors.name ? inputError : inputOk}`} />
+                    <Err msg={errors.name} />
+                  </label>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="block">
+                      <Label required>Email</Label>
+                      <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email"
+                        className={`${inputBase} ${errors.email ? inputError : inputOk}`} />
+                      <Err msg={errors.email} />
+                    </label>
+                    <label className="block">
+                      <Label>Số điện thoại</Label>
+                      <input name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="0912 345 678" autoComplete="tel"
+                        className={inputBase} />
+                    </label>
                   </div>
-                  <h2 className="text-[22px] font-black text-gray-900">Gửi thành công!</h2>
-                  <p className="mt-3 max-w-sm text-[14px] text-gray-500">
-                    Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi trong vòng{" "}
-                    <strong className="text-gray-700">24 giờ</strong> làm việc.
-                  </p>
-                  <button
-                    onClick={() => { setForm(INITIAL); setSubmitted(false); }}
-                    className="mt-8 bg-emerald-600 px-6 py-2.5 text-[13px]
-                               font-bold text-white transition hover:bg-emerald-500"
-                    style={{ borderRadius: 0 }}>
-                    Gửi tin nhắn khác
+
+                  <label className="block">
+                    <Label required>Chủ đề</Label>
+                    <select name="subject" value={form.subject} onChange={handleChange}
+                      className={`${inputBase} ${errors.subject ? inputError : inputOk} ${!form.subject ? "!text-[#8A938F]" : ""}`}>
+                      <option value="" disabled>Chọn chủ đề...</option>
+                      <option value="booking">Đặt vé</option>
+                      <option value="support">Hỗ trợ</option>
+                      <option value="feedback">Phản hồi</option>
+                      <option value="partnership">Hợp tác</option>
+                    </select>
+                    <Err msg={errors.subject} />
+                  </label>
+
+                  <label className="block">
+                    <Label required>Nội dung</Label>
+                    <textarea name="message" rows={5} value={form.message} onChange={handleChange}
+                      placeholder="Nhập nội dung bạn muốn trao đổi..."
+                      className={`${inputBase} resize-none ${errors.message ? inputError : inputOk}`} />
+                    <Err msg={errors.message} />
+                  </label>
+
+                  {sendError && (
+                    <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-[14px] text-red-700">{sendError}</p>
+                  )}
+
+                  <button type="submit" disabled={loading} className="ds-btn-primary w-full py-4 text-[15px] disabled:opacity-60">
+                    {loading ? "Đang gửi…" : "Gửi tin nhắn"}
                   </button>
-                </div>
-              ) : (
-                <>
-                  <div className="mb-7">
-                    <h2 className="text-[20px] font-black text-gray-900">Gửi Tin Nhắn</h2>
-                    <p className="mt-1 text-[13px] text-gray-400">Điền thông tin bên dưới — chúng tôi sẽ liên hệ lại sớm nhất.</p>
-                  </div>
-
-                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    {/* Name */}
-                    <div>
-                      <label className="mb-1.5 block text-[13px] font-semibold text-gray-700">
-                        Họ và tên <span className="text-red-500">*</span>
-                      </label>
-                      <input name="name" value={form.name} onChange={handleChange}
-                        placeholder="Nguyễn Văn A"
-                        className={`${inputBase} ${errors.name ? inputError : inputOk}`} />
-                      {errors.name && <p className="mt-1 text-[12px] text-red-500">{errors.name}</p>}
-                    </div>
-
-                    {/* Email + Phone */}
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <label className="mb-1.5 block text-[13px] font-semibold text-gray-700">
-                          Email <span className="text-red-500">*</span>
-                        </label>
-                        <input name="email" type="email" value={form.email} onChange={handleChange}
-                          placeholder="you@example.com"
-                          className={`${inputBase} ${errors.email ? inputError : inputOk}`} />
-                        {errors.email && <p className="mt-1 text-[12px] text-red-500">{errors.email}</p>}
-                      </div>
-                      <div>
-                        <label className="mb-1.5 block text-[13px] font-semibold text-gray-700">
-                          Số điện thoại
-                        </label>
-                        <input name="phone" type="tel" value={form.phone} onChange={handleChange}
-                          placeholder="0912 345 678"
-                          className={`${inputBase} ${inputOk}`} />
-                      </div>
-                    </div>
-
-                    {/* Subject */}
-                    <div>
-                      <label className="mb-1.5 block text-[13px] font-semibold text-gray-700">
-                        Chủ đề <span className="text-red-500">*</span>
-                      </label>
-                      <select name="subject" value={form.subject} onChange={handleChange}
-                        className={`${inputBase} ${errors.subject ? inputError : inputOk} ${!form.subject ? "text-gray-400" : "text-gray-900"}`}>
-                        <option value="" disabled>Chọn chủ đề...</option>
-                        <option value="booking">Đặt vé</option>
-                        <option value="support">Hỗ trợ</option>
-                        <option value="feedback">Phản hồi</option>
-                        <option value="partnership">Hợp tác</option>
-                      </select>
-                      {errors.subject && <p className="mt-1 text-[12px] text-red-500">{errors.subject}</p>}
-                    </div>
-
-                    {/* Message */}
-                    <div>
-                      <label className="mb-1.5 block text-[13px] font-semibold text-gray-700">
-                        Nội dung <span className="text-red-500">*</span>
-                      </label>
-                      <textarea name="message" rows={5} value={form.message} onChange={handleChange}
-                        placeholder="Nhập nội dung bạn muốn trao đổi..."
-                        className={`${inputBase} resize-none ${errors.message ? inputError : inputOk}`} />
-                      {errors.message && <p className="mt-1 text-[12px] text-red-500">{errors.message}</p>}
-                    </div>
-
-                    <button type="submit" disabled={loading}
-                      className="w-full bg-emerald-600 py-3.5 text-[14px] font-bold text-white
-                                 transition hover:bg-emerald-500
-                                 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
-                      style={{ borderRadius: 0 }}>
-                      {loading ? (
-                        <span className="flex items-center justify-center gap-2">
-                          <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
-                          </svg>
-                          Đang gửi...
-                        </span>
-                      ) : "Gửi Tin Nhắn →"}
-                    </button>
-                  </form>
-                </>
-              )}
-            </div>
+                </form>
+              </>
+            )}
           </div>
 
-          {/* Map + directions */}
-          <div className="flex flex-col gap-5 lg:col-span-2">
-            <div className="overflow-hidden border border-gray-200">
+          <div className="flex flex-col gap-5">
+            <div className="overflow-hidden rounded-[28px] ring-1 ring-ink/[0.08]">
               <iframe
                 src="https://maps.google.com/maps?q=Khu+Du+Lich+Sinh+Thai+Son+Kieu,+Truong+Son,+Quang+Tri&output=embed"
-                width="100%" height="320"
+                width="100%" height="340"
                 style={{ border: 0, display: "block" }}
                 allowFullScreen loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -279,38 +248,23 @@ export default function ContactPage() {
               />
             </div>
 
-            <Link href="/directions"
-              className="flex w-full items-center justify-center gap-2 border border-emerald-200
-                         bg-white px-4 py-3.5 text-[13px] font-bold text-emerald-700
-                         transition hover:border-emerald-400 hover:bg-emerald-50"
-              style={{ borderRadius: 0 }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <Link href="/directions" className="ds-btn-outline w-full py-3.5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
               </svg>
               Xem hướng dẫn đường đến
             </Link>
 
-            {/* Trust row */}
-            <div className="border border-gray-100 bg-white p-5">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-gray-400">
-                Cam kết của chúng tôi
-              </p>
-              {[
-                "Phản hồi trong vòng 24 giờ",
-                "Hỗ trợ 7 ngày / tuần",
-                "Tư vấn miễn phí",
-                "Bảo mật thông tin",
-              ].map(item => (
-                <div key={item} className="flex items-center gap-2 py-1.5">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span className="text-[13px] text-gray-600">{item}</span>
-                </div>
+            <ul className="space-y-3 rounded-[28px] bg-sand-50 p-6 ring-1 ring-ink/[0.05]">
+              {["Phản hồi trong vòng 24 giờ", "Hỗ trợ 7 ngày / tuần", "Tư vấn miễn phí", "Bảo mật thông tin"].map(item => (
+                <li key={item} className="flex items-center gap-3 text-[15px] text-[#3B4A44]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-jade-50 text-jade">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  </span>
+                  {item}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

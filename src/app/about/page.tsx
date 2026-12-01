@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 
@@ -68,7 +69,7 @@ const WHY_CARDS = [
       </svg>
     ), gradient: "from-violet-500 to-purple-600", glow: "rgba(139,92,246,0.35)",
     title: "Đặt Vé Dễ Dàng",
-    desc:  "Đặt vé trực tuyến 24/7, nhận QR code tức thì qua SMS & email — không cần xếp hàng, không chờ xác nhận.",
+    desc:  "Đặt vé trực tuyến 24/7, nhận mã QR ngay và vé điện tử qua email — không cần xếp hàng, không chờ xác nhận.",
   },
 ];
 
@@ -89,139 +90,120 @@ const COMMITMENTS = [
   "Trồng cây bù đắp lượng carbon mỗi năm",
 ];
 
+const ABOUT_IMAGE =
+  "https://ortoyhoexbattwdogatq.supabase.co/storage/v1/object/public/media/settings/1784017543925-wjsdrcalaz.jpg";
+
 export default function AboutPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
 
       <PageHero
         title="Về Sơn Kiều"
-        eyebrow="Câu Chuyện Của Chúng Tôi"
+        eyebrow="Câu chuyện của chúng tôi"
         subtitle="Từ những bước chân đầu tiên vào rừng Trường Sơn đến khu du lịch sinh thái được hàng vạn du khách yêu mến — đây là hành trình của chúng tôi."
-        crumbs={[{ label: "Về Chúng Tôi" }]}
+        crumbs={[{ label: "Giới thiệu" }]}
         size="default"
       />
 
-      {/* ── Story / Mission ── */}
-      <section className="bg-white py-24 md:py-32">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 items-start">
-            <div>
-              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                Sứ Mệnh
-              </p>
-              <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                             leading-[1.06] tracking-[-0.015em] text-gray-950">
-                Nơi Thiên Nhiên Gặp Gỡ Con Người
-              </h2>
-              <div className="space-y-5 text-[15px] leading-[2] text-gray-500">
-                <p>Sơn Kiều ra đời từ một tình yêu giản dị — tình yêu với núi rừng Trường Sơn hùng vĩ, với những dòng suối trong vắt ẩn mình giữa đại ngàn, và với những hang động triệu năm tuổi còn giữ nguyên vẻ hoang sơ nguyên thuỷ.</p>
-                <p>Chúng tôi tin rằng mỗi chuyến đi không chỉ là giây phút nghỉ ngơi, mà còn là cơ hội để con người kết nối sâu sắc hơn với thiên nhiên — để lắng nghe tiếng nước chảy, để hít thở không khí rừng nguyên sinh và để cảm nhận sự bình yên thực sự.</p>
-                <p>Với phương châm <em className="font-semibold text-gray-700 not-italic">&ldquo;Du lịch có trách nhiệm — Phát triển bền vững&rdquo;</em>, Sơn Kiều cam kết bảo tồn hệ sinh thái địa phương, hỗ trợ cộng đồng bản địa và mang đến những trải nghiệm xứng đáng với từng đồng bạn bỏ ra.</p>
-              </div>
+      {/* ── Story ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20">
+          <div>
+            <p className="ds-eyebrow">Sứ mệnh</p>
+            <h2 className="ds-title mt-4">Nơi thiên nhiên gặp gỡ <em className="font-normal italic text-jade">con người</em></h2>
+            <div className="mt-7 space-y-5 text-[16.5px] leading-[1.8] text-[#5A6762]">
+              <p>Sơn Kiều ra đời từ một tình yêu giản dị — tình yêu với núi rừng Trường Sơn hùng vĩ, với những dòng suối trong vắt ẩn mình giữa đại ngàn, và với những hang động triệu năm tuổi còn giữ nguyên vẻ hoang sơ nguyên thuỷ.</p>
+              <p>Chúng tôi tin rằng mỗi chuyến đi không chỉ là giây phút nghỉ ngơi, mà còn là cơ hội để con người kết nối sâu sắc hơn với thiên nhiên — để lắng nghe tiếng nước chảy, hít thở không khí rừng nguyên sinh và cảm nhận sự bình yên thực sự.</p>
             </div>
+            <blockquote className="mt-8 border-l-2 border-sun pl-5 font-display text-[clamp(1.2rem,2vw,1.45rem)] leading-[1.5] text-ink">
+              “Du lịch có trách nhiệm — Phát triển bền vững.”
+              <span className="mt-2 block font-sans text-[14px] text-[#6B7671]">Phương châm của Sơn Kiều</span>
+            </blockquote>
+          </div>
 
-            {/* Commitment card */}
-            <div className="border border-[#0F241D]/10 bg-[#0F241D] p-10">
-              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                Cam Kết Của Chúng Tôi
-              </p>
-              <ul className="space-y-4">
-                {COMMITMENTS.map(item => (
-                  <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-white/70">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E07A35"
-                      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                      className="mt-0.5 shrink-0">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap gap-5 border-t border-white/10 pt-7">
-                {STATS.map(({ value, label }) => (
-                  <div key={label}>
-                    <p className="font-display text-[1.8rem] font-medium tracking-[-0.015em] text-white">
-                      {value}
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white/40">
-                      {label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-sand">
+              <Image src={ABOUT_IMAGE} alt="Suối Kiều và cầu gỗ giữa rừng" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
             </div>
+            <dl className="absolute -bottom-8 left-4 right-4 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-ink/[0.06] shadow-lift ring-1 ring-ink/5 sm:left-auto sm:right-[-1.5rem] sm:w-[340px]">
+              {STATS.map(({ value, label }) => (
+                <div key={label} className="bg-white px-5 py-4">
+                  <dd className="font-display text-[26px] font-medium leading-none tracking-[-0.02em] text-ink">{value}</dd>
+                  <dt className="mt-1.5 text-[13px] text-[#6B7671]">{label}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* ── Why Sơn Kiều ── */}
-      <section className="bg-white py-24 md:py-28">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mb-14 text-center">
-            <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-              Lý Do Chọn Chúng Tôi
-            </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                           leading-[1.06] tracking-[-0.015em] text-gray-950">
-              Tại Sao Chọn Sơn Kiều?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] font-light leading-[2] text-gray-400">
-              Hơn cả một điểm đến — chúng tôi mang đến trải nghiệm trọn vẹn mà bạn sẽ muốn quay lại.
-            </p>
+      {/* ── Why ── */}
+      <section className="bg-sand-100">
+        <div className="ds-container-wide">
+          <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
+            <div>
+              <p className="ds-eyebrow">Lý do chọn chúng tôi</p>
+              <h2 className="ds-title mt-4">Hơn cả một điểm đến</h2>
+            </div>
+            <p className="ds-lead md:justify-self-end md:text-right">Trải nghiệm trọn vẹn mà bạn sẽ muốn quay lại.</p>
           </div>
-          <div className="grid gap-px bg-gray-100 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CARDS.map(({ icon, title, desc }) => (
-              <div key={title}
-                className="group flex flex-col bg-white p-8 transition-colors hover:bg-[#0F241D]/[0.02]">
-                <div className="mb-6 flex h-12 w-12 items-center justify-center border border-gray-200
-                                text-[#0F241D]/60 transition-colors
-                                group-hover:border-[#E07A35] group-hover:text-[#E07A35]">
-                  {icon}
-                </div>
-                <h3 className="font-display text-[18px] font-medium leading-snug
-                               tracking-[-0.015em] text-gray-950
-                               transition-colors group-hover:text-[#1F6B57]">
-                  {title}
-                </h3>
-                <p className="mt-2.5 text-[13px] leading-relaxed text-gray-400">{desc}</p>
+              <div key={title} className="flex flex-col rounded-[28px] bg-white p-7 ring-1 ring-ink/[0.05] transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-jade-50 text-jade">{icon}</span>
+                <h3 className="mt-8 font-display text-[21px] font-medium leading-tight text-ink">{title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A6762]">{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Team ── */}
-      <section className="bg-[#0F241D] py-24 md:py-28">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mb-14 text-center">
-            <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-              Đội Ngũ
-            </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                           leading-[1.06] tracking-[-0.015em] text-white">
-              Con Người Đằng Sau Sơn Kiều
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-[15px] font-light leading-[2] text-white/50">
-              Những con người tâm huyết — luôn nỗ lực để mỗi chuyến đi của bạn trở nên đáng nhớ.
-            </p>
+      {/* ── Commitments ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide">
+          <div className="grid gap-10 overflow-hidden rounded-[36px] bg-ink p-8 text-white md:p-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <p className="ds-eyebrow text-sun-100">Cam kết</p>
+              <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white">
+                Giữ rừng xanh cho những mùa sau
+              </h2>
+              <p className="mt-5 max-w-md text-[16px] leading-[1.75] text-white/70">
+                Phát triển du lịch đi cùng bảo tồn thiên nhiên và hỗ trợ cộng đồng địa phương.
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {COMMITMENTS.map(item => (
+                <li key={item} className="flex items-start gap-3 rounded-2xl bg-white/[0.06] px-4 py-4 text-[15px] leading-relaxed text-white/85 ring-1 ring-white/10">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-jade-300 text-ink">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="grid gap-px bg-white/8 md:grid-cols-3">
-            {TEAM.map(member => (
-              <div key={member.name}
-                className="flex flex-col bg-[#0F241D] p-8 text-center
-                           transition-colors hover:bg-[#173A2E]">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center
-                                border border-white/20 font-display text-[1.4rem] font-medium tracking-[-0.015em] text-white/70">
+        </div>
+      </section>
+
+      {/* ── Team ── */}
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide">
+          <div className="mb-12 max-w-2xl">
+            <p className="ds-eyebrow">Đội ngũ</p>
+            <h2 className="ds-title mt-4">Con người đằng sau Sơn Kiều</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {TEAM.map((member, i) => (
+              <div key={member.name} className="flex flex-col rounded-[28px] bg-sand-50 p-7 ring-1 ring-ink/[0.05]">
+                <span className={`flex h-14 w-14 items-center justify-center rounded-full font-display text-[20px] font-medium ${
+                  ["bg-jade-100 text-jade-700", "bg-sun-100 text-sun-700", "bg-sand-200 text-ink"][i % 3]
+                }`}>
                   {member.avatar}
-                </div>
-                <h3 className="font-display text-[18px] font-medium tracking-[-0.015em] text-white">
-                  {member.name}
-                </h3>
-                <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
-                  {member.role}
-                </p>
-                <p className="mt-4 text-[13px] leading-relaxed text-white/50">{member.bio}</p>
+                </span>
+                <h3 className="mt-6 font-display text-[21px] font-medium text-ink">{member.name}</h3>
+                <p className="mt-0.5 text-[14px] font-semibold text-sun-600">{member.role}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-[#5A6762]">{member.bio}</p>
               </div>
             ))}
           </div>
@@ -229,30 +211,20 @@ export default function AboutPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="border-t border-white/10 bg-[#0F241D] py-24">
-        <div className="mx-auto max-w-2xl px-4 text-center">
-          <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
-                         leading-[1.06] tracking-[-0.015em] text-white">
-            Đến Thăm Chúng Tôi
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-[15px] font-light leading-[2] text-white/50">
-            Trải nghiệm thiên nhiên Trường Sơn cùng đội ngũ Sơn Kiều — chúng tôi đang chờ đón bạn!
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/booking"
-              className="inline-flex items-center gap-2.5 border border-white bg-white
-                         px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em]
-                         text-[#0F241D] transition hover:bg-white/90"
-              style={{ borderRadius: 0 }}>
-              Đặt Vé Ngay
-            </Link>
-            <Link href="/contact"
-              className="inline-flex items-center gap-2.5 border border-white/25
-                         bg-transparent px-8 py-3.5 text-[11px] font-bold uppercase
-                         tracking-[0.12em] text-white transition hover:bg-white/10"
-              style={{ borderRadius: 0 }}>
-              Liên Hệ Chúng Tôi
-            </Link>
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide">
+          <div className="flex flex-col items-center justify-between gap-6 rounded-[36px] bg-sand-100 px-8 py-12 text-center md:flex-row md:px-14 md:text-left">
+            <div>
+              <h2 className="font-display text-[clamp(1.8rem,3.6vw,2.75rem)] font-medium leading-tight tracking-[-0.02em] text-ink">Đến thăm chúng tôi</h2>
+              <p className="mt-2 text-[16px] text-[#5A6762]">Trải nghiệm thiên nhiên Trường Sơn cùng đội ngũ Sơn Kiều.</p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/booking" className="ds-btn-primary px-7 py-3.5">
+                Đặt vé ngay
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </Link>
+              <Link href="/contact" className="ds-btn-outline px-7 py-3.5">Liên hệ</Link>
+            </div>
           </div>
         </div>
       </section>

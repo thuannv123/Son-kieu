@@ -132,21 +132,18 @@ function AccordionItem({
   onToggle: () => void;
 }) {
   return (
-    <div className={`overflow-hidden border bg-white transition-all duration-200 ${
-      isOpen ? "border-[#0F241D]/20" : "border-gray-200"
+    <div className={`overflow-hidden rounded-3xl transition-colors duration-200 ${
+      isOpen ? "bg-white shadow-soft ring-1 ring-ink/[0.08]" : "bg-sand-50 ring-1 ring-ink/[0.04] hover:bg-sand-100"
     }`}>
-      <button onClick={onToggle}
-        className="flex w-full items-start justify-between gap-4 px-6 py-4 text-left">
-        <span className={`text-[15px] font-semibold leading-snug ${
-          isOpen ? "text-[#0F241D]" : "text-gray-900"
+      <button onClick={onToggle} aria-expanded={isOpen}
+        className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left">
+        <span className="font-display text-[18px] font-medium leading-snug text-ink">{item.question}</span>
+        <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+          isOpen ? "rotate-45 bg-ink text-white" : "bg-white text-ink ring-1 ring-ink/10"
         }`}>
-          {item.question}
-        </span>
-        <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center
-                          text-sm font-bold transition-all duration-300 ${
-          isOpen ? "bg-[#0F241D] text-white rotate-45" : "bg-gray-100 text-gray-500"
-        }`}>
-          +
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
         </span>
       </button>
 
@@ -154,9 +151,7 @@ function AccordionItem({
         isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       }`}>
         <div className="overflow-hidden">
-          <div className="border-t border-gray-100 px-6 pb-5 pt-4">
-            <p className="text-[14px] leading-relaxed text-gray-600">{item.answer}</p>
-          </div>
+          <p className="px-6 pb-6 text-[15.5px] leading-[1.8] text-[#5A6762]">{item.answer}</p>
         </div>
       </div>
     </div>
@@ -164,38 +159,55 @@ function AccordionItem({
 }
 
 export default function FAQPage() {
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(`${FAQ_GROUPS[0].title}-0`);
   const toggle = (key: string) => setOpenKey(prev => prev === key ? null : key);
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
 
       <PageHero
-        title="Câu Hỏi Thường Gặp"
-        eyebrow="Hỗ Trợ · Sơn Kiều"
+        title="Câu hỏi thường gặp"
+        eyebrow="Hỗ trợ"
         subtitle="Tổng hợp những câu hỏi phổ biến nhất từ khách tham quan. Không tìm thấy câu trả lời? Đội ngũ hỗ trợ sẵn sàng giúp bạn."
-        crumbs={[{ label: "FAQ" }]}
+        crumbs={[{ label: "Hỏi đáp" }]}
         size="compact"
       />
 
-      {/* ── Content ── */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 md:px-6">
-          <div className="space-y-10">
-            {FAQ_GROUPS.map(group => (
-              <section key={group.title}>
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center
-                                  bg-[#0F241D] text-[12px] font-black text-white">
-                    {group.num}
-                  </div>
-                  <div>
-                    <h2 className="text-[17px] font-black text-gray-900">{group.title}</h2>
-                    <p className="text-[12px] text-gray-400">{group.items.length} câu hỏi</p>
-                  </div>
-                </div>
+      <section className="bg-white">
+        <div className="ds-container-wide grid gap-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16">
 
-                <div className="space-y-px bg-gray-100">
+          {/* Group nav */}
+          <nav aria-label="Chủ đề" className="lg:sticky lg:top-28 lg:self-start">
+            <p className="ds-eyebrow">Chủ đề</p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+              {FAQ_GROUPS.map(group => (
+                <li key={group.num}>
+                  <a href={`#nhom-${group.num}`}
+                    className="flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold text-[#3B4A44] ring-1 ring-ink/[0.06] transition hover:bg-sand hover:text-ink">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-jade-50 text-[13px] font-bold text-jade">
+                      {group.num}
+                    </span>
+                    {group.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 hidden rounded-3xl bg-sand-100 p-5 lg:block">
+              <p className="text-[15px] font-semibold text-ink">Cần hỏi nhanh?</p>
+              <p className="mt-1 text-[14px] text-[#6B7671]">Gọi hotline 08:00 – 17:00 mỗi ngày.</p>
+              <a href="tel:+84374245367" className="ds-btn-primary mt-4 w-full">037 424 5367</a>
+            </div>
+          </nav>
+
+          {/* Groups */}
+          <div className="space-y-14">
+            {FAQ_GROUPS.map(group => (
+              <section key={group.title} id={`nhom-${group.num}`} className="scroll-mt-28">
+                <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-ink/[0.07] pb-4">
+                  <h2 className="font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium tracking-[-0.02em] text-ink">{group.title}</h2>
+                  <span className="text-[14px] text-[#6B7671]">{group.items.length} câu hỏi</span>
+                </div>
+                <div className="space-y-3">
                   {group.items.map((item, idx) => {
                     const key = `${group.title}-${idx}`;
                     return (
@@ -206,50 +218,21 @@ export default function FAQPage() {
                 </div>
               </section>
             ))}
-          </div>
 
-          {/* CTA */}
-          <div className="mt-14 overflow-hidden bg-[#0F241D]">
-            <div className="relative px-8 py-10 text-center">
-              <div className="mb-4 inline-flex items-center gap-2 border border-white/10
-                              bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase
-                              tracking-[0.12em] text-white/60"
-                style={{ borderRadius: 0 }}>
-                Cần hỗ trợ thêm?
+            {/* CTA */}
+            <div className="flex flex-col items-center justify-between gap-6 rounded-[32px] bg-ink px-8 py-10 text-center md:flex-row md:text-left">
+              <div>
+                <h3 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-medium tracking-[-0.02em] text-white">Không tìm thấy câu trả lời?</h3>
+                <p className="mt-2 text-[15.5px] text-white/70">Đội ngũ chăm sóc khách hàng sẵn sàng hỗ trợ bạn.</p>
               </div>
-              <h3 className="font-display text-[24px] font-medium text-white">
-                Không tìm thấy câu trả lời?
-              </h3>
-              <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-white/50">
-                Đội ngũ chăm sóc khách hàng của chúng tôi sẵn sàng hỗ trợ bạn mọi lúc.
-              </p>
-
-              <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-                <a href="tel:0374245367"
-                  className="inline-flex items-center gap-2 bg-emerald-600 px-6 py-3
-                             text-[14px] font-bold text-white transition hover:bg-emerald-500"
-                  style={{ borderRadius: 0 }}>
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                  </svg>
-                  037 424 5367
-                </a>
-                <Link href="/contact"
-                  className="inline-flex items-center gap-2 border border-white/20
-                             bg-white/[0.06] px-6 py-3 text-[14px] font-bold text-white
-                             transition hover:bg-white/[0.12]"
-                  style={{ borderRadius: 0 }}>
-                  Liên hệ chúng tôi
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                </Link>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a href="tel:+84374245367" className="ds-btn-primary px-6 py-3.5">Gọi 037 424 5367</a>
+                <Link href="/contact" className="ds-btn-outline-white px-6 py-3.5">Gửi tin nhắn</Link>
               </div>
             </div>
           </div>
-
         </div>
-      </div>
+      </section>
     </main>
   );
 }

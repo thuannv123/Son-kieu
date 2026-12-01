@@ -46,7 +46,7 @@ const ROUTES = [
 
 const TRANSPORT = [
   {
-    mode: "Xe Tự Lái",
+    mode: "Xe tự lái",
     num:  "01",
     desc: "Phương tiện thuận tiện nhất. Đường đến Sơn Kiều phần lớn là đường nhựa, xe ô tô đi thoải mái. Một số đoạn cuối có thể gồ ghề — nên đi xe gầm cao.",
     tips: [
@@ -57,7 +57,7 @@ const TRANSPORT = [
     ],
   },
   {
-    mode: "Xe Khách",
+    mode: "Xe khách",
     num:  "02",
     desc: "Tuyến xe khách Đông Hà – Trường Sơn có mỗi ngày. Xuống bến Trường Sơn, gọi điện để được đón vào khu. Hoặc đi xe khách đến Đông Hà rồi bắt xe ôm.",
     tips: [
@@ -68,7 +68,7 @@ const TRANSPORT = [
     ],
   },
   {
-    mode: "Xe Máy",
+    mode: "Xe máy",
     num:  "03",
     desc: "Thích hợp cho những bạn thích phượt. Đường đèo đẹp nhưng có một số đoạn dốc — nên kiểm tra xe kỹ trước khi đi, đặc biệt phanh và lốp.",
     tips: [
@@ -88,240 +88,169 @@ const LANDMARKS = [
   { name: "Cổng vào Khu Du Lịch Sơn Kiều",    dist: "Điểm đến",      note: "Biển hiệu lớn, có bảo vệ hướng dẫn đậu xe" },
 ];
 
+function Check() {
+  return (
+    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-jade-50 text-jade">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+    </span>
+  );
+}
+
 export default function DirectionsPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white">
 
       <PageHero
-        title="Hướng Dẫn Đường Đến"
+        title="Hướng dẫn đường đến"
         eyebrow="Xã Trường Sơn · Quảng Trị"
         subtitle="Lộ trình chi tiết từ các thành phố lớn đến Khu Du Lịch Sinh Thái Sơn Kiều."
-        crumbs={[{ label: "Đường Đến" }]}
-        cta={{ label: "Gọi hỗ trợ: 037 424 5367", href: "tel:0374245367" }}
+        crumbs={[{ label: "Đường đến" }]}
+        cta={{ label: "Gọi hỗ trợ: 037 424 5367", href: "tel:+84374245367" }}
         size="compact"
       />
 
-      {/* Map */}
-      <div className="bg-white">
-        <div className="relative">
-          <iframe
-            src="https://maps.google.com/maps?q=Khu+Du+Lich+Sinh+Thai+Son+Kieu,+Truong+Son,+Quang+Tri&output=embed"
-            width="100%" height="420"
-            style={{ border: 0, display: "block" }}
-            allowFullScreen loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Bản đồ Khu Du Lịch Sơn Kiều"
-          />
-          <div className="absolute bottom-4 right-4">
-            <a href="https://maps.app.goo.gl/EwefauNChTBqBGZL9"
-              target="_blank" rel="noopener noreferrer"
-              className="border border-gray-200 bg-white px-4 py-2 text-[12px] font-semibold
-                         text-gray-700 shadow-sm transition hover:bg-gray-50"
-              style={{ borderRadius: 0 }}>
+      {/* ── Map ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide">
+          <div className="relative overflow-hidden rounded-[32px] ring-1 ring-ink/[0.08]">
+            <iframe
+              src="https://maps.google.com/maps?q=Khu+Du+Lich+Sinh+Thai+Son+Kieu,+Truong+Son,+Quang+Tri&output=embed"
+              width="100%" height="440"
+              style={{ border: 0, display: "block" }}
+              allowFullScreen loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Bản đồ Khu Du Lịch Sơn Kiều"
+            />
+            <a href="https://maps.app.goo.gl/EwefauNChTBqBGZL9" target="_blank" rel="noopener noreferrer"
+              className="ds-btn-white absolute bottom-4 right-4 px-5 py-2.5 text-[14px] shadow-lift">
               Mở Google Maps ↗
             </a>
           </div>
+          <p className="mt-4 rounded-2xl bg-sun-50 px-5 py-3.5 text-[14.5px] text-[#3B4A44] ring-1 ring-sun-100">
+            <strong className="text-ink">Lưu ý:</strong> Một số ứng dụng bản đồ chưa cập nhật chính xác địa điểm Sơn Kiều.
+            Nếu gặp khó khăn, hãy gọi <a href="tel:+84374245367" className="font-semibold text-jade underline underline-offset-4">037 424 5367</a> để được hướng dẫn.
+          </p>
         </div>
-      </div>
+      </section>
 
-      {/* Routes */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
-          <div className="mb-10 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-600">
-              Lộ Trình
-            </p>
-            <h2 className="mt-2 font-display text-[28px] font-medium text-gray-900 md:text-[2rem]">
-              Các Tuyến Đường Phổ Biến
-            </h2>
-            <p className="mt-2 text-[14px] text-gray-500">Lộ trình chi tiết từ các thành phố lớn gần nhất</p>
+      {/* ── Routes ── */}
+      <section className="bg-sand-100">
+        <div className="ds-container-wide">
+          <div className="mb-12 max-w-2xl">
+            <p className="ds-eyebrow">Lộ trình</p>
+            <h2 className="ds-title mt-4">Các tuyến đường phổ biến</h2>
           </div>
-
-          <div className="grid gap-px bg-gray-100 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {ROUTES.map(route => (
-              <div key={route.from} className="overflow-hidden bg-white">
-                <div className="bg-[#0F241D] p-5 text-white">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-white/50">Từ</p>
-                      <h3 className="text-[20px] font-black">{route.from}</h3>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[22px] font-black">{route.distance}</p>
-                      <p className="text-[12px] text-white/60">{route.time}</p>
-                    </div>
+              <div key={route.from} className="flex flex-col rounded-[28px] bg-white p-6 ring-1 ring-ink/[0.05]">
+                <div className="flex items-end justify-between gap-3 border-b border-ink/[0.07] pb-5">
+                  <div>
+                    <p className="text-[13px] text-[#6B7671]">Từ</p>
+                    <h3 className="font-display text-[26px] font-medium leading-none text-ink">{route.from}</h3>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-display text-[22px] font-semibold leading-none text-ink">{route.distance}</p>
+                    <p className="mt-1 text-[13px] text-[#6B7671]">{route.time}</p>
                   </div>
                 </div>
-
-                <div className="p-5">
-                  <ol className="space-y-4">
-                    {route.steps.map((step, i) => (
-                      <li key={i} className="flex gap-3">
-                        <div className="flex flex-col items-center">
-                          <div className="flex h-6 w-6 shrink-0 items-center justify-center
-                                          bg-[#0F241D] text-[11px] font-bold text-white">
-                            {i + 1}
-                          </div>
-                          {i < route.steps.length - 1 && (
-                            <div className="mt-1 h-full w-px bg-gray-100" />
-                          )}
-                        </div>
-                        <div className="min-w-0 pb-3">
-                          <span className="mb-1 inline-block border border-gray-200 px-1.5 py-0.5
-                                           text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#0F241D]"
-                            style={{ borderRadius: 0 }}>
-                            {step.road}
-                          </span>
-                          <p className="text-[12px] leading-relaxed text-gray-600">{step.desc}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                <ol className="relative mt-5 space-y-5">
+                  <span aria-hidden="true" className="absolute bottom-3 left-[13px] top-3 w-px bg-ink/10" />
+                  {route.steps.map((step, i) => (
+                    <li key={i} className="relative flex gap-4">
+                      <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand-100 text-[13px] font-bold text-ink ring-4 ring-white">
+                        {i + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="inline-block rounded-full bg-jade-50 px-2.5 py-0.5 text-[12.5px] font-semibold text-jade-700">{step.road}</span>
+                        <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#5A6762]">{step.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Transport */}
-      <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mb-10 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-600">
-              Phương Tiện
-            </p>
-            <h2 className="mt-2 font-display text-[28px] font-medium text-gray-900 md:text-[2rem]">
-              Cách Di Chuyển
-            </h2>
-            <p className="mt-2 text-[14px] text-gray-500">Chọn cách di chuyển phù hợp với bạn</p>
+      {/* ── Transport ── */}
+      <section className="bg-white">
+        <div className="ds-container-wide">
+          <div className="mb-12 max-w-2xl">
+            <p className="ds-eyebrow">Phương tiện</p>
+            <h2 className="ds-title mt-4">Cách di chuyển</h2>
           </div>
-
-          <div className="grid gap-px bg-gray-200 md:grid-cols-3">
-            {TRANSPORT.map(t => (
-              <div key={t.mode} className="overflow-hidden bg-white">
-                <div className="bg-[#0F241D] p-5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center
-                                    border border-white/20 text-[13px] font-black text-white">
-                      {t.num}
-                    </div>
-                    <h3 className="text-[16px] font-black text-white">{t.mode}</h3>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <p className="text-[13px] leading-relaxed text-gray-500">{t.desc}</p>
-                  <ul className="mt-4 space-y-2">
-                    {t.tips.map(tip => (
-                      <li key={tip} className="flex items-start gap-2 text-[12px] text-gray-600">
-                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center
-                                         bg-emerald-100 text-[11.5px] font-bold text-emerald-700">
-                          ✓
-                        </span>
-                        {tip}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Landmarks + Info */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="grid gap-10 lg:grid-cols-2">
-
-            {/* Landmarks */}
-            <div>
-              <h2 className="font-display text-[22px] font-medium text-gray-900">Điểm Mốc Quan Trọng</h2>
-              <p className="mt-1 mb-6 text-[13px] text-gray-400">
-                Các mốc địa danh giúp bạn định hướng trên đường đến Sơn Kiều
-              </p>
-              <div className="space-y-px bg-gray-100">
-                {LANDMARKS.map((lm, i) => (
-                  <div key={lm.name}
-                    className="flex items-start gap-4 bg-white p-4 transition hover:bg-gray-50">
-                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center
-                                    text-[13px] font-bold ${
-                      i === LANDMARKS.length - 1
-                        ? "bg-[#0F241D] text-white"
-                        : "border border-gray-200 bg-white text-gray-600"
-                    }`}>
-                      {i === LANDMARKS.length - 1 ? "★" : i + 1}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[14px] font-semibold text-gray-900">{lm.name}</p>
-                      <p className="text-[12px] font-medium text-emerald-600">{lm.dist}</p>
-                      <p className="mt-0.5 text-[12px] text-gray-400">{lm.note}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Info + CTAs */}
-            <div className="space-y-5">
-
-              {/* Parking */}
-              <div className="border border-gray-200 p-6">
-                <h3 className="mb-4 text-[15px] font-black text-gray-900">🅿️ Thông Tin Đậu Xe</h3>
-                <ul className="space-y-2.5">
-                  {[
-                    "Bãi đậu xe rộng, miễn phí hoàn toàn",
-                    "Có mái che cho xe máy",
-                    "Bảo vệ 24/7",
-                    "Có chỗ dành riêng cho xe khuyết tật",
-                  ].map(item => (
-                    <li key={item} className="flex items-center gap-2.5 text-[13px] text-gray-600">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center
-                                       bg-emerald-100 text-[11.5px] font-bold text-emerald-700">✓</span>
-                      {item}
+          <div className="grid gap-5 md:grid-cols-3">
+            {TRANSPORT.map((t, i) => (
+              <div key={t.mode} className={`flex flex-col rounded-[28px] p-7 ${i === 0 ? "bg-ink text-white" : "bg-sand-50 ring-1 ring-ink/[0.05]"}`}>
+                <span className={`flex h-11 w-11 items-center justify-center rounded-2xl text-[14px] font-bold ${i === 0 ? "bg-white/10 text-sun-100" : "bg-white text-jade ring-1 ring-ink/[0.06]"}`}>
+                  {t.num}
+                </span>
+                <h3 className={`mt-6 font-display text-[23px] font-medium ${i === 0 ? "text-white" : "text-ink"}`}>{t.mode}</h3>
+                <p className={`mt-2.5 text-[15px] leading-relaxed ${i === 0 ? "text-white/75" : "text-[#5A6762]"}`}>{t.desc}</p>
+                <ul className={`mt-6 space-y-2.5 border-t pt-5 ${i === 0 ? "border-white/10" : "border-ink/[0.07]"}`}>
+                  {t.tips.map(tip => (
+                    <li key={tip} className={`flex items-start gap-2.5 text-[14.5px] ${i === 0 ? "text-white/85" : "text-[#3B4A44]"}`}>
+                      <Check /> {tip}
                     </li>
                   ))}
                 </ul>
               </div>
-
-              {/* Call support */}
-              <div className="border border-emerald-200 bg-emerald-50 p-6">
-                <h3 className="mb-2 text-[15px] font-black text-gray-900">📞 Cần Hỗ Trợ Đường Đi?</h3>
-                <p className="mb-4 text-[13px] leading-relaxed text-gray-500">
-                  Đội ngũ chúng tôi sẵn sàng hướng dẫn đường và đón khách tại các điểm lớn gần khu.
-                </p>
-                <a href="tel:0374245367"
-                  className="flex items-center gap-3 border border-emerald-100 bg-white px-4 py-3
-                             text-[14px] font-semibold text-gray-900 shadow-sm transition hover:bg-emerald-50"
-                  style={{ borderRadius: 0 }}>
-                  <span className="text-emerald-600">📱</span>
-                  037 424 5367
-                </a>
-              </div>
-
-              <Link href="/booking"
-                className="flex w-full items-center justify-center gap-2 bg-[#0F241D]
-                           px-4 py-3.5 text-[14px] font-bold text-white
-                           transition hover:bg-[#0F241D]/90"
-                style={{ borderRadius: 0 }}>
-                Đặt Vé Trước Khi Đến →
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Warning banner */}
-      <div className="border-y border-amber-200 bg-amber-50 py-5">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <p className="text-center text-[13px] text-amber-800">
-            <span className="font-bold">⚠️ Lưu ý:</span>{" "}
-            Một số ứng dụng bản đồ chưa cập nhật chính xác địa điểm Sơn Kiều.
-            Nếu gặp khó khăn, hãy gọi trực tiếp{" "}
-            <a href="tel:0374245367" className="font-bold underline">037 424 5367</a> để được hỗ trợ.
-          </p>
+      {/* ── Landmarks + info ── */}
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+          <div>
+            <p className="ds-eyebrow">Định hướng</p>
+            <h2 className="ds-title mt-4">Điểm mốc quan trọng</h2>
+            <ol className="relative mt-8 space-y-3">
+              {LANDMARKS.map((lm, i) => {
+                const last = i === LANDMARKS.length - 1;
+                return (
+                  <li key={lm.name} className={`flex items-start gap-4 rounded-3xl p-4 ${last ? "bg-ink text-white" : "bg-sand-50 ring-1 ring-ink/[0.05]"}`}>
+                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[14px] font-bold ${last ? "bg-sun text-white" : "bg-white text-ink ring-1 ring-ink/10"}`}>
+                      {last ? "★" : i + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className={`text-[15.5px] font-semibold ${last ? "text-white" : "text-ink"}`}>{lm.name}</p>
+                      <p className={`text-[13.5px] font-semibold ${last ? "text-sun-100" : "text-jade"}`}>{lm.dist}</p>
+                      <p className={`mt-0.5 text-[14px] ${last ? "text-white/70" : "text-[#6B7671]"}`}>{lm.note}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className="space-y-5 lg:pt-[7.5rem]">
+            <div className="rounded-[28px] bg-sand-50 p-6 ring-1 ring-ink/[0.05]">
+              <h3 className="font-display text-[21px] font-medium text-ink">Thông tin đậu xe</h3>
+              <ul className="mt-4 space-y-2.5">
+                {["Bãi đậu xe rộng, miễn phí hoàn toàn", "Có mái che cho xe máy", "Bảo vệ 24/7", "Có chỗ dành riêng cho xe khuyết tật"].map(item => (
+                  <li key={item} className="flex items-start gap-2.5 text-[15px] text-[#3B4A44]"><Check /> {item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[28px] bg-jade-50 p-6 ring-1 ring-jade/15">
+              <h3 className="font-display text-[21px] font-medium text-ink">Cần hỗ trợ đường đi?</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#5A6762]">
+                Đội ngũ chúng tôi sẵn sàng hướng dẫn đường và đón khách tại các điểm lớn gần khu.
+              </p>
+              <a href="tel:+84374245367" className="ds-btn-outline mt-5 w-full bg-white">Gọi 037 424 5367</a>
+            </div>
+
+            <Link href="/booking" className="ds-btn-primary w-full py-4 text-[15px]">
+              Đặt vé trước khi đến
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
