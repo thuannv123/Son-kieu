@@ -46,6 +46,11 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Never allow sideways panning on mobile (clip keeps position: sticky working) */
+  html, body {
+    overflow-x: clip;
+  }
+
   body {
     background: var(--color-bg);
     color: var(--color-text);
