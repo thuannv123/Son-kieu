@@ -48,14 +48,14 @@ export default function HeroSection({
         <div className="grain absolute inset-0" />
 
         {/* Content */}
-        <div className="ds-container-wide relative z-10 flex min-h-[100svh] flex-col justify-end pb-44 pt-32 md:pb-48">
+        <div className="ds-container-wide relative z-10 flex min-h-[100svh] flex-col justify-end pb-40 pt-32 md:pb-48">
           <div className="max-w-5xl animate-fade-up">
             <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4
                             text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md">
               <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[12px] font-bold text-ink">
                 <Star /> 4.8
               </span>
-              1.200+ đánh giá · Trường Sơn, Quảng Trị
+              1.200+ đánh giá<span className="hidden sm:inline"> · Trường Sơn, Quảng Trị</span>
             </div>
 
             <h1 className="font-display text-[clamp(2.6rem,6.4vw,5.75rem)] font-medium leading-[1.02]
@@ -69,15 +69,6 @@ export default function HeroSection({
               Một ngày giữa đại ngàn: bơi hồ nước xanh ngọc, khám phá hang triệu năm tuổi,
               thưởng thức đặc sản núi rừng — chỉ 50km từ Đông Hà.
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3 md:hidden">
-              <Link href="/booking" className="ds-btn-primary px-7 py-3.5">
-                Đặt vé ngay <ArrowIcon />
-              </Link>
-              <Link href="/activities" className="ds-btn-outline-white px-7 py-3.5">
-                Xem trải nghiệm
-              </Link>
-            </div>
           </div>
         </div>
       </div>
@@ -131,11 +122,16 @@ export default function HeroSection({
             Đặt vé ngay <ArrowIcon />
           </button>
         </form>
-        <p className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-[#6B7671]">
-          <span>✓ Vé QR nhận ngay</span>
-          <span>✓ Không cần in vé</span>
-          <span>✓ Hỗ trợ đổi ngày</span>
-        </p>
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] font-medium text-[#3B4A44]">
+          {["Vé QR nhận ngay", "Không cần in vé", "Hỗ trợ đổi ngày"].map(t => (
+            <li key={t} className="flex items-center gap-2">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-jade-50 text-jade">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

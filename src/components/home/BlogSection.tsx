@@ -36,6 +36,13 @@ function ArrowRight() {
 function Cover({ post, sizes, className = "" }: { post: Post; sizes: string; className?: string }) {
   return (
     <div className={`relative overflow-hidden rounded-[22px] bg-sand ${className}`}>
+      {!post.cover_image && (
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-jade-100 via-sand to-sun-50 text-jade/40">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 20l6-9 4 6 3-4 5 7H3z" /><circle cx="17" cy="6" r="2" />
+          </svg>
+        </div>
+      )}
       {post.cover_image && (
         <Image
           src={post.cover_image}

@@ -91,16 +91,15 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
                 <Link
                   key={key}
                   href={key === "ALL" ? "/activities" : `/activities?cat=${key.toLowerCase()}`}
-                  className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px]
-                              font-bold uppercase tracking-[0.12em] transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px]
+                              font-semibold transition-colors ${
                     isActive
-                      ? "border-[#0F241D] bg-[#0F241D] text-white"
-                      : "border-gray-200 bg-white text-gray-500 hover:border-[#0F241D]/40 hover:text-[#0F241D]"
+                      ? "bg-ink text-white"
+                      : "bg-white text-[#3B4A44] ring-1 ring-ink/10 hover:bg-sand hover:text-ink"
                   }`}
-                  style={{ borderRadius: 0 }}
                 >
                   {label}
-                  <span className={`text-[11.5px] font-bold ${
+                  <span className={`rounded-full px-1.5 text-[12px] font-semibold ${
                     isActive ? "text-white/60" : "text-gray-400"
                   }`}>
                     {count}
@@ -124,7 +123,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
 
           {/* Grid */}
           {filtered.length > 0 ? (
-            <div className="grid gap-px bg-gray-100 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((activity, i) => (
                 <ActivityCard key={activity.id} activity={activity} featured={i === 0 && activeCategory === "ALL"} />
               ))}

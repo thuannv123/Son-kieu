@@ -116,6 +116,29 @@ export default function MarkdownContent({ content, className = "" }: Props) {
       continue;
     }
 
+    const image = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (image) {
+      flushParagraph();
+      flushList();
+      const [, alt, src] = image;
+      nodes.push(
+        <figure key={`img-${nodes.length}`} className="my-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-[22px] bg-sand object-cover"
+          />
+          {alt && (
+            <figcaption className="mt-2.5 text-center text-[13.5px] text-gray-500">{alt}</figcaption>
+          )}
+        </figure>
+      );
+      continue;
+    }
+
     if (/^[-*] /.test(line)) {
       flushParagraph();
       list.push(line.slice(2).trim());
