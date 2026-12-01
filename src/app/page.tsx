@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import HeroSection       from "@/components/home/HeroSection";
 import StatsBar          from "@/components/home/StatsBar";
@@ -15,8 +16,8 @@ import type { Activity }  from "@/types";
 
 function ArrowRightIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12h14M12 5l7 7-7 7"/>
     </svg>
   );
@@ -253,49 +254,30 @@ export default async function HomePage() {
       <AboutSection imageUrl={aboutImageUrl} />
 
       {/* 4 ── Featured activities */}
-      <section className="bg-white py-24 md:py-32">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
-              Nổi Bật
-            </p>
-            <h2 className="font-display text-[clamp(2.6rem,6vw,5rem)] font-normal italic
-                           leading-[1.06] tracking-[0.04em] text-gray-950">
-              Hoạt Động Được Yêu Thích
-            </h2>
-            <div className="my-7 flex items-center justify-center gap-4">
-              <span className="block h-px w-14 bg-gray-200" />
-              <span className="text-[#22c55e] opacity-60">✦</span>
-              <span className="block h-px w-14 bg-gray-200" />
+      <section className="bg-sand-100">
+        <div className="ds-container-wide">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="ds-eyebrow">Trải nghiệm nổi bật</p>
+              <h2 className="ds-title mt-4">Một ngày, ba thế giới: hang, suối và rừng</h2>
             </div>
-            <p className="mx-auto max-w-sm text-[15px] font-light leading-[2] text-gray-400">
-              Được hàng nghìn du khách tin chọn mỗi năm.
-            </p>
-            <div className="mt-8">
-              <Link
-                href="/activities"
-                className="inline-flex items-center gap-2 border border-[#052e16]/20
-                           px-7 py-3 text-[11px] font-bold uppercase tracking-[0.22em]
-                           text-gray-700 transition hover:border-[#052e16] hover:text-[#052e16]"
-                style={{ borderRadius: 0 }}
-              >
-                Xem Tất Cả <ArrowRightIcon />
-              </Link>
-            </div>
+            <Link href="/activities" className="ds-btn-outline shrink-0">
+              Xem tất cả <ArrowRightIcon />
+            </Link>
           </div>
-          <div className="grid gap-px bg-gray-100 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((a, i) => <ActivityCard key={a.id} activity={a} featured={i === 0} />)}
           </div>
         </div>
       </section>
 
-      {/* 5 ── Dining (dark section with waves) */}
+      {/* 5 ── Dining */}
       <DiningSection dishes={dishes ?? []} />
 
       {/* 6 ── Why us */}
       <WhyUs />
 
-      {/* 7 ── Testimonials (dark section with waves) */}
+      {/* 7 ── Testimonials */}
       <Testimonials reviews={reviews} />
 
       {/* 8 ── Blog */}
@@ -308,43 +290,34 @@ export default async function HomePage() {
       <HowItWorks />
 
       {/* 11 ── Final CTA */}
-      <section className="bg-[#052e16] py-28 md:py-36">
-        <div className="mx-auto max-w-5xl px-4 text-center md:px-6">
-          <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
-            Book Your Journey
-          </p>
-          <h2 className="font-display text-[clamp(2.8rem,7vw,6rem)] font-normal italic
-                         leading-[1.04] tracking-[0.04em] text-white">
-            Thiên Nhiên Đang Chờ Bạn
-          </h2>
-          <div className="my-8 flex items-center justify-center gap-4">
-            <span className="block h-px w-16 bg-white/20" />
-            <span className="text-[#22c55e] opacity-80">✦</span>
-            <span className="block h-px w-16 bg-white/20" />
-          </div>
-          <p className="mx-auto max-w-xl text-[16px] font-light leading-[2] text-white/60">
-            Chọn ngày, chọn trải nghiệm và nhận vé điện tử để bắt đầu
-            một chuyến đi nhẹ nhàng giữa rừng Sơn Kiều.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/booking"
-              className="inline-flex min-h-[48px] items-center gap-2.5 border border-white
-                         bg-white px-9 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em]
-                         text-[#052e16] transition hover:bg-white/90"
-              style={{ borderRadius: 0 }}
-            >
-              Đặt Vé Ngay <ArrowRightIcon />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[48px] items-center gap-2.5 border border-white/30
-                         bg-transparent px-9 py-3.5 text-[11px] font-bold uppercase
-                         tracking-[0.22em] text-white transition hover:bg-white/10"
-              style={{ borderRadius: 0 }}
-            >
-              Liên Hệ
-            </Link>
+      <section className="bg-white !pt-0">
+        <div className="ds-container-wide">
+          <div className="relative overflow-hidden rounded-[36px] bg-ink">
+            <Image
+              src={heroImageUrl}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="100vw"
+              unoptimized={heroImageUrl.startsWith("http")}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
+            <div className="relative flex flex-col items-center px-6 py-20 text-center md:py-28">
+              <h2 className="max-w-3xl font-display text-[clamp(2.2rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.025em] text-white">
+                Thiên nhiên đang chờ bạn <em className="font-normal italic text-sun-100">cuối tuần này</em>
+              </h2>
+              <p className="mt-5 max-w-xl text-[17px] leading-[1.7] text-white/75">
+                Chọn ngày, chọn trải nghiệm và nhận vé điện tử — bắt đầu một chuyến đi nhẹ nhàng giữa rừng Sơn Kiều.
+              </p>
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
+                <Link href="/booking" className="ds-btn-primary px-8 py-4 text-[15px]">
+                  Đặt vé ngay <ArrowRightIcon />
+                </Link>
+                <a href="tel:+84374245367" className="ds-btn-outline-white px-8 py-4 text-[15px]">
+                  Gọi 037 424 5367
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -79,7 +79,7 @@ export default function Dialog({
           </div>
 
           {title && (
-            <p className="mb-1.5 font-display text-[17px] font-normal tracking-[0.03em] text-gray-900">
+            <p className="mb-1.5 font-display text-[17px] font-medium tracking-[-0.015em] text-gray-900">
               {title}
             </p>
           )}

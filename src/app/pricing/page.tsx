@@ -112,11 +112,11 @@ function ActivityCard({ activity }: { activity: Activity }) {
 
   return (
     <div className="group flex flex-col overflow-hidden border border-gray-200 bg-white
-                    transition-all duration-300 hover:border-[#052e16]/20
+                    transition-all duration-300 hover:border-[#0F241D]/20
                     hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
 
       {/* Image */}
-      <div className="relative h-44 overflow-hidden bg-[#052e16]">
+      <div className="relative h-44 overflow-hidden bg-[#0F241D]">
         {activity.image_url ? (
           <Image
             src={activity.image_url}
@@ -148,7 +148,7 @@ function ActivityCard({ activity }: { activity: Activity }) {
           </h3>
           <div className="shrink-0 text-right">
             <p className="text-[17px] font-black text-gray-900">{formatPrice(activity.price)}</p>
-            <p className="text-[10px] text-gray-400">/ người</p>
+            <p className="text-[11.5px] text-gray-400">/ người</p>
           </div>
         </div>
 
@@ -306,7 +306,7 @@ export default async function PricingPage() {
           <div className="mb-10 text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200
                             bg-emerald-50 px-4 py-1.5 text-[11px] font-bold uppercase
-                            tracking-[0.18em] text-emerald-700">
+                            tracking-[0.12em] text-emerald-700">
               Tiết Kiệm Hơn
             </div>
             <h2 className="text-[28px] font-black text-gray-900 md:text-[2rem]">Gói Combo Ưu Đãi</h2>
@@ -317,9 +317,9 @@ export default async function PricingPage() {
             {COMBOS.map(combo => (
               <div key={combo.title}
                 className="flex flex-col overflow-hidden border border-gray-200 bg-white
-                           transition-all hover:border-[#052e16]/20
+                           transition-all hover:border-[#0F241D]/20
                            hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
-                <div className="relative overflow-hidden bg-[#052e16] p-6 text-white">
+                <div className="relative overflow-hidden bg-[#0F241D] p-6 text-white">
                   <span className="inline-block border border-white/20 bg-white/10 px-2.5 py-0.5
                                    text-[11px] font-bold uppercase tracking-[0.1em] text-white"
                     style={{ borderRadius: 0 }}>
@@ -379,7 +379,7 @@ export default async function PricingPage() {
       <section className="py-16"
         style={{ background: "linear-gradient(160deg,#030f05 0%,#071a0b 55%,#040e06 100%)" }}>
         <div className="mx-auto max-w-6xl px-4 text-center md:px-6">
-          <h2 className="font-display text-[28px] font-normal italic text-white md:text-[2rem]">
+          <h2 className="font-display text-[28px] font-medium text-white md:text-[2rem]">
             Sẵn Sàng Khám Phá?
           </h2>
           <p className="mt-3 text-[15px] text-white/50">

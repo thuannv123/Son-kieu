@@ -118,26 +118,26 @@ export default function ContactPage() {
           {CONTACT_CARDS.map(card => (
             <div key={card.label}
               className="group flex flex-col gap-5 bg-white p-6
-                         transition-colors hover:bg-[#052e16]/[0.02]">
+                         transition-colors hover:bg-[#0F241D]/[0.02]">
               <div className="flex h-11 w-11 items-center justify-center border border-gray-200
-                              text-[#052e16]/50 transition-colors
-                              group-hover:border-[#22c55e] group-hover:text-[#22c55e]">
+                              text-[#0F241D]/50 transition-colors
+                              group-hover:border-[#E07A35] group-hover:text-[#E07A35]">
                 {card.icon}
               </div>
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.26em] text-gray-400">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">
                   {card.label}
                 </p>
                 {card.href ? (
                   <a href={card.href}
-                    className="mt-1.5 block font-display text-[15px] font-normal italic
-                               tracking-[0.03em] text-gray-900 break-words
-                               transition-colors hover:text-[#16a34a]">
+                    className="mt-1.5 block font-display text-[15px] font-medium
+                               tracking-[-0.015em] text-gray-900 break-words
+                               transition-colors hover:text-[#1F6B57]">
                     {card.value}
                   </a>
                 ) : (
-                  <p className="mt-1.5 font-display text-[15px] font-normal italic
-                                tracking-[0.03em] text-gray-900 break-words">
+                  <p className="mt-1.5 font-display text-[15px] font-medium
+                                tracking-[-0.015em] text-gray-900 break-words">
                     {card.value}
                   </p>
                 )}

@@ -3,170 +3,111 @@ import Link from "next/link";
 
 const PILLARS = [
   {
-    num: "01",
-    label: "Hang Động Triệu Năm",
-    desc: "Thạch nhũ kỳ ảo, suối ngầm huyền bí hàng triệu năm tuổi trong lòng đại ngàn Trường Sơn.",
+    label: "Hang động triệu năm",
+    desc:  "Thạch nhũ kỳ ảo, suối ngầm trong lòng đại ngàn Trường Sơn.",
+    icon:  <path d="M3 20h18M5 20c0-7 3-12 7-12s7 5 7 12M10 20c0-3 1-5 2-5s2 2 2 5" />,
   },
   {
-    num: "02",
-    label: "Suối Kiều Ngọc Bích",
-    desc: "Làn nước trong mát quanh năm, trong vắt như ngọc bích giữa lòng rừng già nguyên sinh.",
+    label: "Suối Kiều ngọc bích",
+    desc:  "Nước trong mát quanh năm giữa rừng già nguyên sinh.",
+    icon:  <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M12 3v5" />,
   },
   {
-    num: "03",
-    label: "Văn Hóa Bru-Vân Kiều",
-    desc: "Trải nghiệm đời sống và văn hóa đồng bào thiểu số bản địa còn vẹn nguyên nét xưa.",
+    label: "Văn hoá Bru-Vân Kiều",
+    desc:  "Đời sống và ẩm thực đồng bào bản địa còn vẹn nét xưa.",
+    icon:  <path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6" />,
   },
   {
-    num: "04",
-    label: "Detox Hoàn Toàn",
-    desc: "Không wifi, không sóng — chỉ tiếng suối và gió rừng thuần túy, bình yên đến tận cùng.",
+    label: "Digital detox",
+    desc:  "Ít sóng, nhiều tiếng suối — một ngày thật sự nghỉ ngơi.",
+    icon:  <path d="M12 21c-4-3-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-3 8-7 11zM12 7v6M9 10h6" />,
   },
-];
-
-const QUICK_STATS = [
-  { value: "2022", label: "Năm thành lập" },
-  { value: "50km", label: "Từ trung tâm Đông Hà" },
-  { value: "08–17h", label: "Giờ mở cửa hàng ngày" },
 ];
 
 const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&auto=format&fit=crop&q=80";
 
 export default function AboutSection({ imageUrl }: { imageUrl?: string }) {
+  const src = imageUrl || FALLBACK_IMAGE;
+
   return (
-    <section className="relative bg-white py-28 md:py-36">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="grid items-start gap-16 lg:grid-cols-[5fr_6fr] lg:gap-20">
+    <section className="relative bg-white">
+      <div className="ds-container-wide">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
-          {/* Left: Text */}
-          <div>
-            <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
-              Về Sơn Kiều
-            </p>
-
-            <h2 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] font-normal italic
-                           leading-[1.06] tracking-[0.04em] text-gray-950">
-              Nơi Trú Ẩn Giữa<br />Đại Ngàn Trường Sơn
-            </h2>
-
-            <div className="my-8 flex items-center gap-4">
-              <span className="block h-px w-12 bg-gray-200" />
-              <span className="text-[#22c55e] opacity-70">✦</span>
-              <span className="block h-px w-12 bg-gray-200" />
+          {/* Image */}
+          <div className="relative order-2 lg:order-1">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[32px] bg-sand sm:aspect-[5/5] lg:aspect-[4/5]">
+              <Image
+                src={src}
+                alt="Cảnh quan rừng núi tại Sơn Kiều"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                unoptimized={src.startsWith("http")}
+              />
+              <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5
+                              text-[13px] font-semibold text-ink backdrop-blur">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-jade-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-jade-500" />
+                </span>
+                Đang mở cửa · 08:00–17:00
+              </div>
             </div>
 
-            <p className="text-[15.5px] leading-[2] text-gray-500">
-              Cái tên <strong className="font-semibold text-gray-700">Sơn Kiều</strong> được ghép từ hang{" "}
-              <strong className="font-semibold text-gray-700">Sơn</strong> Bồi và suối{" "}
-              <strong className="font-semibold text-gray-700">Kiều</strong> — hai linh hồn của vùng đất này.
-              Nằm giữa đại ngàn Trường Sơn, tỉnh Quảng Trị, khu du lịch là nơi hội tụ của hang động
-              triệu năm tuổi, dòng suối ngọc bích và đời sống văn hóa đồng bào Bru-Vân Kiều.
+            {/* Floating quote card */}
+            <figure className="absolute -bottom-8 right-4 max-w-[280px] rounded-3xl bg-white p-5 shadow-lift ring-1 ring-ink/5 sm:right-[-1.5rem]">
+              <div className="flex gap-0.5 text-[#F5B544]">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                ))}
+              </div>
+              <blockquote className="mt-2.5 font-display text-[17px] leading-snug text-ink">
+                “Nước xanh như ngọc, cả nhà mình chơi cả ngày không chán.”
+              </blockquote>
+              <figcaption className="mt-2 text-[13px] text-[#6B7671]">Khách gia đình từ Đà Nẵng</figcaption>
+            </figure>
+          </div>
+
+          {/* Text */}
+          <div className="order-1 lg:order-2">
+            <p className="ds-eyebrow">Về Sơn Kiều</p>
+            <h2 className="ds-title mt-4">
+              Nơi hang <em className="font-normal italic text-jade">Sơn</em> gặp suối <em className="font-normal italic text-jade">Kiều</em>
+            </h2>
+            <p className="ds-lead mt-6">
+              Cái tên Sơn Kiều ghép từ hang Sơn Bồi và suối Kiều — hai linh hồn của vùng đất này.
+              Giữa đại ngàn Trường Sơn, nơi đây hội tụ hang động triệu năm tuổi, dòng suối ngọc bích
+              và đời sống văn hoá của đồng bào Bru-Vân Kiều.
             </p>
 
-            <p className="mt-4 text-[15.5px] leading-[2] text-gray-500">
-              Đến đây, bạn buông bỏ điện thoại, quên đi nhịp sống ồn ào — chỉ còn tiếng suối
-              rì rào, gió rừng mát lạnh và cảm giác bình yên hiếm có giữa thiên nhiên hoang sơ.
-            </p>
-
-            {/* Quick stats */}
-            <div className="mt-10 flex flex-wrap items-center gap-8 border-t border-gray-100 pt-8">
-              {QUICK_STATS.map(({ value, label }) => (
-                <div key={label}>
-                  <p className="font-display text-[2rem] font-normal italic tracking-[0.04em] text-gray-900">
-                    {value}
-                  </p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
-                    {label}
-                  </p>
+            <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              {PILLARS.map(({ label, desc, icon }) => (
+                <div key={label} className="flex gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-jade-50 text-jade">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      {icon}
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 className="font-sans text-[16px] font-semibold tracking-normal text-ink">{label}</h3>
+                    <p className="mt-1 text-[14.5px] leading-relaxed text-[#6B7671]">{desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <Link
-              href="/about"
-              className="mt-8 inline-flex items-center gap-2.5 border border-[#052e16]
-                         px-7 py-3 text-[11px] font-bold uppercase tracking-[0.22em]
-                         text-[#052e16] transition hover:bg-[#052e16] hover:text-white"
-              style={{ borderRadius: 0 }}
-            >
-              Tìm Hiểu Thêm
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <Link href="/about" className="ds-btn-outline mt-10">
+              Câu chuyện của chúng tôi
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </Link>
           </div>
-
-          {/* Right: Image */}
-          <div className="relative">
-            <div className="relative h-[560px] w-full overflow-hidden">
-              <Image
-                src={imageUrl || FALLBACK_IMAGE}
-                alt="Cảnh quan Sơn Kiều"
-                fill
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                unoptimized={(imageUrl || FALLBACK_IMAGE).startsWith("http")}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#052e16]/30 via-transparent to-transparent" />
-
-              {/* Open badge */}
-              <div className="absolute left-5 top-5 flex items-center gap-2
-                              border border-white/30 bg-white/15 px-3 py-1.5 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22c55e]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-                  Đang mở cửa
-                </span>
-              </div>
-            </div>
-
-            {/* Floating rating */}
-            <div className="absolute -bottom-5 right-0 w-56 border border-gray-100
-                            bg-white px-5 py-4 shadow-[0_8px_40px_rgba(0,0,0,0.12)]">
-              <div className="flex items-center gap-3">
-                <p className="font-display text-[2.4rem] font-normal italic text-gray-900">4.8</p>
-                <div>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b" stroke="none">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
-                    1,200+ đánh giá
-                  </p>
-                </div>
-              </div>
-              <p className="mt-1.5 text-[10px] text-gray-400">Được yêu thích nhất Quảng Trị</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Pillars grid */}
-        <div className="mt-24 border-t border-gray-200">
-          {PILLARS.map(({ num, label, desc }) => (
-            <div key={num}
-              className="group flex items-baseline gap-5 border-b border-gray-200 py-8
-                         transition-colors hover:pl-2 md:gap-10 md:py-10">
-              <p className="w-12 shrink-0 font-display text-[2.4rem] font-normal italic
-                             leading-none tracking-[0.04em] text-[#052e16]/25
-                             transition-colors group-hover:text-[#22c55e] md:w-24 md:text-[3rem]">
-                {num}
-              </p>
-              <div className="flex-1 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]
-                              md:items-baseline md:gap-10">
-                <h3 className="font-display text-[1.6rem] font-normal italic leading-tight
-                               tracking-[0.03em] text-gray-950 transition-colors
-                               group-hover:text-[#16a34a] md:text-[1.95rem]">
-                  {label}
-                </h3>
-                <p className="mt-2.5 text-[14px] leading-[1.95] text-gray-500 md:mt-0">
-                  {desc}
-                </p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

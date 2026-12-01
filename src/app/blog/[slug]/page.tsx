@@ -100,7 +100,7 @@ export default async function BlogPostPage({
       {/* ── Cover ── */}
       <div className={`relative w-full overflow-hidden pt-16 ${
         post.cover_image ? "h-[60vh] min-h-[340px]" : "h-48"
-      } bg-[#052e16]`}>
+      } bg-[#0F241D]`}>
         {post.cover_image && (
           <Image src={post.cover_image} alt={post.cover_image_alt || post.title} fill
             className="object-cover" sizes="100vw" priority
@@ -151,7 +151,7 @@ export default async function BlogPostPage({
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center
-                              bg-[#052e16] text-[14px] font-black text-white">
+                              bg-[#0F241D] text-[14px] font-black text-white">
                 {post.author?.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -185,9 +185,9 @@ export default async function BlogPostPage({
               {related!.map(r => (
                 <Link key={r.id} href={`/blog/${r.slug}`}
                   className="group flex flex-col overflow-hidden border border-gray-200 bg-white
-                             transition-all hover:border-[#052e16]/20
+                             transition-all hover:border-[#0F241D]/20
                              hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]">
-                  <div className="relative h-32 overflow-hidden bg-[#052e16]">
+                  <div className="relative h-32 overflow-hidden bg-[#0F241D]">
                     {r.cover_image && (
                       <Image src={r.cover_image} alt={r.cover_image_alt || r.title} fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -196,8 +196,8 @@ export default async function BlogPostPage({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                   </div>
                   <div className="flex flex-1 flex-col p-4">
-                    <span className="w-fit border border-gray-200 px-2.5 py-0.5 text-[10px] font-bold
-                                     uppercase tracking-[0.1em] text-[#052e16]"
+                    <span className="w-fit border border-gray-200 px-2.5 py-0.5 text-[11.5px] font-bold
+                                     uppercase tracking-[0.1em] text-[#0F241D]"
                       style={{ borderRadius: 0 }}>
                       {CAT_META[r.category]?.label ?? r.category}
                     </span>
@@ -218,7 +218,7 @@ export default async function BlogPostPage({
           <Link href="/blog"
             className="inline-flex items-center gap-2 border border-gray-200 bg-white
                        px-6 py-3 text-[13px] font-semibold text-gray-700
-                       transition hover:border-[#052e16]/30 hover:text-[#052e16]"
+                       transition hover:border-[#0F241D]/30 hover:text-[#0F241D]"
             style={{ borderRadius: 0 }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Xem tất cả bài viết

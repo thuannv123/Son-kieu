@@ -4,12 +4,22 @@ import type { Activity } from "@/types";
 
 function ArrowIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12h14M12 5l7 7-7 7" />
     </svg>
   );
 }
+
+function Star() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#F5B544">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+  );
+}
+
+const vnd = (n: number) => new Intl.NumberFormat("vi-VN").format(n);
 
 export default function HeroSection({
   heroImageUrl = "/hero.jpg",
@@ -18,106 +28,114 @@ export default function HeroSection({
   heroImageUrl?: string;
   activities?: Activity[];
 }) {
-  const featured = activities.filter(a => a.category !== "DINING").slice(0, 3);
+  const bookable = activities.filter(a => a.category !== "DINING");
+  const minPrice = bookable.length ? Math.min(...bookable.map(a => a.price).filter(p => p > 0)) : 0;
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden">
-      {/* Background */}
-      <Image
-        src={heroImageUrl}
-        alt="Khu Du Lịch Sinh Thái Sơn Kiều"
-        fill priority
-        className="object-cover object-center"
-        sizes="100vw"
-        unoptimized={heroImageUrl.startsWith("http")}
-      />
+    <section className="relative bg-white">
+      <div className="relative min-h-[100svh] overflow-hidden bg-ink">
+        {/* Background */}
+        <Image
+          src={heroImageUrl}
+          alt="Toàn cảnh Khu Du Lịch Sinh Thái Sơn Kiều giữa núi rừng Trường Sơn"
+          fill priority
+          className="animate-kenburns object-cover object-center"
+          sizes="100vw"
+          unoptimized={heroImageUrl.startsWith("http")}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
+        <div className="grain absolute inset-0" />
 
-      {/* Deep dark overlay — Keemala style */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg," +
-            "rgba(5,46,22,0.72) 0%," +
-            "rgba(5,46,22,0.38) 45%," +
-            "rgba(5,46,22,0.75) 100%)",
-        }}
-      />
+        {/* Content */}
+        <div className="ds-container-wide relative z-10 flex min-h-[100svh] flex-col justify-end pb-44 pt-32 md:pb-48">
+          <div className="max-w-5xl animate-fade-up">
+            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4
+                            text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md">
+              <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[12px] font-bold text-ink">
+                <Star /> 4.8
+              </span>
+              1.200+ đánh giá · Trường Sơn, Quảng Trị
+            </div>
 
-      {/* ── Main content ─────────────────────────────────── */}
-      <div className="relative z-10 flex min-h-[100svh] flex-col items-center
-                      justify-center px-4 pb-24 pt-36 text-center md:pb-36 md:pt-28">
+            <h1 className="font-display text-[clamp(2.6rem,6.4vw,5.75rem)] font-medium leading-[1.02]
+                           tracking-[-0.02em] text-white">
+              Lạc vào hang động
+              <br />
+              & <em className="font-normal italic text-sun-100">suối ngọc</em>{" "}Sơn&nbsp;Kiều
+            </h1>
 
-        {/* Eyebrow — Keemala style */}
-        <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.38em] text-white/50">
-          Trường Sơn · Quảng Trị
-        </p>
+            <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-white/80 md:text-[18px]">
+              Một ngày giữa đại ngàn: bơi hồ nước xanh ngọc, khám phá hang triệu năm tuổi,
+              thưởng thức đặc sản núi rừng — chỉ 50km từ Đông Hà.
+            </p>
 
-        {/* Signature heading — Keemala uses large italic display */}
-        <h1 className="font-display text-[clamp(5rem,15vw,12rem)] font-normal italic
-                       leading-[0.88] tracking-[0.04em] text-white">
-          Sơn Kiều
-        </h1>
-
-        {/* Decorative divider — Keemala style */}
-        <div className="my-8 flex items-center gap-4">
-          <span className="block h-px w-16 bg-white/30" />
-          <span className="text-[#22c55e] opacity-80">✦</span>
-          <span className="block h-px w-16 bg-white/30" />
-        </div>
-
-        {/* Subtitle */}
-        <p className="mx-auto max-w-lg text-[16px] font-light leading-[2] text-white/70">
-          Một nơi trú ẩn giữa rừng, suối và hang động tự nhiên,
-          <br className="hidden md:block" />
-          dành cho những ngày muốn đi chậm lại.
-        </p>
-
-        {/* CTAs */}
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/booking"
-                className="inline-flex min-h-[46px] items-center gap-2.5 border border-white
-                           bg-white px-8 py-3 text-[11px] font-bold uppercase tracking-[0.22em]
-                           text-[#052e16] transition hover:bg-white/90">
-            Đặt Vé Ngay
-          </Link>
-          <Link href="/activities"
-                className="inline-flex min-h-[46px] items-center gap-2.5 border border-white/40
-                           bg-transparent px-8 py-3 text-[11px] font-bold uppercase
-                           tracking-[0.22em] text-white transition hover:bg-white/8">
-            Khám Phá
-            <ArrowIcon />
-          </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3 md:hidden">
+              <Link href="/booking" className="ds-btn-primary px-7 py-3.5">
+                Đặt vé ngay <ArrowIcon />
+              </Link>
+              <Link href="/activities" className="ds-btn-outline-white px-7 py-3.5">
+                Xem trải nghiệm
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* ── Booking bar — desktop only ───── */}
-      <div className="absolute inset-x-4 bottom-8 z-20 mx-auto hidden max-w-5xl
-                      overflow-hidden rounded-[80px] border border-white/50
-                      bg-white/94 backdrop-blur-md md:block">
-        <div className="grid gap-px bg-gray-100 md:grid-cols-[1fr_1fr_1fr_auto]">
-          {[
-            ["Điểm đến",    "Khu du lịch Sơn Kiều"                           ],
-            ["Trải nghiệm", featured[0]?.name ?? "Hang động & suối tự nhiên" ],
-            ["Giờ mở cửa",  "08:00 – 17:00"                                  ],
-          ].map(([label, value]) => (
-            <div key={label} className="bg-white px-6 py-4">
-              <p className="text-[9px] font-bold uppercase tracking-[0.24em] text-[#16a34a]">
-                {label}
-              </p>
-              <p className="mt-0.5 truncate font-display text-[18px] font-normal
-                             italic tracking-[0.03em] text-gray-900">
-                {value}
-              </p>
-            </div>
-          ))}
-          <Link href="/booking"
-                className="flex items-center justify-center gap-2 bg-[#16a34a]
-                           px-7 py-4 text-[11px] font-bold uppercase tracking-[0.2em]
-                           text-white transition hover:bg-[#15803d]">
-            Book <ArrowIcon />
-          </Link>
-        </div>
+      {/* ── Booking card ─────────────────────────────────── */}
+      <div className="ds-container-wide relative z-20 -mt-32 md:-mt-28">
+        <form
+          action="/booking"
+          method="get"
+          className="grid gap-2 rounded-[28px] bg-white p-2 shadow-float ring-1 ring-ink/5
+                     md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-stretch"
+        >
+          <label className="group flex cursor-pointer flex-col justify-center rounded-[22px] px-5 py-3.5 transition hover:bg-sand-50">
+            <span className="text-[12px] font-semibold text-[#6B7671]">Trải nghiệm</span>
+            <select
+              name="activityId"
+              defaultValue=""
+              className="-ml-1 mt-0.5 w-full cursor-pointer appearance-none border-0 bg-transparent p-0 pl-1 pr-6
+                         text-[16px] font-semibold text-ink focus:outline-none focus:ring-0"
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230F241D' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>\")",
+                backgroundRepeat: "no-repeat",
+                backgroundPosition: "right center",
+              }}
+            >
+              <option value="">Tất cả hoạt động</option>
+              {bookable.map(a => (
+                <option key={a.id} value={a.id}>{a.name}</option>
+              ))}
+            </select>
+          </label>
+
+          <div className="hidden flex-col justify-center rounded-[22px] px-5 py-3.5 md:flex md:border-l md:border-ink/[0.06]">
+            <span className="text-[12px] font-semibold text-[#6B7671]">Mở cửa</span>
+            <span className="mt-0.5 text-[16px] font-semibold text-ink">08:00 – 17:00 · Mỗi ngày</span>
+          </div>
+
+          <div className="hidden flex-col justify-center rounded-[22px] px-5 py-3.5 md:flex md:border-l md:border-ink/[0.06]">
+            <span className="text-[12px] font-semibold text-[#6B7671]">Giá vé</span>
+            <span className="mt-0.5 text-[16px] font-semibold text-ink">
+              {minPrice > 0 ? <>Từ {vnd(minPrice)}đ <span className="font-normal text-[#6B7671]">/khách</span></> : "Xem bảng giá"}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            className="flex items-center justify-center gap-2 rounded-[22px] bg-sun px-8 py-4 text-[15px]
+                       font-semibold text-white transition hover:bg-sun-600 active:scale-[0.99]"
+          >
+            Đặt vé ngay <ArrowIcon />
+          </button>
+        </form>
+        <p className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-[#6B7671]">
+          <span>✓ Vé QR nhận ngay</span>
+          <span>✓ Không cần in vé</span>
+          <span>✓ Hỗ trợ đổi ngày</span>
+        </p>
       </div>
     </section>
   );

@@ -68,7 +68,7 @@ export default function TermsPage() {
           {/* Sidebar TOC */}
           <aside className="hidden lg:block w-52 shrink-0 sticky top-24">
             <div className="border border-gray-200 bg-white p-4">
-              <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Nội dung</p>
+              <p className="mb-3 text-[11.5px] font-bold uppercase tracking-widest text-gray-400">Nội dung</p>
               <nav className="space-y-1">
                 {TOC.map(item => (
                   <a key={item.id} href={`#${item.id}`}
@@ -268,7 +268,7 @@ export default function TermsPage() {
             </section>
 
             {/* Contact */}
-            <div className="bg-[#052e16] p-6 text-white">
+            <div className="bg-[#0F241D] p-6 text-white">
               <p className="text-[13px] font-bold text-emerald-200 mb-1">Câu hỏi về điều khoản?</p>
               <h3 className="text-[18px] font-black mb-3">Liên hệ với chúng tôi</h3>
               <div className="flex flex-wrap gap-3">

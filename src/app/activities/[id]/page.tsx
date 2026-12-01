@@ -116,7 +116,7 @@ export default async function ActivityDetailPage({ params }: PageProps) {
       {/* Hero */}
       <div className={`relative flex items-end overflow-hidden
         ${activity.image_url ? "h-[56vh] min-h-[320px]" : "h-64"}
-        bg-[#052e16]`}>
+        bg-[#0F241D]`}>
         {activity.image_url && (
           <Image
             src={activity.image_url}

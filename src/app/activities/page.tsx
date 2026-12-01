@@ -92,15 +92,15 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
                   key={key}
                   href={key === "ALL" ? "/activities" : `/activities?cat=${key.toLowerCase()}`}
                   className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px]
-                              font-bold uppercase tracking-[0.18em] transition-colors ${
+                              font-bold uppercase tracking-[0.12em] transition-colors ${
                     isActive
-                      ? "border-[#052e16] bg-[#052e16] text-white"
-                      : "border-gray-200 bg-white text-gray-500 hover:border-[#052e16]/40 hover:text-[#052e16]"
+                      ? "border-[#0F241D] bg-[#0F241D] text-white"
+                      : "border-gray-200 bg-white text-gray-500 hover:border-[#0F241D]/40 hover:text-[#0F241D]"
                   }`}
                   style={{ borderRadius: 0 }}
                 >
                   {label}
-                  <span className={`text-[10px] font-bold ${
+                  <span className={`text-[11.5px] font-bold ${
                     isActive ? "text-white/60" : "text-gray-400"
                   }`}>
                     {count}
@@ -113,7 +113,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
           {/* Results label */}
           <div className="mb-8 flex items-center gap-3 border-b border-gray-100 pb-5">
             {activeCategory !== "ALL" && CATEGORY_META[activeCategory] ? (
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#22c55e]">
+              <span className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
                 {CATEGORY_META[activeCategory].label}
               </span>
             ) : null}
@@ -131,14 +131,14 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
             </div>
           ) : (
             <div className="flex flex-col items-center py-24 text-center">
-              <p className="font-display text-[1.6rem] font-normal italic text-gray-300">
+              <p className="font-display text-[1.6rem] font-medium text-gray-300">
                 Không tìm thấy hoạt động
               </p>
               <p className="mt-2 text-[13px] text-gray-400">Thử chọn danh mục khác</p>
               <Link href="/activities"
-                className="mt-8 inline-flex items-center gap-2 border border-[#052e16]
-                           px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em]
-                           text-[#052e16] transition hover:bg-[#052e16] hover:text-white"
+                className="mt-8 inline-flex items-center gap-2 border border-[#0F241D]
+                           px-6 py-3 text-[11px] font-bold uppercase tracking-[0.12em]
+                           text-[#0F241D] transition hover:bg-[#0F241D] hover:text-white"
                 style={{ borderRadius: 0 }}>
                 Xem tất cả
               </Link>

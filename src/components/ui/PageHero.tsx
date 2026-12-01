@@ -19,6 +19,14 @@ interface PageHeroProps {
   size?: "default" | "compact";
 }
 
+function Chevron() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  );
+}
+
 export default function PageHero({
   title,
   subtitle,
@@ -29,97 +37,66 @@ export default function PageHero({
   cta,
   size = "default",
 }: PageHeroProps) {
-  const minH = size === "compact" ? "min-h-[38vh]" : "min-h-[56vh]";
+  const minH = size === "compact" ? "min-h-[46vh] md:min-h-[420px]" : "min-h-[62vh] md:min-h-[560px]";
 
   return (
-    <section className={`relative overflow-hidden bg-canopy ${minH} flex flex-col`}>
-      {/* Background image */}
+    <section className={`relative flex overflow-hidden bg-ink ${minH}`}>
       <Image
         src={imageUrl}
-        alt={title}
+        alt=""
         fill
         priority
-        className="object-cover object-center"
+        className="animate-kenburns object-cover object-center"
         sizes="100vw"
         unoptimized={imageUrl.startsWith("http")}
       />
-
-      {/* Gradient overlay */}
       <div
         className="absolute inset-0"
         style={{
-          background: `linear-gradient(180deg,
-            rgba(5,46,22,${overlay * 0.8}) 0%,
-            rgba(5,46,22,${overlay * 0.5}) 50%,
-            rgba(5,46,22,${overlay}) 100%)`,
+          background: `linear-gradient(0deg, rgba(15,36,29,${Math.min(0.95, overlay + 0.35)}) 0%, rgba(15,36,29,${overlay * 0.55}) 55%, rgba(15,36,29,${overlay * 0.45}) 100%)`,
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-16 pt-32 text-center">
-
-        {/* Breadcrumbs */}
+      <div className="ds-container-wide relative z-10 flex flex-1 flex-col justify-end pb-12 pt-32 md:pb-16">
         {crumbs && crumbs.length > 0 && (
-          <nav className="mb-5 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/55">
-            <Link href="/" className="transition hover:text-white/90">Trang chủ</Link>
+          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-white/70">
+            <Link href="/" className="transition hover:text-white">Trang chủ</Link>
             {crumbs.map((c, i) => (
-              <span key={i} className="flex items-center gap-2">
-                <span className="opacity-40">|</span>
+              <span key={i} className="flex items-center gap-1.5">
+                <span className="opacity-60"><Chevron /></span>
                 {c.href ? (
-                  <Link href={c.href} className="transition hover:text-white/90">{c.label}</Link>
+                  <Link href={c.href} className="transition hover:text-white">{c.label}</Link>
                 ) : (
-                  <span className="text-white/80">{c.label}</span>
+                  <span className="text-white" aria-current="page">{c.label}</span>
                 )}
               </span>
             ))}
           </nav>
         )}
 
-        {/* Eyebrow */}
         {eyebrow && (
-          <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-white/55">
-            {eyebrow}
-          </p>
+          <p className="ds-eyebrow mb-4 text-sun-100">{eyebrow}</p>
         )}
 
-        {/* Title — Keemala: large italic serif */}
-        <h1 className="font-display text-[clamp(2.8rem,8vw,6rem)] font-normal italic
-                       leading-[1.05] tracking-[0.04em] text-white drop-shadow-sm">
+        <h1 className="max-w-4xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-medium leading-[1.02]
+                       tracking-[-0.025em] text-white">
           {title}
         </h1>
 
-        {/* Subtitle */}
         {subtitle && (
-          <p className="mx-auto mt-5 max-w-2xl text-[16px] font-light leading-[1.9] text-white/75">
+          <p className="mt-5 max-w-2xl text-[17px] leading-[1.7] text-white/80">
             {subtitle}
           </p>
         )}
 
-        {/* CTA */}
         {cta && (
           <div className="mt-8">
-            <Link href={cta.href} className="ds-btn ds-btn-white">
+            <Link href={cta.href} className="ds-btn-primary px-7 py-3.5">
               {cta.label}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </Link>
           </div>
         )}
-      </div>
-
-      {/* Bottom wave — dark page hero → white content */}
-      <div className="pointer-events-none w-full overflow-hidden leading-none">
-        <svg
-          viewBox="0 0 1440 70"
-          preserveAspectRatio="none"
-          className="block w-full"
-          style={{ height: "70px", marginBottom: "-1px" }}
-          aria-hidden="true"
-        >
-          <path
-            d="M0,70 L0,35 C180,10 360,50 540,38 C720,26 900,0 1080,14
-               C1220,26 1360,55 1440,42 L1440,70 Z"
-            fill="#ffffff"
-          />
-        </svg>
       </div>
     </section>
   );

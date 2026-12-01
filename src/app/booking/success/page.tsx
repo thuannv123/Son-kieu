@@ -122,12 +122,12 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
           <div className="flex items-center gap-3 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 px-6 py-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl">🌿</div>
             <div className="flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-300">Vé điện tử</p>
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-emerald-300">Vé điện tử</p>
               <p className="text-[15px] font-black text-white">SƠN KIỀU</p>
             </div>
             {bookingRef && (
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Mã thanh toán</p>
+                <p className="text-[11.5px] font-bold uppercase tracking-wider text-emerald-300">Mã thanh toán</p>
                 <p className="font-mono text-[13px] font-bold text-white">{bookingRef}</p>
               </div>
             )}
@@ -141,7 +141,7 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
               { label: "Số khách",      value: `${guests} người` },
             ].map(({ label, value }) => (
               <div key={label} className="px-4 py-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{label}</p>
+                <p className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400">{label}</p>
                 <p className="mt-0.5 truncate text-[13px] font-semibold text-gray-900">{value}</p>
               </div>
             ))}
@@ -150,7 +150,7 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
           {/* Activities */}
           {bookings.length > 0 && (
             <div className="divide-y divide-gray-50">
-              <p className="px-6 pb-1 pt-4 text-[10px] font-bold uppercase tracking-wider text-gray-400">Hoạt động đã đặt</p>
+              <p className="px-6 pb-1 pt-4 text-[11.5px] font-bold uppercase tracking-wider text-gray-400">Hoạt động đã đặt</p>
               {bookings.map((b, idx) => (
                 <div key={b.token ?? idx} className="flex items-center gap-4 px-6 py-3.5">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[16px]">🏞️</div>
@@ -167,7 +167,7 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
           {/* Dishes */}
           {dishes.length > 0 && (
             <div className="border-t border-dashed border-orange-200 bg-orange-50/40">
-              <p className="px-6 pb-1 pt-4 text-[10px] font-bold uppercase tracking-wider text-orange-500">🍽️ Đơn ăn uống</p>
+              <p className="px-6 pb-1 pt-4 text-[11.5px] font-bold uppercase tracking-wider text-orange-500">🍽️ Đơn ăn uống</p>
               <div className="divide-y divide-orange-100/60">
                 {dishes.map((d, i) => (
                   <div key={i} className="flex items-center justify-between px-6 py-3">
@@ -192,7 +192,7 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
 
           {/* QR section — 1 QR duy nhất cho cả đơn */}
           <div className="px-6 py-6">
-            <p className="mb-4 text-center text-[10px] font-bold uppercase tracking-[0.15em] text-gray-400">
+            <p className="mb-4 text-center text-[11.5px] font-bold uppercase tracking-[0.15em] text-gray-400">
               Xuất trình tại cổng check-in
             </p>
             <div className="flex flex-col items-center gap-3">
@@ -228,14 +228,14 @@ export default async function BookingSuccessPage({ searchParams }: PageProps) {
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-sm">✓</span>
             <div className="min-w-0">
               <p className="text-[11px] font-bold text-emerald-800">Email xác nhận</p>
-              <p className="truncate text-[10px] text-emerald-600">{email || "Đã gửi"}</p>
+              <p className="truncate text-[11.5px] text-emerald-600">{email || "Đã gửi"}</p>
             </div>
           </div>
           <div className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3.5">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-500 text-sm">💬</span>
             <div>
               <p className="text-[11px] font-bold text-gray-600">Zalo thông báo</p>
-              <p className="text-[10px] text-gray-400">Sau khi thanh toán xác nhận</p>
+              <p className="text-[11.5px] text-gray-400">Sau khi thanh toán xác nhận</p>
             </div>
           </div>
         </div>

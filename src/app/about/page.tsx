@@ -106,18 +106,13 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="grid gap-16 lg:grid-cols-2 lg:gap-24 items-start">
             <div>
-              <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
+              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
                 Sứ Mệnh
               </p>
-              <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-normal italic
-                             leading-[1.06] tracking-[0.04em] text-gray-950">
+              <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
+                             leading-[1.06] tracking-[-0.015em] text-gray-950">
                 Nơi Thiên Nhiên Gặp Gỡ Con Người
               </h2>
-              <div className="my-7 flex items-center gap-4">
-                <span className="block h-px w-12 bg-gray-200" />
-                <span className="text-[#22c55e] opacity-60">✦</span>
-                <span className="block h-px w-12 bg-gray-200" />
-              </div>
               <div className="space-y-5 text-[15px] leading-[2] text-gray-500">
                 <p>Sơn Kiều ra đời từ một tình yêu giản dị — tình yêu với núi rừng Trường Sơn hùng vĩ, với những dòng suối trong vắt ẩn mình giữa đại ngàn, và với những hang động triệu năm tuổi còn giữ nguyên vẻ hoang sơ nguyên thuỷ.</p>
                 <p>Chúng tôi tin rằng mỗi chuyến đi không chỉ là giây phút nghỉ ngơi, mà còn là cơ hội để con người kết nối sâu sắc hơn với thiên nhiên — để lắng nghe tiếng nước chảy, để hít thở không khí rừng nguyên sinh và để cảm nhận sự bình yên thực sự.</p>
@@ -126,14 +121,14 @@ export default function AboutPage() {
             </div>
 
             {/* Commitment card */}
-            <div className="border border-[#052e16]/10 bg-[#052e16] p-10">
-              <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.28em] text-[#22c55e]">
+            <div className="border border-[#0F241D]/10 bg-[#0F241D] p-10">
+              <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
                 Cam Kết Của Chúng Tôi
               </p>
               <ul className="space-y-4">
                 {COMMITMENTS.map(item => (
                   <li key={item} className="flex items-start gap-3 text-[14px] leading-relaxed text-white/70">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E07A35"
                       strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                       className="mt-0.5 shrink-0">
                       <polyline points="20 6 9 17 4 12"/>
@@ -146,10 +141,10 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-wrap gap-5 border-t border-white/10 pt-7">
                 {STATS.map(({ value, label }) => (
                   <div key={label}>
-                    <p className="font-display text-[1.8rem] font-normal italic tracking-[0.04em] text-white">
+                    <p className="font-display text-[1.8rem] font-medium tracking-[-0.015em] text-white">
                       {value}
                     </p>
-                    <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                    <p className="mt-0.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-white/40">
                       {label}
                     </p>
                   </div>
@@ -164,11 +159,11 @@ export default function AboutPage() {
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="mb-14 text-center">
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
+            <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
               Lý Do Chọn Chúng Tôi
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-normal italic
-                           leading-[1.06] tracking-[0.04em] text-gray-950">
+            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
+                           leading-[1.06] tracking-[-0.015em] text-gray-950">
               Tại Sao Chọn Sơn Kiều?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[15px] font-light leading-[2] text-gray-400">
@@ -178,15 +173,15 @@ export default function AboutPage() {
           <div className="grid gap-px bg-gray-100 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CARDS.map(({ icon, title, desc }) => (
               <div key={title}
-                className="group flex flex-col bg-white p-8 transition-colors hover:bg-[#052e16]/[0.02]">
+                className="group flex flex-col bg-white p-8 transition-colors hover:bg-[#0F241D]/[0.02]">
                 <div className="mb-6 flex h-12 w-12 items-center justify-center border border-gray-200
-                                text-[#052e16]/60 transition-colors
-                                group-hover:border-[#22c55e] group-hover:text-[#22c55e]">
+                                text-[#0F241D]/60 transition-colors
+                                group-hover:border-[#E07A35] group-hover:text-[#E07A35]">
                   {icon}
                 </div>
-                <h3 className="font-display text-[18px] font-normal italic leading-snug
-                               tracking-[0.03em] text-gray-950
-                               transition-colors group-hover:text-[#16a34a]">
+                <h3 className="font-display text-[18px] font-medium leading-snug
+                               tracking-[-0.015em] text-gray-950
+                               transition-colors group-hover:text-[#1F6B57]">
                   {title}
                 </h3>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-gray-400">{desc}</p>
@@ -197,14 +192,14 @@ export default function AboutPage() {
       </section>
 
       {/* ── Team ── */}
-      <section className="bg-[#052e16] py-24 md:py-28">
+      <section className="bg-[#0F241D] py-24 md:py-28">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="mb-14 text-center">
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
+            <p className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
               Đội Ngũ
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-normal italic
-                           leading-[1.06] tracking-[0.04em] text-white">
+            <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
+                           leading-[1.06] tracking-[-0.015em] text-white">
               Con Người Đằng Sau Sơn Kiều
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-[15px] font-light leading-[2] text-white/50">
@@ -214,17 +209,16 @@ export default function AboutPage() {
           <div className="grid gap-px bg-white/8 md:grid-cols-3">
             {TEAM.map(member => (
               <div key={member.name}
-                className="flex flex-col bg-[#052e16] p-8 text-center
-                           transition-colors hover:bg-[#073d1e]">
+                className="flex flex-col bg-[#0F241D] p-8 text-center
+                           transition-colors hover:bg-[#173A2E]">
                 <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center
-                                border border-white/20 font-display text-[1.4rem] font-normal
-                                italic tracking-[0.04em] text-white/70">
+                                border border-white/20 font-display text-[1.4rem] font-medium tracking-[-0.015em] text-white/70">
                   {member.avatar}
                 </div>
-                <h3 className="font-display text-[18px] font-normal italic tracking-[0.03em] text-white">
+                <h3 className="font-display text-[18px] font-medium tracking-[-0.015em] text-white">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.26em] text-[#22c55e]">
+                <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E07A35]">
                   {member.role}
                 </p>
                 <p className="mt-4 text-[13px] leading-relaxed text-white/50">{member.bio}</p>
@@ -235,10 +229,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="border-t border-white/10 bg-[#052e16] py-24">
+      <section className="border-t border-white/10 bg-[#0F241D] py-24">
         <div className="mx-auto max-w-2xl px-4 text-center">
-          <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-normal italic
-                         leading-[1.06] tracking-[0.04em] text-white">
+          <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium
+                         leading-[1.06] tracking-[-0.015em] text-white">
             Đến Thăm Chúng Tôi
           </h2>
           <p className="mx-auto mt-4 max-w-md text-[15px] font-light leading-[2] text-white/50">
@@ -247,15 +241,15 @@ export default function AboutPage() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link href="/booking"
               className="inline-flex items-center gap-2.5 border border-white bg-white
-                         px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em]
-                         text-[#052e16] transition hover:bg-white/90"
+                         px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em]
+                         text-[#0F241D] transition hover:bg-white/90"
               style={{ borderRadius: 0 }}>
               Đặt Vé Ngay
             </Link>
             <Link href="/contact"
               className="inline-flex items-center gap-2.5 border border-white/25
                          bg-transparent px-8 py-3.5 text-[11px] font-bold uppercase
-                         tracking-[0.22em] text-white transition hover:bg-white/10"
+                         tracking-[0.12em] text-white transition hover:bg-white/10"
               style={{ borderRadius: 0 }}>
               Liên Hệ Chúng Tôi
             </Link>

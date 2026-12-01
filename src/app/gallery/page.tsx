@@ -101,7 +101,7 @@ function Lightbox({
         {/* Info bar */}
         <div className="flex items-center justify-between bg-gray-950 px-6 py-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-400">
               {photo.sublabel}
             </p>
             <h3 className="mt-0.5 text-[16px] font-black text-white">{photo.label}</h3>
@@ -172,14 +172,14 @@ export default function GalleryPage() {
               return (
                 <button key={key} onClick={() => setActive(key)}
                   className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px]
-                              font-bold uppercase tracking-[0.18em] transition-colors ${
+                              font-bold uppercase tracking-[0.12em] transition-colors ${
                     active === key
-                      ? "border-[#052e16] bg-[#052e16] text-white"
-                      : "border-gray-200 bg-white text-gray-500 hover:border-[#052e16]/40 hover:text-[#052e16]"
+                      ? "border-[#0F241D] bg-[#0F241D] text-white"
+                      : "border-gray-200 bg-white text-gray-500 hover:border-[#0F241D]/40 hover:text-[#0F241D]"
                   }`}
                   style={{ borderRadius: 0 }}>
                   {label}
-                  <span className={`text-[10px] font-bold ${
+                  <span className={`text-[11.5px] font-bold ${
                     active === key ? "text-white/60" : "text-gray-400"
                   }`}>{count}</span>
                 </button>
@@ -218,9 +218,9 @@ export default function GalleryPage() {
             <div className="grid grid-cols-2 gap-px bg-gray-100 sm:grid-cols-3 lg:grid-cols-4">
               {visible.map((photo) => (
                 <button key={photo.id} onClick={() => openAt(photo)}
-                  className="group relative aspect-[4/3] overflow-hidden bg-[#052e16]
+                  className="group relative aspect-[4/3] overflow-hidden bg-[#0F241D]
                              transition-all duration-300
-                             focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22c55e]">
+                             focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E07A35]">
                   <Image src={photo.src} alt={photo.label} fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     sizes="(max-width:640px) 50vw,(max-width:1024px) 33vw,25vw" />
@@ -234,7 +234,7 @@ export default function GalleryPage() {
                   <div className="absolute inset-x-0 bottom-0 translate-y-2 p-4
                                   opacity-0 transition-all duration-300
                                   group-hover:translate-y-0 group-hover:opacity-100">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">
                       {photo.sublabel}
                     </p>
                     <p className="mt-0.5 text-[13px] font-black leading-tight text-white">

@@ -1,119 +1,67 @@
 const FEATURES = [
   {
-    title: "Hướng Dẫn Viên Được Chứng Nhận",
-    desc:  "Đội ngũ HDV chuyên nghiệp, cấp phép Bộ VHTTDL — nhiều năm kinh nghiệm dẫn tour hang động và sinh thái.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-      </svg>
-    ),
+    title: "An toàn là ưu tiên số 1",
+    desc:  "Áo phao, mũ bảo hộ đạt chuẩn, kiểm tra mỗi ngày. Hệ thống tự động cảnh báo khi thời tiết xấu.",
+    icon:  <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></>,
   },
   {
-    title: "An Toàn Là Ưu Tiên Số 1",
-    desc:  "Thiết bị bảo hộ chuẩn quốc tế, kiểm tra hàng ngày. Cảnh báo thời tiết tự động — sẵn sàng mọi tình huống.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <polyline points="9 12 11 14 15 10"/>
-      </svg>
-    ),
+    title: "Hướng dẫn viên bản địa",
+    desc:  "Đội ngũ được cấp phép, am hiểu từng lối hang, từng khúc suối và câu chuyện của núi rừng.",
+    icon:  <><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></>,
   },
   {
-    title: "Chuẩn Sinh Thái — Không Rác",
-    desc:  "Cam kết bảo vệ hệ sinh thái. Giới hạn khách mỗi tour — không để lại gì ngoài những dấu chân.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 3C17 3 10 5 7 12C5 17 8 21 12 21C16 21 19 17 19 13C19 9 16 7 13 8C11 8.5 10 10 11 12C12 14 15 13 15 11"/>
-        <path d="M7 12C5 8 6 4 8 3"/>
-      </svg>
-    ),
+    title: "Du lịch có trách nhiệm",
+    desc:  "Giới hạn số khách mỗi khung giờ, không rác nhựa dùng một lần — giữ rừng xanh cho mùa sau.",
+    icon:  <><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></>,
   },
   {
-    title: "Nhận QR Trong 60 Giây",
-    desc:  "Chọn — thanh toán — nhận mã QR. Không cần in vé, không cần chờ xác nhận qua email.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3"  y="3"  width="7" height="7"/>
-        <rect x="14" y="3"  width="7" height="7"/>
-        <rect x="14" y="14" width="7" height="7"/>
-        <rect x="3"  y="14" width="7" height="7"/>
-      </svg>
-    ),
+    title: "Vé QR trong 60 giây",
+    desc:  "Chọn — thanh toán — nhận mã QR. Không cần in vé, không phải xếp hàng ở cổng.",
+    icon:  <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></>,
   },
-];
-
-const TRUST = [
-  "Xác nhận tức thì",
-  "HDV được chứng nhận",
-  "Hoàn vé dễ dàng",
-  "Hỗ trợ 7 ngày/tuần",
 ];
 
 export default function WhyUs() {
   return (
-    <section className="bg-white py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="grid gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
+    <section className="bg-white">
+      <div className="ds-container-wide">
+        <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
+          <div>
+            <p className="ds-eyebrow">Vì sao chọn Sơn Kiều</p>
+            <h2 className="ds-title mt-4">Đi nhẹ nhàng, chơi trọn vẹn</h2>
+          </div>
+          <p className="ds-lead md:justify-self-end md:text-right">
+            Mọi chi tiết đã được chuẩn bị — bạn chỉ cần đến và tận hưởng thiên nhiên.
+          </p>
+        </div>
 
-          {/* ── Left — heading + intro + trust ── */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.34em] text-[#22c55e]">
-              Tại Sao Chọn Chúng Tôi
-            </p>
-            <h2 className="font-display text-[clamp(2.2rem,4vw,3.3rem)] font-normal italic
-                           leading-[1.08] tracking-[0.04em] text-gray-950">
-              Trải Nghiệm<br />Đáng Tin Cậy
-            </h2>
-            <div className="my-7 flex items-center gap-4">
-              <span className="block h-px w-12 bg-gray-200" />
-              <span className="text-[#22c55e] opacity-60">✦</span>
-            </div>
-            <p className="max-w-sm text-[15px] font-light leading-[2] text-gray-500">
-              Mỗi chuyến đi là một kỷ niệm đáng nhớ — chúng tôi đảm bảo an toàn,
-              chất lượng và sự hài lòng tuyệt đối.
-            </p>
-
-            {/* Trust badges */}
-            <div className="mt-10 grid max-w-sm grid-cols-2 gap-x-6 gap-y-4
-                            border-t border-gray-100 pt-8">
-              {TRUST.map(label => (
-                <span key={label} className="flex items-center gap-2
-                                             text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-                    stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map(({ title, desc, icon }, i) => {
+            const dark = i === 0;
+            return (
+              <div
+                key={title}
+                className={`group flex flex-col rounded-[28px] p-7 transition-all duration-300 hover:-translate-y-1 ${
+                  dark ? "bg-jade text-white" : "bg-sand-100 text-ink hover:bg-sand-200"
+                }`}
+              >
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+                  dark ? "bg-white/15 text-white" : "bg-white text-jade"
+                }`}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    {icon}
                   </svg>
-                  {label}
                 </span>
-              ))}
-            </div>
-          </div>
-
-          {/* ── Right — feature list ── */}
-          <div className="border-t border-gray-200">
-            {FEATURES.map(({ title, desc, icon }) => (
-              <div key={title}
-                className="group flex items-start gap-5 border-b border-gray-200 py-7
-                           transition-all duration-300 hover:pl-2 md:py-8">
-                <span className="mt-1 shrink-0 text-[#16a34a] transition-colors group-hover:text-[#22c55e]">
-                  {icon}
-                </span>
-                <div>
-                  <h3 className="font-display text-[1.35rem] font-normal italic leading-tight
-                                 tracking-[0.02em] text-gray-950 transition-colors
-                                 group-hover:text-[#16a34a]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-[1.9] text-gray-500">{desc}</p>
-                </div>
+                <h3 className={`mt-10 font-display text-[22px] font-medium leading-tight ${dark ? "text-white" : "text-ink"}`}>
+                  {title}
+                </h3>
+                <p className={`mt-3 text-[14.5px] leading-relaxed ${dark ? "text-white/80" : "text-[#5A6762]"}`}>
+                  {desc}
+                </p>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

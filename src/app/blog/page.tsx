@@ -68,15 +68,15 @@ export default async function BlogPage({
           <div className="mb-10 flex flex-wrap gap-2">
             <Link href="/blog"
               className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px]
-                          font-bold uppercase tracking-[0.18em] transition-colors ${
+                          font-bold uppercase tracking-[0.12em] transition-colors ${
                 !category
-                  ? "border-[#052e16] bg-[#052e16] text-white"
-                  : "border-gray-200 bg-white text-gray-500 hover:border-[#052e16]/40 hover:text-[#052e16]"
+                  ? "border-[#0F241D] bg-[#0F241D] text-white"
+                  : "border-gray-200 bg-white text-gray-500 hover:border-[#0F241D]/40 hover:text-[#0F241D]"
               }`}
               style={{ borderRadius: 0 }}>
               Tất cả
               {posts && (
-                <span className={`text-[10px] font-bold ${
+                <span className={`text-[11.5px] font-bold ${
                   !category ? "text-white/60" : "text-gray-400"
                 }`}>{posts.length}</span>
               )}
@@ -86,15 +86,15 @@ export default async function BlogPage({
               return (
                 <Link key={key} href={`/blog?category=${key}`}
                   className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px]
-                              font-bold uppercase tracking-[0.18em] transition-colors ${
+                              font-bold uppercase tracking-[0.12em] transition-colors ${
                     category === key
-                      ? "border-[#052e16] bg-[#052e16] text-white"
-                      : "border-gray-200 bg-white text-gray-500 hover:border-[#052e16]/40 hover:text-[#052e16]"
+                      ? "border-[#0F241D] bg-[#0F241D] text-white"
+                      : "border-gray-200 bg-white text-gray-500 hover:border-[#0F241D]/40 hover:text-[#0F241D]"
                   }`}
                   style={{ borderRadius: 0 }}>
                   {meta.label}
                   {count > 0 && (
-                    <span className={`text-[10px] font-bold ${
+                    <span className={`text-[11.5px] font-bold ${
                       category === key ? "text-white/60" : "text-gray-400"
                     }`}>{count}</span>
                   )}
@@ -107,11 +107,11 @@ export default async function BlogPage({
           {featured && (
             <Link href={`/blog/${featured.slug}`}
               className="group mb-10 block overflow-hidden border border-gray-200 bg-white
-                         transition-all duration-300 hover:border-[#052e16]/20
+                         transition-all duration-300 hover:border-[#0F241D]/20
                          hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
               <div className="md:flex">
                 {/* Cover */}
-                <div className="relative min-h-[240px] overflow-hidden bg-[#052e16] md:w-[45%]">
+                <div className="relative min-h-[240px] overflow-hidden bg-[#0F241D] md:w-[45%]">
                   {featured.cover_image && (
                     <Image src={featured.cover_image} alt={featured.cover_image_alt || featured.title} fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -131,7 +131,7 @@ export default async function BlogPage({
                 <div className="flex flex-col justify-center p-7 md:w-[55%]">
                   <div className="mb-3 flex items-center gap-2">
                     <span className="border border-gray-200 px-2.5 py-0.5 text-[11px] font-bold
-                                     uppercase tracking-[0.1em] text-[#052e16]"
+                                     uppercase tracking-[0.1em] text-[#0F241D]"
                       style={{ borderRadius: 0 }}>
                       {CAT_META[featured.category]?.label ?? featured.category}
                     </span>
@@ -142,8 +142,8 @@ export default async function BlogPage({
                     )}
                   </div>
 
-                  <h2 className="font-display text-[22px] font-normal italic leading-snug text-gray-900
-                                 transition-colors group-hover:text-[#052e16]">
+                  <h2 className="font-display text-[22px] font-medium leading-snug text-gray-900
+                                 transition-colors group-hover:text-[#0F241D]">
                     {featured.title}
                   </h2>
                   {featured.excerpt && (
@@ -155,13 +155,13 @@ export default async function BlogPage({
                   <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-5">
                     <div className="flex items-center gap-2">
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center
-                                      bg-[#052e16] text-[12px] font-bold text-white">
+                                      bg-[#0F241D] text-[12px] font-bold text-white">
                         {featured.author?.charAt(0).toUpperCase()}
                       </div>
                       <span className="text-[13px] font-semibold text-gray-600">{featured.author}</span>
                     </div>
                     <span className="flex items-center gap-1 text-[13px] font-semibold
-                                     text-[#052e16] transition group-hover:gap-2">
+                                     text-[#0F241D] transition group-hover:gap-2">
                       Đọc bài <ArrowRight />
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export default async function BlogPage({
                              transition-all duration-300 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
 
                   {/* Cover */}
-                  <div className="relative h-48 overflow-hidden bg-[#052e16]">
+                  <div className="relative h-48 overflow-hidden bg-[#0F241D]">
                     {post.cover_image && (
                       <Image src={post.cover_image} alt={post.cover_image_alt || post.title} fill
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -202,8 +202,8 @@ export default async function BlogPage({
                         {new Date(post.published_at).toLocaleDateString("vi-VN")}
                       </p>
                     )}
-                    <h3 className="font-display text-[15px] font-normal italic leading-snug text-gray-900 line-clamp-2
-                                   transition-colors group-hover:text-[#052e16]">
+                    <h3 className="font-display text-[15px] font-medium leading-snug text-gray-900 line-clamp-2
+                                   transition-colors group-hover:text-[#0F241D]">
                       {post.title}
                     </h3>
                     {post.excerpt && (
@@ -214,13 +214,13 @@ export default async function BlogPage({
                     <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
                       <div className="flex items-center gap-1.5">
                         <div className="flex h-6 w-6 items-center justify-center
-                                        bg-[#052e16] text-[10px] font-bold text-white">
+                                        bg-[#0F241D] text-[11.5px] font-bold text-white">
                           {post.author?.charAt(0).toUpperCase()}
                         </div>
                         <span className="text-[11px] text-gray-400">{post.author}</span>
                       </div>
                       <span className="flex items-center gap-1 text-[12px] font-semibold
-                                       text-[#052e16] transition group-hover:gap-1.5">
+                                       text-[#0F241D] transition group-hover:gap-1.5">
                         Đọc <ArrowRight />
                       </span>
                     </div>
@@ -236,7 +236,7 @@ export default async function BlogPage({
               <div className="flex h-20 w-20 items-center justify-center border border-gray-200 text-4xl">
                 ✍️
               </div>
-              <p className="mt-4 font-display text-[18px] font-normal italic text-gray-700">
+              <p className="mt-4 font-display text-[18px] font-medium text-gray-700">
                 Chưa có bài viết nào
               </p>
               <p className="mt-1 text-[14px] text-gray-400">Hãy quay lại sau nhé!</p>

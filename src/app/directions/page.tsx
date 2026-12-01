@@ -128,10 +128,10 @@ export default function DirectionsPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
           <div className="mb-10 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-600">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-600">
               Lộ Trình
             </p>
-            <h2 className="mt-2 font-display text-[28px] font-normal italic text-gray-900 md:text-[2rem]">
+            <h2 className="mt-2 font-display text-[28px] font-medium text-gray-900 md:text-[2rem]">
               Các Tuyến Đường Phổ Biến
             </h2>
             <p className="mt-2 text-[14px] text-gray-500">Lộ trình chi tiết từ các thành phố lớn gần nhất</p>
@@ -140,7 +140,7 @@ export default function DirectionsPage() {
           <div className="grid gap-px bg-gray-100 md:grid-cols-3">
             {ROUTES.map(route => (
               <div key={route.from} className="overflow-hidden bg-white">
-                <div className="bg-[#052e16] p-5 text-white">
+                <div className="bg-[#0F241D] p-5 text-white">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-wide text-white/50">Từ</p>
@@ -159,7 +159,7 @@ export default function DirectionsPage() {
                       <li key={i} className="flex gap-3">
                         <div className="flex flex-col items-center">
                           <div className="flex h-6 w-6 shrink-0 items-center justify-center
-                                          bg-[#052e16] text-[11px] font-bold text-white">
+                                          bg-[#0F241D] text-[11px] font-bold text-white">
                             {i + 1}
                           </div>
                           {i < route.steps.length - 1 && (
@@ -168,7 +168,7 @@ export default function DirectionsPage() {
                         </div>
                         <div className="min-w-0 pb-3">
                           <span className="mb-1 inline-block border border-gray-200 px-1.5 py-0.5
-                                           text-[10px] font-bold uppercase tracking-[0.1em] text-[#052e16]"
+                                           text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#0F241D]"
                             style={{ borderRadius: 0 }}>
                             {step.road}
                           </span>
@@ -188,10 +188,10 @@ export default function DirectionsPage() {
       <section className="bg-gray-50 py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="mb-10 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-600">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-600">
               Phương Tiện
             </p>
-            <h2 className="mt-2 font-display text-[28px] font-normal italic text-gray-900 md:text-[2rem]">
+            <h2 className="mt-2 font-display text-[28px] font-medium text-gray-900 md:text-[2rem]">
               Cách Di Chuyển
             </h2>
             <p className="mt-2 text-[14px] text-gray-500">Chọn cách di chuyển phù hợp với bạn</p>
@@ -200,7 +200,7 @@ export default function DirectionsPage() {
           <div className="grid gap-px bg-gray-200 md:grid-cols-3">
             {TRANSPORT.map(t => (
               <div key={t.mode} className="overflow-hidden bg-white">
-                <div className="bg-[#052e16] p-5">
+                <div className="bg-[#0F241D] p-5">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center
                                     border border-white/20 text-[13px] font-black text-white">
@@ -215,7 +215,7 @@ export default function DirectionsPage() {
                     {t.tips.map(tip => (
                       <li key={tip} className="flex items-start gap-2 text-[12px] text-gray-600">
                         <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center
-                                         bg-emerald-100 text-[10px] font-bold text-emerald-700">
+                                         bg-emerald-100 text-[11.5px] font-bold text-emerald-700">
                           ✓
                         </span>
                         {tip}
@@ -236,7 +236,7 @@ export default function DirectionsPage() {
 
             {/* Landmarks */}
             <div>
-              <h2 className="font-display text-[22px] font-normal italic text-gray-900">Điểm Mốc Quan Trọng</h2>
+              <h2 className="font-display text-[22px] font-medium text-gray-900">Điểm Mốc Quan Trọng</h2>
               <p className="mt-1 mb-6 text-[13px] text-gray-400">
                 Các mốc địa danh giúp bạn định hướng trên đường đến Sơn Kiều
               </p>
@@ -247,7 +247,7 @@ export default function DirectionsPage() {
                     <div className={`flex h-8 w-8 shrink-0 items-center justify-center
                                     text-[13px] font-bold ${
                       i === LANDMARKS.length - 1
-                        ? "bg-[#052e16] text-white"
+                        ? "bg-[#0F241D] text-white"
                         : "border border-gray-200 bg-white text-gray-600"
                     }`}>
                       {i === LANDMARKS.length - 1 ? "★" : i + 1}
@@ -277,7 +277,7 @@ export default function DirectionsPage() {
                   ].map(item => (
                     <li key={item} className="flex items-center gap-2.5 text-[13px] text-gray-600">
                       <span className="flex h-5 w-5 shrink-0 items-center justify-center
-                                       bg-emerald-100 text-[10px] font-bold text-emerald-700">✓</span>
+                                       bg-emerald-100 text-[11.5px] font-bold text-emerald-700">✓</span>
                       {item}
                     </li>
                   ))}
@@ -300,9 +300,9 @@ export default function DirectionsPage() {
               </div>
 
               <Link href="/booking"
-                className="flex w-full items-center justify-center gap-2 bg-[#052e16]
+                className="flex w-full items-center justify-center gap-2 bg-[#0F241D]
                            px-4 py-3.5 text-[14px] font-bold text-white
-                           transition hover:bg-[#052e16]/90"
+                           transition hover:bg-[#0F241D]/90"
                 style={{ borderRadius: 0 }}>
                 Đặt Vé Trước Khi Đến →
               </Link>

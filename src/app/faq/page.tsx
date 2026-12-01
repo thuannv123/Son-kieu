@@ -133,18 +133,18 @@ function AccordionItem({
 }) {
   return (
     <div className={`overflow-hidden border bg-white transition-all duration-200 ${
-      isOpen ? "border-[#052e16]/20" : "border-gray-200"
+      isOpen ? "border-[#0F241D]/20" : "border-gray-200"
     }`}>
       <button onClick={onToggle}
         className="flex w-full items-start justify-between gap-4 px-6 py-4 text-left">
         <span className={`text-[15px] font-semibold leading-snug ${
-          isOpen ? "text-[#052e16]" : "text-gray-900"
+          isOpen ? "text-[#0F241D]" : "text-gray-900"
         }`}>
           {item.question}
         </span>
         <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center
                           text-sm font-bold transition-all duration-300 ${
-          isOpen ? "bg-[#052e16] text-white rotate-45" : "bg-gray-100 text-gray-500"
+          isOpen ? "bg-[#0F241D] text-white rotate-45" : "bg-gray-100 text-gray-500"
         }`}>
           +
         </span>
@@ -186,7 +186,7 @@ export default function FAQPage() {
               <section key={group.title}>
                 <div className="mb-5 flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center
-                                  bg-[#052e16] text-[12px] font-black text-white">
+                                  bg-[#0F241D] text-[12px] font-black text-white">
                     {group.num}
                   </div>
                   <div>
@@ -209,15 +209,15 @@ export default function FAQPage() {
           </div>
 
           {/* CTA */}
-          <div className="mt-14 overflow-hidden bg-[#052e16]">
+          <div className="mt-14 overflow-hidden bg-[#0F241D]">
             <div className="relative px-8 py-10 text-center">
               <div className="mb-4 inline-flex items-center gap-2 border border-white/10
                               bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase
-                              tracking-[0.18em] text-white/60"
+                              tracking-[0.12em] text-white/60"
                 style={{ borderRadius: 0 }}>
                 Cần hỗ trợ thêm?
               </div>
-              <h3 className="font-display text-[24px] font-normal italic text-white">
+              <h3 className="font-display text-[24px] font-medium text-white">
                 Không tìm thấy câu trả lời?
               </h3>
               <p className="mx-auto mt-2 max-w-sm text-[14px] leading-relaxed text-white/50">

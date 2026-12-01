@@ -71,7 +71,7 @@ export default function PrivacyPage() {
           {/* Sidebar TOC */}
           <aside className="hidden lg:block w-52 shrink-0 sticky top-24">
             <div className="border border-gray-200 bg-white p-4">
-              <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">Nội dung</p>
+              <p className="mb-3 text-[11.5px] font-bold uppercase tracking-widest text-gray-400">Nội dung</p>
               <nav className="space-y-1">
                 {TOC.map(item => (
                   <a key={item.id} href={`#${item.id}`}
@@ -191,7 +191,7 @@ export default function PrivacyPage() {
                   <div key={type} className="flex gap-3 border border-gray-100 bg-gray-50 px-4 py-3.5">
                     <span className="mt-0.5 text-base shrink-0">{icon}</span>
                     <div className="min-w-0">
-                      <span className={`inline-block px-2.5 py-0.5 text-[10px] font-bold mb-1 ${color}`} style={{ borderRadius: 0 }}>{type}</span>
+                      <span className={`inline-block px-2.5 py-0.5 text-[11.5px] font-bold mb-1 ${color}`} style={{ borderRadius: 0 }}>{type}</span>
                       <p className="text-[13px] text-gray-500 leading-relaxed">{body}</p>
                     </div>
                   </div>
@@ -233,7 +233,7 @@ export default function PrivacyPage() {
             </section>
 
             {/* 6. Liên hệ */}
-            <section id="lien-he" className="bg-[#052e16] p-6 text-white">
+            <section id="lien-he" className="bg-[#0F241D] p-6 text-white">
               <div className="flex items-center gap-3 mb-4">
                 <Chip n="06" />
                 <h2 className="text-[16px] font-bold">Liên Hệ</h2>

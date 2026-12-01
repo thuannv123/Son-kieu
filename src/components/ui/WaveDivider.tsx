@@ -11,7 +11,7 @@ interface WaveProps {
 }
 
 /** Wave at BOTTOM of a white section → dark section follows below */
-export function WaveDown({ fill = "#052e16", className = "" }: WaveProps) {
+export function WaveDown({ fill = "#0F241D", className = "" }: WaveProps) {
   return (
     <div className={`pointer-events-none overflow-hidden leading-none ${className}`}>
       <svg
@@ -32,7 +32,7 @@ export function WaveDown({ fill = "#052e16", className = "" }: WaveProps) {
 }
 
 /** Wave at TOP of a white section → dark section was above */
-export function WaveUp({ fill = "#052e16", className = "" }: WaveProps) {
+export function WaveUp({ fill = "#0F241D", className = "" }: WaveProps) {
   return (
     <div className={`pointer-events-none overflow-hidden leading-none ${className}`}>
       <svg
@@ -73,15 +73,15 @@ export function DarkSection({
   return (
     <div>
       {/* Top wave: white → dark */}
-      <WaveDown fill="#052e16" />
+      <WaveDown fill="#0F241D" />
 
       {/* Dark body */}
-      <div className={`bg-[#052e16] ${py} ${className}`}>
+      <div className={`bg-[#0F241D] ${py} ${className}`}>
         {children}
       </div>
 
       {/* Bottom wave: dark → white */}
-      <WaveUp fill="#052e16" />
+      <WaveUp fill="#0F241D" />
     </div>
   );
 }

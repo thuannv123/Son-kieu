@@ -81,14 +81,14 @@ export default function EventsClient({ events }: { events: CmsEvent[] }) {
                 return (
                   <button key={key} onClick={() => setActiveTab(key)}
                     className={`inline-flex items-center gap-2 border px-5 py-2.5 text-[11px]
-                                font-bold uppercase tracking-[0.18em] transition-colors ${
+                                font-bold uppercase tracking-[0.12em] transition-colors ${
                       isActive
-                        ? "border-[#052e16] bg-[#052e16] text-white"
-                        : "border-gray-200 bg-white text-gray-500 hover:border-[#052e16]/40 hover:text-[#052e16]"
+                        ? "border-[#0F241D] bg-[#0F241D] text-white"
+                        : "border-gray-200 bg-white text-gray-500 hover:border-[#0F241D]/40 hover:text-[#0F241D]"
                     }`}
                     style={{ borderRadius: 0 }}>
                     {label}
-                    <span className={`text-[10px] font-bold ${
+                    <span className={`text-[11.5px] font-bold ${
                       isActive ? "text-white/60" : "text-gray-400"
                     }`}>{count}</span>
                   </button>
@@ -104,8 +104,8 @@ export default function EventsClient({ events }: { events: CmsEvent[] }) {
                 { val: `${events.length}`,    label: "Tổng sự kiện" },
               ].map(({ val, label }) => (
                 <div key={label} className="flex flex-col items-center bg-white px-5 py-3">
-                  <span className="text-[18px] font-black text-[#052e16]">{val}</span>
-                  <span className="text-[10px] uppercase tracking-[0.12em] text-gray-400">{label}</span>
+                  <span className="text-[18px] font-black text-[#0F241D]">{val}</span>
+                  <span className="text-[11.5px] uppercase tracking-[0.12em] text-gray-400">{label}</span>
                 </div>
               ))}
             </div>
@@ -117,7 +117,7 @@ export default function EventsClient({ events }: { events: CmsEvent[] }) {
               <div className="flex h-20 w-20 items-center justify-center border border-gray-200 text-4xl">
                 🗓️
               </div>
-              <p className="mt-4 font-display text-[18px] font-normal italic text-gray-700">
+              <p className="mt-4 font-display text-[18px] font-medium text-gray-700">
                 {activeTab === "upcoming" ? "Chưa có sự kiện sắp diễn ra" : "Chưa có sự kiện đã qua"}
               </p>
               <p className="mt-1 text-[14px] text-gray-400">
@@ -127,8 +127,8 @@ export default function EventsClient({ events }: { events: CmsEvent[] }) {
               </p>
               {activeTab === "past" && (
                 <button onClick={() => setActiveTab("upcoming")}
-                  className="mt-6 inline-flex items-center gap-2 bg-[#052e16]
-                             px-6 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#052e16]/90"
+                  className="mt-6 inline-flex items-center gap-2 bg-[#0F241D]
+                             px-6 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#0F241D]/90"
                   style={{ borderRadius: 0 }}>
                   Xem sự kiện sắp diễn ra
                 </button>
@@ -141,13 +141,13 @@ export default function EventsClient({ events }: { events: CmsEvent[] }) {
           )}
 
           {/* Newsletter */}
-          <div className="mt-14 overflow-hidden bg-[#052e16]">
+          <div className="mt-14 overflow-hidden bg-[#0F241D]">
             <div className="relative px-8 py-10 text-center">
               {submitted ? (
                 <div className="flex flex-col items-center gap-3 py-4">
                   <div className="flex h-14 w-14 items-center justify-center border border-emerald-500/30
                                   bg-emerald-500/20 text-3xl">✅</div>
-                  <h3 className="font-display text-[20px] font-normal italic text-white">Đăng ký thành công!</h3>
+                  <h3 className="font-display text-[20px] font-medium text-white">Đăng ký thành công!</h3>
                   <p className="max-w-sm text-[14px] text-white/50">
                     Cảm ơn bạn! Chúng tôi sẽ gửi thông báo sự kiện mới nhất qua email.
                   </p>
@@ -156,12 +156,12 @@ export default function EventsClient({ events }: { events: CmsEvent[] }) {
                 <>
                   <div className="mb-4 inline-flex items-center gap-2 border border-white/10
                                   bg-white/[0.06] px-4 py-1.5 text-[11px] font-bold uppercase
-                                  tracking-[0.18em] text-white/60"
+                                  tracking-[0.12em] text-white/60"
                     style={{ borderRadius: 0 }}>
                     <span className="h-1.5 w-1.5 animate-pulse bg-emerald-400" />
                     Thông báo sự kiện
                   </div>
-                  <h3 className="font-display text-[24px] font-normal italic text-white">
+                  <h3 className="font-display text-[24px] font-medium text-white">
                     Nhận thông báo sự kiện mới
                   </h3>
                   <p className="mx-auto mt-2 mb-6 max-w-md text-[14px] leading-relaxed text-white/50">
@@ -205,7 +205,7 @@ function EventCard({ event }: { event: CmsEvent }) {
                          transition-all duration-300 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
 
       {/* Cover image */}
-      <div className="relative h-44 overflow-hidden bg-[#052e16]">
+      <div className="relative h-44 overflow-hidden bg-[#0F241D]">
         {event.coverImage ? (
           <Image src={event.coverImage} alt={event.coverImageAlt || event.title} fill
             className="object-cover transition duration-500 group-hover:scale-105" />
@@ -214,7 +214,7 @@ function EventCard({ event }: { event: CmsEvent }) {
         )}
         {/* Status badge */}
         <div className="absolute left-3 top-3">
-          <span className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[10px] font-bold
+          <span className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11.5px] font-bold
                             uppercase tracking-[0.1em] backdrop-blur-sm ${
             isUpcoming
               ? "border-emerald-500/40 bg-emerald-600/90 text-white"
@@ -232,8 +232,8 @@ function EventCard({ event }: { event: CmsEvent }) {
           <span>🗓️</span>
           <span>{dateLabel}</span>
         </div>
-        <h2 className="font-display text-[16px] font-normal italic leading-snug text-gray-900
-                       transition-colors group-hover:text-[#052e16]">
+        <h2 className="font-display text-[16px] font-medium leading-snug text-gray-900
+                       transition-colors group-hover:text-[#0F241D]">
           {event.title}
         </h2>
         {event.excerpt && (
@@ -246,8 +246,8 @@ function EventCard({ event }: { event: CmsEvent }) {
       {/* CTA */}
       <div className="px-5 pb-5">
         <Link href="/booking"
-          className="block w-full bg-[#052e16] py-2.5 text-center text-[13px]
-                     font-bold text-white transition hover:bg-[#052e16]/90"
+          className="block w-full bg-[#0F241D] py-2.5 text-center text-[13px]
+                     font-bold text-white transition hover:bg-[#0F241D]/90"
           style={{ borderRadius: 0 }}>
           Đăng ký →
         </Link>

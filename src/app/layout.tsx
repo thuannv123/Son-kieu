@@ -1,26 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Dancing_Script, Montserrat } from "next/font/google";
+import { Be_Vietnam_Pro, Fraunces } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import SiteShell from "@/components/layout/SiteShell";
 
-const montserrat = Montserrat({
+const beVietnam = Be_Vietnam_Pro({
   subsets:  ["latin", "vietnamese"],
-  variable: "--font-montserrat",
+  weight:   ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
   display:  "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets:  ["latin", "vietnamese"],
-  weight:   ["400", "500", "600"],
   variable: "--font-display",
-  display:  "swap",
-});
-
-const dancingScript = Dancing_Script({
-  subsets:  ["latin"],
-  weight:   ["600", "700"],
-  variable: "--font-cursive",
+  axes:     ["opsz", "SOFT"],
   display:  "swap",
 });
 
@@ -100,13 +94,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#10b981",
+  themeColor: "#0F241D",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${montserrat.variable} ${cormorant.variable} ${dancingScript.variable}`}>
+    <html lang="vi" className={`${beVietnam.variable} ${fraunces.variable}`}>
       <body className="font-sans antialiased">
         <noscript>
           <iframe

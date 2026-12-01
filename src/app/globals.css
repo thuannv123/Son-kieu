@@ -7,35 +7,35 @@
   :root {
     /* ── Light surfaces ── */
     --color-bg:           #ffffff;
-    --color-bg-soft:      #f8fdf9;
-    --color-bg-warm:      #fff7ed;
+    --color-bg-soft:      #FCFAF6;
+    --color-bg-warm:      #F6F1E8;
 
-    /* ── Dark canopy (Keemala-style dark sections) ── */
-    --color-canopy:       #052e16;
-    --color-canopy-mid:   #073d1e;
-    --color-canopy-light: #0a5228;
+    /* ── Dark canopy ── */
+    --color-canopy:       #0F241D;
+    --color-canopy-mid:   #173A2E;
+    --color-canopy-light: #21493A;
 
-    /* ── Brand greens ── */
-    --color-primary:   #16a34a;
-    --color-secondary: #10b981;
-    --color-forest:    #15803d;
-    --color-deep:      #14532d;
+    /* ── Brand ── */
+    --color-primary:   #1F6B57;
+    --color-secondary: #2F8068;
+    --color-forest:    #185645;
+    --color-deep:      #0F3529;
+    --color-sun:       #E07A35;
 
     /* ── Text ── */
-    --color-text:     #111827;
-    --color-text-mid: #374151;
-    --color-text-sub: #6b7280;
+    --color-text:     #14211C;
+    --color-text-mid: #3B4A44;
+    --color-text-sub: #6B7671;
 
     /* ── Borders ── */
-    --color-border:       #e5e7eb;
-    --color-border-light: #f0fdf4;
+    --color-border:       #E7E1D6;
+    --color-border-light: #F1ECE3;
 
     /* ── Radii ── */
-    --radius-card:    50px;
-    --radius-card-lg: 80px;
-    --radius-input:   6px;
+    --radius-card:    24px;
+    --radius-card-lg: 32px;
+    --radius-input:   12px;
 
-    /* ── Spacing unit ── */
     --space-base: 5px;
   }
 
@@ -50,54 +50,55 @@
     background: var(--color-bg);
     color: var(--color-text);
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.7;
   }
 
   /* ── Heading scale ── */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
-    font-weight: 400;
-    line-height: 1.1;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-variation-settings: "SOFT" 50;
   }
 
-  h1 { font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: 0.06em; }
-  h2 { font-size: clamp(2rem, 5vw, 3.8rem); letter-spacing: 0.04em; }
-  h3 { font-size: clamp(1.4rem, 3vw, 2rem);  letter-spacing: 0.03em; }
+  h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+  h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
 
   *:focus-visible {
-    outline: 2px solid #16a34a;
-    outline-offset: 2px;
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::selection {
-    background: #bbf7d0;
-    color: #052e16;
+    background: #FBE3D0;
+    color: #0F241D;
   }
 }
 
 @layer components {
   /* ─── Container ──────────────────────────────────────── */
   .ds-container {
-    @apply mx-auto w-full max-w-6xl px-4 md:px-8;
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
   }
   .ds-container-wide {
-    @apply mx-auto w-full max-w-7xl px-4 md:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 md:px-8;
   }
 
-  /* ─── Section light ──────────────────────────────────── */
+  /* ─── Sections ───────────────────────────────────────── */
   .ds-section {
-    @apply bg-white py-24 md:py-32;
+    @apply bg-white py-20 md:py-28;
   }
   .ds-section-soft {
-    background: var(--color-bg-soft);
-    @apply py-24 md:py-32;
+    background: var(--color-bg-warm);
+    @apply py-20 md:py-28;
   }
-
-  /* ─── Section dark (Keemala canopy) ─────────────────── */
   .ds-section-dark {
     background: var(--color-canopy);
     color: #ffffff;
-    @apply relative py-24 md:py-32;
+    @apply relative py-20 md:py-28;
   }
   .ds-section-dark h1,
   .ds-section-dark h2,
@@ -106,82 +107,88 @@
     color: #ffffff;
   }
   .ds-section-dark p {
-    color: rgba(255,255,255,0.82);
+    color: rgba(255,255,255,0.78);
+  }
+
+  /* ─── Section heading kit ────────────────────────────── */
+  .ds-eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[13px] font-semibold text-sun-600;
+  }
+  .ds-eyebrow::before {
+    content: "";
+    @apply block h-px w-6 bg-current opacity-70;
+  }
+  .ds-title {
+    @apply font-display text-[clamp(2rem,4.2vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.02em] text-ink;
+  }
+  .ds-lead {
+    @apply text-[16px] leading-[1.75] text-[#5A6762] md:text-[17px];
   }
 
   /* ─── Cards ──────────────────────────────────────────── */
   .ds-card {
-    @apply overflow-hidden border border-[var(--color-border)] bg-white;
+    @apply overflow-hidden border border-[var(--color-border)] bg-white shadow-soft;
     border-radius: var(--radius-card);
-    box-shadow: none;
   }
   .ds-card-lg {
-    @apply overflow-hidden border border-[var(--color-border)] bg-white;
+    @apply overflow-hidden border border-[var(--color-border)] bg-white shadow-soft;
     border-radius: var(--radius-card-lg);
-    box-shadow: none;
   }
 
-  /* ─── Buttons (Keemala: sharp, uppercase) ────────────── */
+  /* ─── Buttons: pill, confident ───────────────────────── */
   .ds-btn {
-    @apply inline-flex items-center justify-center gap-2
-           border px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.2em]
-           transition-all duration-200;
-    border-radius: 0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border
+           px-6 py-3 text-[14px] font-semibold transition-all duration-200
+           active:scale-[0.98];
   }
   .ds-btn-primary {
-    @apply ds-btn border-[#16a34a] bg-[#16a34a] text-white
-           hover:border-[#15803d] hover:bg-[#15803d];
+    @apply ds-btn border-sun bg-sun text-white hover:border-sun-600 hover:bg-sun-600;
   }
   .ds-btn-outline {
-    @apply ds-btn border-[#16a34a] bg-transparent text-[#16a34a]
-           hover:bg-[#f0fdf4];
+    @apply ds-btn border-ink/15 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-white;
   }
   .ds-btn-outline-white {
-    @apply ds-btn border-white/70 bg-transparent text-white
-           hover:bg-white/10;
+    @apply ds-btn border-white/40 bg-white/5 text-white backdrop-blur hover:bg-white/15;
   }
   .ds-btn-white {
-    @apply ds-btn border-white bg-white text-[#052e16]
-           hover:bg-white/90;
+    @apply ds-btn border-white bg-white text-ink hover:bg-sand;
   }
-  /* Gold outline — Keemala Book Now style */
   .ds-btn-gold {
-    @apply ds-btn border-[#16a34a] bg-transparent text-[#16a34a]
-           hover:bg-[#16a34a] hover:text-white;
+    @apply ds-btn border-sun bg-sun text-white hover:bg-sun-600;
   }
-  /* On dark backgrounds */
   .ds-btn-gold-dark {
-    @apply ds-btn border-[#22c55e] bg-transparent text-[#22c55e]
-           hover:bg-[#22c55e] hover:text-[#052e16];
+    @apply ds-btn border-sun bg-sun text-white hover:bg-sun-600;
+  }
+  .ds-btn-dark {
+    @apply ds-btn border-ink bg-ink text-white hover:bg-ink-800;
   }
 
   /* ─── Input ──────────────────────────────────────────── */
   .ds-input {
     @apply w-full border border-[var(--color-border)] bg-white px-4 py-3
-           text-[14px] text-[var(--color-text)] placeholder:text-[var(--color-text-sub)]
-           transition focus:border-[#16a34a] focus:outline-none focus:ring-2 focus:ring-[#16a34a]/15;
+           text-[15px] text-[var(--color-text)] placeholder:text-[var(--color-text-sub)]
+           transition focus:border-jade focus:outline-none focus:ring-4 focus:ring-jade/10;
     border-radius: var(--radius-input);
   }
 
-  /* ─── Label / eyebrow ────────────────────────────────── */
+  /* ─── Label / eyebrow (legacy) ───────────────────────── */
   .ds-label {
-    @apply block text-[10px] font-bold uppercase tracking-[0.26em] text-[#16a34a];
+    @apply block text-[12px] font-semibold uppercase tracking-[0.12em] text-sun-600;
   }
   .ds-label-white {
-    @apply block text-[10px] font-bold uppercase tracking-[0.26em] text-white/60;
+    @apply block text-[12px] font-semibold uppercase tracking-[0.12em] text-sun-400;
   }
 
-  /* ─── Cursive display (Keemala script style) ─────────── */
   .ds-cursive {
-    font-family: "Dancing Script", cursive;
-    font-weight: 600;
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
   }
 
   /* ─── Table ──────────────────────────────────────────── */
   .ds-table {
     @apply overflow-hidden border border-[var(--color-border)] bg-white;
-    border-radius: 35px;
-    box-shadow: none;
+    border-radius: 20px;
   }
 }
 
@@ -189,25 +196,18 @@
   /* ─── Scrollbar ──────────────────────────────────────── */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #16a34a #f0fdf4;
+    scrollbar-color: #1F6B57 #F6F1E8;
   }
   .scrollbar-thin::-webkit-scrollbar       { width: 5px; }
-  .scrollbar-thin::-webkit-scrollbar-track { background: #f0fdf4; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: #F6F1E8; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #1F6B57; border-radius: 3px; }
 
-  /* ─── Remove all box shadows ─────────────────────────── */
-  [class*="shadow-"] { box-shadow: none !important; }
-
-  /* ─── Global button: no radius + no shadow ───────────── */
-  a.ds-btn, button.ds-btn,
-  a[class*="ds-btn"], button[class*="ds-btn"] {
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
 
   /* ─── Inputs stay softly rounded ─────────────────────── */
-  input, textarea, select {
-    border-radius: var(--radius-input) !important;
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    border-radius: var(--radius-input);
   }
 
   /* ─── Tables ─────────────────────────────────────────── */
@@ -216,8 +216,8 @@
     border-spacing: 0;
   }
   th {
-    font-size: 10px !important;
-    letter-spacing: 0.18em !important;
+    font-size: 11px !important;
+    letter-spacing: 0.1em !important;
     text-transform: uppercase;
     color: var(--color-forest) !important;
   }
@@ -225,8 +225,7 @@
   /* ─── Card border normalisation ──────────────────────── */
   [class*="rounded-3xl"][class*="bg-white"],
   [class*="rounded-2xl"][class*="bg-white"] {
-    border: 1px solid var(--color-border) !important;
-    box-shadow: none !important;
+    border: 1px solid var(--color-border);
   }
 
   /* ─── Dark section text overrides ────────────────────── */
@@ -238,22 +237,32 @@
     border-color: rgba(255,255,255,0.12) !important;
   }
 
-  /* ─── Gradient text → flat green ─────────────────────── */
-  [class*="bg-gradient-to-"][class*="bg-clip-text"] {
-    background: none !important;
-    color: var(--color-primary) !important;
-    -webkit-text-fill-color: var(--color-primary) !important;
-  }
-
   /* ─── Section vertical rhythm ────────────────────────── */
-  main > section:not(:first-child):not(.no-rhythm) {
-    padding-top: clamp(4rem, 7vw, 7rem) !important;
-    padding-bottom: clamp(4rem, 7vw, 7rem) !important;
+  main > section:not(:first-of-type):not(.no-rhythm) {
+    padding-top: clamp(4.5rem, 8vw, 7.5rem);
+    padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
   }
 
-  /* ─── Responsive font scale ──────────────────────────── */
+  /* ─── Image grain for hero/photo overlays ────────────── */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
   @media (max-width: 640px) {
-    h1 { font-size: clamp(2.4rem, 10vw, 3.2rem); }
-    h2 { font-size: clamp(1.8rem, 7vw, 2.4rem);  }
+    h1 { font-size: clamp(2.2rem, 9vw, 3rem); }
+    h2 { font-size: clamp(1.75rem, 7vw, 2.3rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
