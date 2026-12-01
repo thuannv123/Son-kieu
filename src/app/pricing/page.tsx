@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Activity, ActivityCategory } from "@/types";
 import { ACTIVITIES, CATEGORY_META } from "@/lib/mock-data";
 import PageHero from "@/components/ui/PageHero";
+import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export const revalidate = 60;
 
@@ -130,10 +131,16 @@ export default async function PricingPage() {
   let fetchFailed = false;
 
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-    const res = await fetch(`${baseUrl}/api/activities`, { next: { revalidate: 60 } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const raw: Record<string, unknown>[] = await res.json();
+    /* Read straight from the database — a self-fetch to /api/activities fails at build
+       time and silently fell back to mock data (wrong stock photos). */
+    const { data, error } = await supabaseAdmin
+      .from("activities")
+      .select("*")
+      .eq("is_active", true)
+      .order("category")
+      .order("name");
+    if (error || !data?.length) throw new Error(error?.message ?? "no activities");
+    const raw: Record<string, unknown>[] = data;
     activities = raw.map(r => ({
       id:              String(r.id ?? ""),
       slug:            r.slug ? String(r.slug) : undefined,

@@ -28,9 +28,12 @@ function formatDuration(min: number) {
 export default function ActivityCard({
   activity,
   featured = false,
+  showPrice = true,
 }: {
   activity: Activity;
   featured?: boolean;
+  /** Hide the price (e.g. on the experiences listing; price stays on the detail page) */
+  showPrice?: boolean;
 }) {
   const cat    = CATEGORY_META[activity.category];
   const detail = `/activities/${activity.slug ?? activity.id}`;
@@ -102,13 +105,17 @@ export default function ActivityCard({
         )}
 
         <div className="mt-auto flex items-end justify-between pt-5">
-          <p className="text-[13px] text-[#6B7671]">
-            Từ{" "}
-            <span className="font-display text-[22px] font-semibold tracking-[-0.01em] text-ink">
-              {new Intl.NumberFormat("vi-VN").format(activity.price)}đ
-            </span>
-            <span> /khách</span>
-          </p>
+          {showPrice ? (
+            <p className="text-[13px] text-[#6B7671]">
+              Từ{" "}
+              <span className="font-display text-[22px] font-semibold tracking-[-0.01em] text-ink">
+                {new Intl.NumberFormat("vi-VN").format(activity.price)}đ
+              </span>
+              <span> /khách</span>
+            </p>
+          ) : (
+            <p className="text-[15px] font-semibold text-ink transition-colors group-hover:text-sun-600">Xem chi tiết</p>
+          )}
           <span
             aria-hidden="true"
             className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white

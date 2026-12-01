@@ -125,7 +125,7 @@ export default async function ActivitiesPage({ searchParams }: PageProps) {
           {filtered.length > 0 ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((activity, i) => (
-                <ActivityCard key={activity.id} activity={activity} featured={i === 0 && activeCategory === "ALL"} />
+                <ActivityCard key={activity.id} activity={activity} featured={i === 0 && activeCategory === "ALL"} showPrice={false} />
               ))}
             </div>
           ) : (
